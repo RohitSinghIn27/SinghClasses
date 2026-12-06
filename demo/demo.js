@@ -2,26 +2,35 @@ window.QUERY_CONFIG = {
   BRAND_NAME: 'www.SinghClasses.in',
   WHATSAPP_NUMBER: '918800873871',
   DISPLAY_PHONE: '+91 8800873871',
-  SHORT_PHONE: '8800873871',
   HOME_PAGE_URL: 'https://www.SinghClasses.in',
   QUERY_ID_PREFIX: 'SC-QRY',
-  STORAGE_KEY: 'singhclasses_query_draft_v3',
   SHEET_WEBHOOK_URL: '',
   GA4_MEASUREMENT_ID: '',
   META_PIXEL_ID: ''
 };
 (function () {
   const CFG = window.QUERY_CONFIG;
-  const STEP_LABELS = {
-    1: 'Query Topic & Details',
-    2: 'Class & Subject Selection',
-    3: 'Class Mode & Location',
-    4: 'Slot, Note & Submit'
-  };
-  const MODE_SHORT_LABELS = {
-    'Live Online (Zoom/Meet)': 'Online',
-    'Offline Classroom': 'Offline',
-    'Flexible (Online / Offline)': 'Flexible'
+  const STEP_META = {
+    1: {
+      label: 'Query Topic & Details',
+      heading: `How can ${CFG.BRAND_NAME} help you today?`,
+      sub: 'Choose your topic and enter student details to get started.'
+    },
+    2: {
+      label: 'Class & Subject Selection',
+      heading: 'Select your Class & Subject',
+      sub: 'Subjects automatically filter to match your selected class or degree track.'
+    },
+    3: {
+      label: 'Class Mode & Location',
+      heading: 'Preferred Learning Mode',
+      sub: 'Choose Live Online, a Delhi Offline Center, or Flexible for both options.'
+    },
+    4: {
+      label: 'Slot, Note & Submit',
+      heading: 'Time Slot & Optional Note',
+      sub: 'Select a preferred slot or add a short question, then submit your response.'
+    }
   };
   const SUBJECTS_BY_CLASS = {
     'Class 9': [
@@ -87,24 +96,20 @@ window.QUERY_CONFIG = {
   let currentStep = 1;
   const totalSteps = 4;
   let queryId = generateQueryId();
-  let pendingDraft = null;
   let lastFocusedBeforeModal = null;
   const campaign = { src: '', utm_source: '', utm_medium: '', utm_campaign: '', utm_content: '' };
   const form = document.getElementById('query-form');
   const stepPanels = document.querySelectorAll('.step-panel');
-  const progressCards = document.querySelectorAll('[data-step-nav]');
+  const stepHeading = document.getElementById('step-heading');
+  const stepSub = document.getElementById('step-sub');
   const stepCounterPill = document.getElementById('step-counter-pill');
   const stepHeaderLabel = document.getElementById('step-header-label');
   const progressPercent = document.getElementById('progress-percent');
   const progressTrack = document.getElementById('progress-track');
   const progressBar = document.getElementById('progress-bar');
-  const draftBanner = document.getElementById('draft-banner');
-  const btnResumeDraft = document.getElementById('btn-resume-draft');
-  const btnDiscardDraft = document.getElementById('btn-discard-draft');
   const btnPrev = document.getElementById('btn-prev');
   const btnNext = document.getElementById('btn-next');
   const btnSubmit = document.getElementById('btn-submit');
-  const btnDirectChat = document.getElementById('btn-direct-chat');
   const purposeGroup = document.getElementById('purpose-group');
   const purposeInput = document.getElementById('query-purpose');
   const purposeError = document.getElementById('purpose-error');
@@ -132,7 +137,6 @@ window.QUERY_CONFIG = {
   const noteChips = document.querySelectorAll('.note-chip');
   const noteInput = document.getElementById('student-note');
   const noteCount = document.getElementById('note-count');
-  const waPreviewBody = document.getElementById('wa-preview-body');
   const confirmModal = document.getElementById('confirm-modal');
   const modalTitle = document.getElementById('modal-title');
   const btnCopyId = document.getElementById('btn-copy-id');
@@ -144,13 +148,8 @@ window.QUERY_CONFIG = {
   let toastTimer = null;
   function hydrateContactLinks() {
     document.querySelectorAll('[data-phone-display]').forEach((el) => { el.textContent = CFG.DISPLAY_PHONE; });
-    document.querySelectorAll('[data-phone-short]').forEach((el) => { el.textContent = CFG.SHORT_PHONE; });
     document.querySelectorAll('[data-phone-href]').forEach((el) => { el.href = `tel:+${CFG.WHATSAPP_NUMBER}`; });
     if (btnHomePage && CFG.HOME_PAGE_URL) btnHomePage.href = CFG.HOME_PAGE_URL;
-    if (btnDirectChat) {
-      const directMsg = `Hello ${CFG.BRAND_NAME}! I have a quick query about classes / demo sessions.`;
-      btnDirectChat.href = `https://wa.me/${CFG.WHATSAPP_NUMBER}?text=${encodeURIComponent(directMsg)}`;
-    }
   }
   function initAnalyticsPixels() {
     if (CFG.GA4_MEASUREMENT_ID) {
@@ -279,7 +278,6 @@ window.QUERY_CONFIG = {
       if (!btn || !groupEl.contains(btn)) return;
       if (errorEl) errorEl.classList.add('is-hidden');
       setRadioValue(groupEl, hiddenInput, btn.dataset.value, onSelect);
-      saveDraft();
     });
     groupEl.addEventListener('keydown', (e) => {
       const radios = Array.from(groupEl.querySelectorAll('[role="radio"]'));
@@ -298,7 +296,6 @@ window.QUERY_CONFIG = {
         if (errorEl) errorEl.classList.add('is-hidden');
         setRadioValue(groupEl, hiddenInput, radios[nextIdx].dataset.value, onSelect);
         radios[nextIdx].focus();
-        saveDraft();
       }
     });
   }
@@ -365,31 +362,6 @@ window.QUERY_CONFIG = {
     if (data.note) lines.push(`*Quick Question / Note:* ${data.note}`);
     if (data.source) lines.push(`*Campaign / Source:* ${data.source}`);
     return lines.join('\n');
-  }
-  function syncCompiledMessage() {
-    const raw = buildWhatsAppMessage(getFormData());
-    if (waPreviewBody) {
-      waPreviewBody.innerHTML = escapeHtml(raw).replace(/\*([^*]+)\*/g, '<strong>$1</strong>');
-    }
-  }
-  function saveDraft() {
-    try {
-      const payload = {
-        queryId,
-        purpose: purposeInput.value,
-        name: nameInput.value,
-        mobile: mobileInput.value,
-        studentClass: classInput.value,
-        subject: subjectInput.value,
-        mode: selectedModeInput.value,
-        center: selectedCenterInput.value,
-        timeSlot: selectedSlotInput.value,
-        note: noteInput.value
-      };
-      const hasAny = Boolean(payload.purpose || payload.name || payload.studentClass || payload.subject || payload.mode || payload.note);
-      if (hasAny) localStorage.setItem(CFG.STORAGE_KEY, JSON.stringify(payload));
-      else localStorage.removeItem(CFG.STORAGE_KEY);
-    } catch (err) {}
   }
   function logToSheetSilently(data) {
     if (!CFG.SHEET_WEBHOOK_URL || !/^https:\/\//i.test(CFG.SHEET_WEBHOOK_URL)) return;
@@ -484,8 +456,11 @@ window.QUERY_CONFIG = {
   }
   function updateProgressUI() {
     const pct = calculateCompletionPercent();
+    const meta = STEP_META[currentStep];
     stepCounterPill.textContent = `Step ${currentStep} of ${totalSteps}`;
-    stepHeaderLabel.textContent = STEP_LABELS[currentStep];
+    stepHeaderLabel.textContent = meta.label;
+    stepHeading.textContent = meta.heading;
+    stepSub.textContent = meta.sub;
     progressPercent.textContent = pct === 100 ? '100% Ready' : `${pct}% Complete`;
     progressPercent.classList.toggle('is-ready', pct === 100);
     progressBar.style.width = `${pct}%`;
@@ -493,27 +468,9 @@ window.QUERY_CONFIG = {
     validNameIcon.classList.toggle('is-hidden', !isValidName(nameInput.value));
     validMobileIcon.classList.toggle('is-hidden', !/^[6-9]\d{9}$/.test(mobileInput.value.trim()));
     noteCount.textContent = `${noteInput.value.length}/180`;
-    const previews = {
-      1: purposeInput.value || 'Topic',
-      2: isStepComplete(2) ? classInput.value : 'Course',
-      3: isStepComplete(3)
-        ? (selectedModeInput.value === 'Offline Classroom' ? selectedCenterInput.value : (MODE_SHORT_LABELS[selectedModeInput.value] || 'Mode'))
-        : 'Mode',
-      4: selectedSlotInput.value || 'Submit'
-    };
-    progressCards.forEach((card) => {
-      const stepNum = Number(card.dataset.stepNav);
-      card.querySelector('.step-preview').textContent = previews[stepNum];
-      const isCurrent = stepNum === currentStep;
-      const isDone = stepNum < currentStep && isStepComplete(stepNum);
-      card.dataset.state = isCurrent ? 'current' : (isDone ? 'done' : 'locked');
-      if (isCurrent) card.setAttribute('aria-current', 'step');
-      else card.removeAttribute('aria-current');
-    });
-    btnPrev.classList.toggle('is-invisible', currentStep === 1);
+    btnPrev.classList.toggle('is-hidden', currentStep === 1);
     btnNext.classList.toggle('is-hidden', currentStep === totalSteps);
     btnSubmit.classList.toggle('is-hidden', currentStep !== totalSteps);
-    if (currentStep === 4) syncCompiledMessage();
   }
   function goToStep(targetStep, shouldFocus = true) {
     if (targetStep < 1 || targetStep > totalSteps || targetStep === currentStep) return;
@@ -532,12 +489,9 @@ window.QUERY_CONFIG = {
       const isTarget = Number(panel.dataset.step) === currentStep;
       panel.classList.toggle('is-active', isTarget);
       panel.classList.toggle('slide-back', isTarget && movingBack);
-      if (isTarget && shouldFocus) {
-        const h = panel.querySelector('.step-heading');
-        if (h) h.focus({ preventScroll: true });
-      }
     });
     updateProgressUI();
+    if (shouldFocus) stepHeading.focus({ preventScroll: true });
   }
   bindRadioGroup(purposeGroup, purposeInput, purposeError, () => updateProgressUI());
   bindRadioGroup(classGroup, classInput, classError, (val) => {
@@ -556,7 +510,7 @@ window.QUERY_CONFIG = {
     updateProgressUI();
   });
   bindRadioGroup(centerGroup, selectedCenterInput, centerError, () => updateProgressUI());
-  function setSlot(val, toggle = true, persist = true) {
+  function setSlot(val, toggle = true) {
     const nextVal = toggle && selectedSlotInput.value === val ? '' : val;
     selectedSlotInput.value = nextVal;
     slotHint.textContent = nextVal || 'Flexible / Any Slot';
@@ -565,7 +519,6 @@ window.QUERY_CONFIG = {
       btn.setAttribute('aria-pressed', String(btn.dataset.value === nextVal));
     });
     updateProgressUI();
-    if (persist) saveDraft();
   }
   slotGroup.addEventListener('click', (e) => {
     const btn = e.target.closest('[data-value]');
@@ -587,29 +540,23 @@ window.QUERY_CONFIG = {
       noteInput.value = parts.join(' • ').slice(0, 180);
       syncNoteChips();
       updateProgressUI();
-      saveDraft();
     });
   });
   noteInput.addEventListener('input', () => {
     syncNoteChips();
     updateProgressUI();
-    saveDraft();
   });
   nameInput.addEventListener('input', () => {
     clearError(nameInput, nameInput);
     updateProgressUI();
-    saveDraft();
   });
   mobileInput.addEventListener('input', function () {
     this.value = this.value.replace(/\D/g, '').slice(0, 10);
     clearError(mobileWrapper, mobileInput);
     updateProgressUI();
-    saveDraft();
   });
-  progressCards.forEach((card) => card.addEventListener('click', () => goToStep(Number(card.dataset.stepNav))));
   btnPrev.addEventListener('click', () => goToStep(currentStep - 1));
   btnNext.addEventListener('click', () => { if (validateStep(currentStep)) goToStep(currentStep + 1); });
-  if (btnDirectChat) btnDirectChat.addEventListener('click', () => trackEvent('direct_chat_clicked'));
   form.addEventListener('keydown', (e) => {
     if (e.key === 'Enter' && currentStep < totalSteps && e.target.tagName === 'INPUT') {
       e.preventDefault();
@@ -677,49 +624,9 @@ window.QUERY_CONFIG = {
     copyLabel.textContent = 'Copied!';
     setTimeout(() => { copyLabel.textContent = 'Query ID • Copy'; }, 1600);
   });
-  btnHomePage.addEventListener('click', () => {
-    try { localStorage.removeItem(CFG.STORAGE_KEY); } catch (err) {}
-    trackEvent('home_page_clicked');
-  });
+  btnHomePage.addEventListener('click', () => trackEvent('home_page_clicked'));
   confirmModal.addEventListener('click', (e) => { if (e.target === confirmModal) closeModal(); });
-  function applyDraftData(saved) {
-    if (!saved) return;
-    if (saved.queryId) queryId = saved.queryId;
-    if (saved.purpose) setRadioValue(purposeGroup, purposeInput, saved.purpose);
-    if (saved.name) nameInput.value = saved.name;
-    if (saved.mobile) mobileInput.value = saved.mobile;
-    if (saved.studentClass) {
-      setRadioValue(classGroup, classInput, saved.studentClass);
-      renderSubjectsForClass(saved.studentClass, saved.subject || '');
-    }
-    if (saved.mode) {
-      setRadioValue(modeGroup, selectedModeInput, saved.mode);
-      if (saved.mode === 'Offline Classroom') {
-        centerPanel.classList.add('open');
-        if (saved.center) setRadioValue(centerGroup, selectedCenterInput, saved.center);
-      }
-    }
-    if (saved.timeSlot) setSlot(saved.timeSlot, false, false);
-    if (saved.note) {
-      noteInput.value = saved.note;
-      syncNoteChips();
-    }
-    updateProgressUI();
-  }
-  btnResumeDraft.addEventListener('click', () => {
-    applyDraftData(pendingDraft);
-    pendingDraft = null;
-    draftBanner.classList.add('is-hidden');
-    trackEvent('draft_resumed');
-    showToast('Previous draft restored');
-  });
-  btnDiscardDraft.addEventListener('click', () => {
-    pendingDraft = null;
-    draftBanner.classList.add('is-hidden');
-    try { localStorage.removeItem(CFG.STORAGE_KEY); } catch (err) {}
-    trackEvent('draft_discarded');
-  });
-  function hydrateFromUrlAndCheckDraft() {
+  function hydrateFromUrl() {
     const params = new URLSearchParams(window.location.search);
     campaign.src = (params.get('src') || '').trim();
     campaign.utm_source = (params.get('utm_source') || '').trim();
@@ -761,19 +668,9 @@ window.QUERY_CONFIG = {
         setRadioValue(centerGroup, selectedCenterInput, matchCenter.dataset.value);
       }
     }
-    try {
-      const raw = localStorage.getItem(CFG.STORAGE_KEY);
-      if (raw) {
-        const parsed = JSON.parse(raw);
-        if (parsed && (parsed.purpose || parsed.name || parsed.studentClass || parsed.mode || parsed.note)) {
-          pendingDraft = parsed;
-          draftBanner.classList.remove('is-hidden');
-        }
-      }
-    } catch (err) {}
     updateProgressUI();
   }
   hydrateContactLinks();
   initAnalyticsPixels();
-  hydrateFromUrlAndCheckDraft();
+  hydrateFromUrl();
 })();

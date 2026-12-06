@@ -20,78 +20,35 @@
 </head>
 <body>
   <main class="shell-wrap">
-    <div class="app-shell">
-      <aside class="sidebar">
-        <div>
-          <div class="brand-top">
-            <span class="badge-pill"><span class="pulse-dot"></span>Quick Query &amp; Demo</span>
-            <a data-phone-href href="#" class="mobile-call-pill" aria-label="Call www.SinghClasses.in">
-              <svg width="13" height="13" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M3 5a2 2 0 012-2h3.28a1 1 0 01.948.684l1.498 4.493a1 1 0 01-.502 1.21l-2.257 1.13a11.042 11.042 0 005.516 5.516l1.13-2.257a1 1 0 011.21-.502l4.493 1.498a1 1 0 01.684.949V19a2 2 0 01-2 2h-1C9.716 21 3 14.284 3 6V5z"/></svg>
-              <span data-phone-short></span>
-            </a>
+    <form id="query-form" class="app-shell" novalidate>
+      <div class="workspace">
+        <div class="workspace-head">
+          <div class="title-block">
+            <h2 id="step-heading" tabindex="-1" class="step-heading">How can www.SinghClasses.in help you today?</h2>
+            <p id="step-sub" class="step-sub">Choose your topic and enter student details to get started.</p>
           </div>
-          <h1 class="brand-title">www.<span>SinghClasses</span>.in</h1>
-          <p class="brand-tagline">Think Logic. Code Magic.</p>
-          <div class="mobile-tags">
-            <span>Free Demo</span>
-            <span>Fees &amp; Timings</span>
-            <span>CBSE &bull; CUET &bull; Coding</span>
-          </div>
-          <div class="desktop-only">
-            <div class="sidebar-section">
-              <div class="stats-grid">
-                <div class="stat-box">
-                  <p class="stat-val">10+ Yrs</p>
-                  <p class="stat-lbl">Teaching Exp.</p>
-                </div>
-                <div class="stat-box">
-                  <p class="stat-val is-white">CS &bull; IP &bull; AI</p>
-                  <p class="stat-lbl">Board &amp; Coding</p>
-                </div>
+          <div class="progress-header">
+            <div class="progress-row">
+              <div class="progress-left">
+                <span id="step-counter-pill" class="step-pill">Step 1 of 4</span>
+                <a data-phone-href href="tel:+918800873871" class="header-phone" aria-label="Call or WhatsApp SinghClasses">
+                  <svg width="12" height="12" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M3 5a2 2 0 012-2h3.28a1 1 0 01.948.684l1.498 4.493a1 1 0 01-.502 1.21l-2.257 1.13a11.042 11.042 0 005.516 5.516l1.13-2.257a1 1 0 011.21-.502l4.493 1.498a1 1 0 01.684.949V19a2 2 0 01-2 2h-1C9.716 21 3 14.284 3 6V5z"/></svg>
+                  <span data-phone-display>+91 8800873871</span>
+                </a>
+              </div>
+              <span id="progress-percent" class="progress-pct">0% Complete</span>
+            </div>
+            <div class="progress-bar-row">
+              <span id="step-header-label" class="step-label">Query Topic &amp; Details</span>
+              <div class="progress-track" role="progressbar" aria-label="Form completion progress" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0" id="progress-track">
+                <div id="progress-bar" class="progress-fill"></div>
               </div>
             </div>
           </div>
         </div>
-        <div class="desktop-only sidebar-section">
-          <a data-phone-href href="#" class="contact-card">
-            <span class="contact-icon">
-              <svg width="15" height="15" fill="none" stroke="currentColor" stroke-width="2.1" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M3 5a2 2 0 012-2h3.28a1 1 0 01.948.684l1.498 4.493a1 1 0 01-.502 1.21l-2.257 1.13a11.042 11.042 0 005.516 5.516l1.13-2.257a1 1 0 011.21-.502l4.493 1.498a1 1 0 01.684.949V19a2 2 0 01-2 2h-1C9.716 21 3 14.284 3 6V5z"/></svg>
-            </span>
-            <span class="contact-meta">
-              <span>Call / WhatsApp</span>
-              <strong data-phone-display></strong>
-            </span>
-          </a>
-          <a href="https://www.SinghClasses.in" target="_blank" rel="noopener noreferrer" class="site-link">
-            <span>www.SinghClasses.in</span>
-            <svg width="12" height="12" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M10 6H6a2 2 0 00-2 2v10a2 2 0 002 2h10a2 2 0 002-2v-4M14 4h6m0 0v6m0-6L10 14"/></svg>
-          </a>
-        </div>
-      </aside>
-      <div class="workspace">
-        <div class="progress-header">
-          <div class="progress-row">
-            <div class="step-meta-wrap">
-              <span id="step-counter-pill" class="step-pill">Step 1 of 4</span>
-              <span id="step-header-label" class="step-label">Query Topic &amp; Details</span>
-            </div>
-            <span id="progress-percent" class="progress-pct">0% Complete</span>
-          </div>
-          <div class="progress-track" role="progressbar" aria-label="Form completion progress" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0" id="progress-track">
-            <div id="progress-bar" class="progress-fill"></div>
-          </div>
-          <nav aria-label="Query steps" class="step-cards-nav is-hidden">
-            <button type="button" data-step-nav="1" data-state="current" aria-current="step" class="progress-card"><strong class="step-preview">Topic</strong></button>
-            <button type="button" data-step-nav="2" data-state="locked" class="progress-card"><strong class="step-preview">Course</strong></button>
-            <button type="button" data-step-nav="3" data-state="locked" class="progress-card"><strong class="step-preview">Mode</strong></button>
-            <button type="button" data-step-nav="4" data-state="locked" class="progress-card"><strong class="step-preview">Submit</strong></button>
-          </nav>
-        </div>
-        <form id="query-form" class="form-body" novalidate>
+        <div class="form-body">
           <div class="step-viewport">
             <section data-step="1" class="step-panel is-active">
-              <h2 tabindex="-1" class="step-heading">How can www.SinghClasses.in help you today?</h2>
-              <p class="step-sub">Choose your topic and enter student details to get started.</p>
               <div class="stack">
                 <div data-field="purpose">
                   <div class="field-head">
@@ -157,8 +114,6 @@
               </div>
             </section>
             <section data-step="2" class="step-panel">
-              <h2 tabindex="-1" class="step-heading">Select your Class &amp; Subject</h2>
-              <p class="step-sub">Subjects automatically filter to match your selected class or degree track.</p>
               <div class="stack">
                 <div data-field="class">
                   <div class="field-head">
@@ -189,8 +144,6 @@
               </div>
             </section>
             <section data-step="3" class="step-panel">
-              <h2 tabindex="-1" class="step-heading">Preferred Learning Mode</h2>
-              <p class="step-sub">Choose Live Online, a Delhi Offline Center, or Flexible for both options.</p>
               <div class="stack">
                 <div data-field="mode">
                   <div class="field-head">
@@ -244,8 +197,6 @@
               </div>
             </section>
             <section data-step="4" class="step-panel">
-              <h2 tabindex="-1" class="step-heading">Time Slot &amp; Optional Note</h2>
-              <p class="step-sub">Select a preferred slot or add a short question, then submit your response.</p>
               <div class="stack">
                 <div>
                   <div class="field-head">
@@ -273,47 +224,48 @@
                   </div>
                   <textarea id="student-note" name="studentNote" rows="2" maxlength="180" placeholder="Type any chapter doubt, exam goal, or preferred start date..." class="text-area"></textarea>
                 </div>
-                <div class="wa-box is-hidden">
-                  <div class="wa-head"><span>WhatsApp Message Preview</span><span>To: www.SinghClasses.in</span></div>
-                  <div class="wa-canvas"><div class="wa-bubble"><div id="wa-preview-body"></div></div></div>
-                </div>
               </div>
             </section>
           </div>
-          <div class="cta-meta">
-            <div id="final-expect-wrap" class="is-hidden">
-              <div class="expect-strip">
-                <span>Free demo, no payment needed</span>
-                <span>Typical reply within 2 hours</span>
-              </div>
-              <p class="consent-note">By sending, you agree www.SinghClasses.in may contact you on WhatsApp regarding your query.</p>
-            </div>
-            <div class="nav-bar">
-              <button type="button" id="btn-prev" class="nav-btn btn-back is-invisible">
-                <svg width="15" height="15" fill="none" stroke="currentColor" stroke-width="2.3" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M11 17l-5-5m0 0l5-5m-5 5h12"/></svg>
-                <span>Back</span>
-              </button>
-              <div>
-                <button type="button" id="btn-next" class="nav-btn btn-next">
-                  <span>Continue</span>
-                  <svg width="15" height="15" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M13 7l5 5m0 0l-5 5m5-5H6"/></svg>
-                </button>
-                <button type="submit" id="btn-submit" class="nav-btn btn-send is-hidden">
-                  <span>Submit this Response</span>
-                  <svg width="15" height="15" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7"/></svg>
-                </button>
-              </div>
-            </div>
-            <div class="direct-chat-row is-hidden">
-              <span>Prefer to skip the form? <a id="btn-direct-chat" href="#" target="_blank" rel="noopener noreferrer" class="direct-chat-link">Chat directly on WhatsApp &rarr;</a></span>
-            </div>
-            <div class="mobile-site-row">
-              <a href="https://www.SinghClasses.in" target="_blank" rel="noopener noreferrer" class="direct-chat-link mobile-site-link">www.SinghClasses.in</a>
-            </div>
-          </div>
-        </form>
+        </div>
       </div>
-    </div>
+      <footer class="brand-footer">
+        <div class="footer-brand-wrap">
+          <div class="footer-avatar">
+            <img src="teacher.png" alt="SinghClasses Computer Science Instructor" class="footer-teacher" loading="eager" />
+          </div>
+          <a href="https://www.SinghClasses.in" target="_blank" rel="noopener noreferrer" class="footer-brand">
+            <h1 class="brand-title">www.<span>SinghClasses</span>.in</h1>
+            <p class="brand-tagline">Think Logic. Code Magic.</p>
+          </a>
+        </div>
+        <span class="footer-divider" aria-hidden="true"></span>
+        <div class="footer-stats">
+          <div class="stat-box">
+            <p class="stat-val">10+ Yrs</p>
+            <p class="stat-lbl">Teaching Exp.</p>
+          </div>
+          <div class="stat-box">
+            <p class="stat-val is-white">CS &bull; IP &bull; AI</p>
+            <p class="stat-lbl">Board &amp; Coding</p>
+          </div>
+        </div>
+        <div class="footer-nav">
+          <button type="button" id="btn-prev" class="nav-btn btn-back is-hidden">
+            <svg width="15" height="15" fill="none" stroke="currentColor" stroke-width="2.3" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M11 17l-5-5m0 0l5-5m-5 5h12"/></svg>
+            <span>Back</span>
+          </button>
+          <button type="button" id="btn-next" class="nav-btn btn-next">
+            <span>Continue</span>
+            <svg width="15" height="15" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M13 7l5 5m0 0l-5 5m5-5H6"/></svg>
+          </button>
+          <button type="submit" id="btn-submit" class="nav-btn btn-send is-hidden">
+            <span>Submit this Response</span>
+            <svg width="15" height="15" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7"/></svg>
+          </button>
+        </div>
+      </footer>
+    </form>
   </main>
   <div id="confirm-modal" class="modal-backdrop is-hidden" role="dialog" aria-modal="true" aria-labelledby="modal-title">
     <div class="modal-card">
