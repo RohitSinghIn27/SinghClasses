@@ -31,12 +31,12 @@ window.QUERY_CONFIG = {
     4: {
       label: 'Class Mode & Location',
       heading: 'Preferred Learning Mode',
-      sub: 'Choose Live Online, Sant Nagar or Mukherjee Nagar Center, or Flexible options.'
+      sub: 'Choose Live Online, Sant Nagar or Hudson Lane Center, or Flexible options.'
     },
     5: {
       label: 'Final Step',
-      heading: 'Preferred Class Time & Additional Details',
-      sub: 'Choose your preferred class time and share any questions or special requests before submitting your enquiry.'
+      heading: 'Preferred Batch Schedule & Additional Details',
+      sub: 'Choose Weekday or Weekend classes and share any questions or special requests before submitting your enquiry.'
     }
   };
   const SUBJECTS_BY_CLASS = {
@@ -213,6 +213,28 @@ window.QUERY_CONFIG = {
       .replace(/"/g, '&quot;')
       .replace(/'/g, '&#39;');
   }
+  function getSubjectIconMarkup(sub) {
+    const s = sub.toLowerCase();
+    if (s.includes('computer science') || s.includes('c / c++')) {
+      return '<span class="subject-icon" style="background:#e8f1ff;color:#146ef5;" aria-hidden="true"><svg width="14" height="14" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M10 20l4-16m4 4l4 4-4 4M6 16l-4-4 4-4"/></svg></span>';
+    }
+    if (s.includes('informatics') || s.includes('dbms') || s.includes('mysql')) {
+      return '<span class="subject-icon" style="background:#ecfdf5;color:#059669;" aria-hidden="true"><svg width="14" height="14" fill="none" stroke="currentColor" stroke-width="2.1" viewBox="0 0 24 24"><ellipse cx="12" cy="5" rx="8" ry="3"/><path stroke-linecap="round" stroke-linejoin="round" d="M4 5v14c0 1.66 3.58 3 8 3s8-1.34 8-3V5M4 12c0 1.66 3.58 3 8 3s8-1.34 8-3"/></svg></span>';
+    }
+    if (s.includes('artificial intelligence')) {
+      return '<span class="subject-icon" style="background:#fef3c7;color:#d97706;" aria-hidden="true"><svg width="14" height="14" fill="none" stroke="currentColor" stroke-width="2.1" viewBox="0 0 24 24"><rect x="4" y="4" width="16" height="16" rx="2"/><rect x="9" y="9" width="6" height="6"/><path stroke-linecap="round" d="M9 1v3M15 1v3M9 20v3M15 20v3M20 9h3M20 14h3M1 9h3M1 14h3"/></svg></span>';
+    }
+    if (s.includes('python') || s.includes('sql')) {
+      return '<span class="subject-icon" style="background:#e0f2fe;color:#0284c7;" aria-hidden="true"><svg width="14" height="14" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M8 9l3 3-3 3m5 0h3M5 20h14a2 2 0 002-2V6a2 2 0 00-2-2H5a2 2 0 00-2 2v12a2 2 0 002 2z"/></svg></span>';
+    }
+    if (s.includes('information technology') || s.includes('web development') || s.includes('computer applications')) {
+      return '<span class="subject-icon" style="background:#fce7f3;color:#db2777;" aria-hidden="true"><svg width="14" height="14" fill="none" stroke="currentColor" stroke-width="2.1" viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="12" rx="2"/><path stroke-linecap="round" stroke-linejoin="round" d="M8 20h8M12 16v4"/></svg></span>';
+    }
+    if (s.includes('cuet')) {
+      return '<span class="subject-icon" style="background:#ede9fe;color:#7c3aed;" aria-hidden="true"><svg width="14" height="14" fill="none" stroke="currentColor" stroke-width="2.1" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M12 14l9-5-9-5-9 5 9 5z"/><path stroke-linecap="round" stroke-linejoin="round" d="M12 14l6.16-3.422a12.083 12.083 0 01.665 6.479A11.952 11.952 0 0012 20.055a11.952 11.952 0 00-6.824-2.998 12.078 12.078 0 01.665-6.479L12 14z"/></svg></span>';
+    }
+    return '<span class="subject-icon" style="background:#f1f5f9;color:#475569;" aria-hidden="true"><svg width="14" height="14" fill="none" stroke="currentColor" stroke-width="2.1" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M12 6.5c-1.8-1.3-4.8-1.3-7 0v11c2.2-1.3 5.2-1.3 7 0m0-11c1.8-1.3 4.8-1.3 7 0v11c-2.2-1.3-5.2-1.3-7 0m0-11v11"/></svg></span>';
+  }
   function renderStepHeading(step) {
     if (step === 1) {
       const accent = document.createElement('span');
@@ -338,7 +360,8 @@ window.QUERY_CONFIG = {
     subjectGroup.innerHTML = list.map((sub, i) => {
       const spanClass = (list.length % 2 === 1 && i === list.length - 1) ? ' span-full' : '';
       const safe = escapeHtml(sub);
-      return `<button type="button" role="radio" aria-checked="false" data-value="${safe}" class="choice-btn${spanClass}"><span class="choice-title">${safe}</span><span class="radio-ring"><span class="radio-dot"></span></span></button>`;
+      const iconHtml = getSubjectIconMarkup(sub);
+      return `<button type="button" role="radio" aria-checked="false" data-value="${safe}" class="subject-btn${spanClass}"><span class="subject-left">${iconHtml}<span class="choice-title">${safe}</span></span><span class="radio-ring"><span class="radio-dot"></span></span></button>`;
     }).join('');
     setRadioValue(subjectGroup, subjectInput, keepValue, () => updateProgressUI());
   }
@@ -365,7 +388,7 @@ window.QUERY_CONFIG = {
       mode,
       center,
       modeDisplay,
-      timeSlot: selectedSlotInput.value || 'Flexible — Any Time',
+      timeSlot: selectedSlotInput.value || 'Flexible — Weekday / Weekend',
       note: noteInput.value.trim(),
       source: getCampaignSummary(),
       campaign: { ...campaign }
@@ -384,7 +407,7 @@ window.QUERY_CONFIG = {
       `*Class / Course:* ${data.studentClass || '—'}`,
       `*Subject:* ${data.subject || '—'}`,
       `*Mode of Class:* ${data.modeDisplay}`,
-      `*Preferred Class Time:* ${data.timeSlot}`
+      `*Preferred Batch Schedule:* ${data.timeSlot}`
     );
     if (data.note) lines.push(`*Additional Questions / Note:* ${data.note}`);
     if (data.source) lines.push(`*Campaign / Source:* ${data.source}`);
@@ -544,7 +567,7 @@ window.QUERY_CONFIG = {
     const nextVal = toggle && selectedSlotInput.value === val ? '' : val;
     selectedSlotInput.value = nextVal;
     const labelSpan = slotHint.querySelector('span:last-child') || slotHint;
-    labelSpan.textContent = nextVal || 'Flexible — Any Time';
+    labelSpan.textContent = nextVal || 'Flexible — Weekday / Weekend';
     slotHint.classList.toggle('is-active', Boolean(nextVal));
     slotGroup.querySelectorAll('[data-value]').forEach((btn) => {
       btn.setAttribute('aria-pressed', String(btn.dataset.value === nextVal));
