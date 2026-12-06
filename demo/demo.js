@@ -1,5 +1,6 @@
 window.QUERY_CONFIG = {
   BRAND_NAME: 'www.SinghClasses.in',
+  INSTRUCTOR_NAME: 'Rohit Singh',
   DEFAULT_PURPOSE: 'Free Demo Class',
   WHATSAPP_NUMBER: '918800873871',
   DISPLAY_PHONE: '+91 8800873871',
@@ -13,21 +14,26 @@ window.QUERY_CONFIG = {
   const CFG = window.QUERY_CONFIG;
   const STEP_META = {
     1: {
-      label: 'Query Topic & Details',
+      label: 'Query Topic',
       heading: `How can ${CFG.BRAND_NAME} help you today?`,
-      sub: 'Choose your topic and enter student details to get started.'
+      sub: `Choose what you are looking for to get started with ${CFG.INSTRUCTOR_NAME} (PGT CS • MCA • BCA).`
     },
     2: {
-      label: 'Class & Subject Selection',
-      heading: 'Select your Class & Subject',
-      sub: 'Subjects automatically filter to match your selected class or degree track.'
+      label: 'Student & Class Details',
+      heading: 'Student Details & Class / Course',
+      sub: 'Enter student name, school/college name, and select your class or course.'
     },
     3: {
-      label: 'Class Mode & Location',
-      heading: 'Preferred Learning Mode',
-      sub: 'Choose Live Online, a Delhi Offline Center, or Flexible for both options.'
+      label: 'Subject Selection',
+      heading: 'Select your Subject',
+      sub: 'Subjects automatically filter to match your selected class or degree track.'
     },
     4: {
+      label: 'Class Mode & Location',
+      heading: 'Preferred Learning Mode',
+      sub: 'Choose Live Online, Sant Nagar or Mukherjee Nagar Center, or Flexible options.'
+    },
+    5: {
       label: 'Slot, Note & Submit',
       heading: 'Time Slot & Optional Note',
       sub: 'Select a preferred slot or add a short question, then submit your response.'
@@ -95,7 +101,7 @@ window.QUERY_CONFIG = {
     flexible: 'Flexible (Online / Offline)'
   };
   let currentStep = 1;
-  const totalSteps = 4;
+  const totalSteps = 5;
   let queryId = generateQueryId();
   let lastFocusedBeforeModal = null;
   const campaign = { src: '', utm_source: '', utm_medium: '', utm_campaign: '', utm_content: '' };
@@ -116,8 +122,10 @@ window.QUERY_CONFIG = {
   const nameInput = document.getElementById('student-name');
   const mobileInput = document.getElementById('student-mobile');
   const mobileWrapper = document.getElementById('mobile-wrapper');
+  const schoolInput = document.getElementById('student-school');
   const validNameIcon = document.getElementById('valid-name');
   const validMobileIcon = document.getElementById('valid-mobile');
+  const validSchoolIcon = document.getElementById('valid-school');
   const classGroup = document.getElementById('class-group');
   const classInput = document.getElementById('student-class');
   const classError = document.getElementById('class-error');
@@ -229,6 +237,13 @@ window.QUERY_CONFIG = {
     const val = mobileInput.value.trim();
     return val === '' || /^[6-9]\d{9}$/.test(val);
   }
+  function isSchoolValid() {
+    const val = schoolInput.value.trim();
+    if (val.length < 2 || val.length > 90) return false;
+    if (!/[A-Za-z]{2,}/.test(val)) return false;
+    if (/(.)\1{4}/i.test(val)) return false;
+    return true;
+  }
   function showToast(msg) {
     toastMessage.textContent = msg;
     toast.classList.add('is-open');
@@ -314,7 +329,7 @@ window.QUERY_CONFIG = {
     subjectError.classList.add('is-hidden');
     if (!list) {
       subjectInput.value = '';
-      subjectGroup.innerHTML = '<div class="subject-placeholder span-full">Select a Class / Course above to view matching subjects.</div>';
+      subjectGroup.innerHTML = '<div class="subject-placeholder span-full">Select a Class / Course in Step 2 to view matching subjects.</div>';
       return;
     }
     const keepValue = list.includes(preselectValue)
@@ -344,6 +359,7 @@ window.QUERY_CONFIG = {
       purpose: purposeInput.value || 'General Query',
       name: nameInput.value.trim(),
       mobile: mobileInput.value.trim(),
+      school: schoolInput.value.trim(),
       studentClass: classInput.value,
       subject: subjectInput.value,
       mode,
@@ -357,12 +373,13 @@ window.QUERY_CONFIG = {
   }
   function buildWhatsAppMessage(data) {
     const lines = [
-      `Hello ${CFG.BRAND_NAME}! I have a query regarding *${data.purpose}*.`,
+      `Hello ${CFG.BRAND_NAME} (${CFG.INSTRUCTOR_NAME})! I have a query regarding *${data.purpose}*.`,
       ``,
       `*Query ID:* ${data.queryId}`,
       `*Student Name:* ${data.name || '—'}`
     ];
     if (data.mobile) lines.push(`*Parent / Alt. No.:* +91 ${data.mobile}`);
+    if (data.school) lines.push(`*School / College:* ${data.school}`);
     lines.push(
       `*Class / Course:* ${data.studentClass || '—'}`,
       `*Subject:* ${data.subject || '—'}`,
@@ -387,6 +404,7 @@ window.QUERY_CONFIG = {
           purpose: data.purpose,
           name: data.name,
           parentAltNo: data.mobile ? `+91 ${data.mobile}` : '',
+          school: data.school,
           studentClass: data.studentClass,
           subject: data.subject,
           mode: data.modeDisplay,
@@ -402,9 +420,10 @@ window.QUERY_CONFIG = {
     } catch (err) {}
   }
   function isStepComplete(step) {
-    if (step === 1) return Boolean(purposeInput.value) && isValidName(nameInput.value) && isMobileValidOrEmpty();
-    if (step === 2) return Boolean(classInput.value) && Boolean(subjectInput.value);
-    if (step === 3) {
+    if (step === 1) return Boolean(purposeInput.value);
+    if (step === 2) return isValidName(nameInput.value) && isMobileValidOrEmpty() && isSchoolValid() && Boolean(classInput.value);
+    if (step === 3) return Boolean(subjectInput.value);
+    if (step === 4) {
       const m = selectedModeInput.value;
       return (Boolean(m) && m !== 'Offline Classroom') || (m === 'Offline Classroom' && Boolean(selectedCenterInput.value));
     }
@@ -419,6 +438,7 @@ window.QUERY_CONFIG = {
         firstInvalid = firstInvalid || purposeGroup.querySelector('[role="radio"]');
         valid = false;
       }
+    } else if (step === 2) {
       if (!isValidName(nameInput.value)) {
         showError(nameInput, nameInput);
         firstInvalid = firstInvalid || nameInput;
@@ -429,18 +449,23 @@ window.QUERY_CONFIG = {
         firstInvalid = firstInvalid || mobileInput;
         valid = false;
       }
-    } else if (step === 2) {
+      if (!isSchoolValid()) {
+        showError(schoolInput, schoolInput);
+        firstInvalid = firstInvalid || schoolInput;
+        valid = false;
+      }
       if (!classInput.value) {
         classError.classList.remove('is-hidden');
         firstInvalid = firstInvalid || classGroup.querySelector('[role="radio"]');
         valid = false;
       }
+    } else if (step === 3) {
       if (!subjectInput.value) {
         subjectError.classList.remove('is-hidden');
-        firstInvalid = firstInvalid || subjectGroup.querySelector('[role="radio"]') || classGroup.querySelector('[role="radio"]');
+        firstInvalid = firstInvalid || subjectGroup.querySelector('[role="radio"]');
         valid = false;
       }
-    } else if (step === 3) {
+    } else if (step === 4) {
       if (!selectedModeInput.value) {
         modeError.classList.remove('is-hidden');
         firstInvalid = firstInvalid || modeGroup.querySelector('[role="radio"]');
@@ -471,6 +496,7 @@ window.QUERY_CONFIG = {
     });
     validNameIcon.classList.toggle('is-hidden', !isValidName(nameInput.value));
     validMobileIcon.classList.toggle('is-hidden', !/^[6-9]\d{9}$/.test(mobileInput.value.trim()));
+    validSchoolIcon.classList.toggle('is-hidden', !isSchoolValid());
     noteCount.textContent = `${noteInput.value.length}/180`;
     btnPrev.classList.toggle('is-hidden', currentStep === 1);
     btnNext.classList.toggle('is-hidden', currentStep === totalSteps);
@@ -559,6 +585,10 @@ window.QUERY_CONFIG = {
     clearError(mobileWrapper, mobileInput);
     updateProgressUI();
   });
+  schoolInput.addEventListener('input', () => {
+    clearError(schoolInput, schoolInput);
+    updateProgressUI();
+  });
   btnPrev.addEventListener('click', () => goToStep(currentStep - 1));
   btnNext.addEventListener('click', () => { if (validateStep(currentStep)) goToStep(currentStep + 1); });
   form.addEventListener('keydown', (e) => {
@@ -600,7 +630,7 @@ window.QUERY_CONFIG = {
   });
   form.addEventListener('submit', (e) => {
     e.preventDefault();
-    for (let s = 1; s <= 3; s++) {
+    for (let s = 1; s <= 4; s++) {
       if (!validateStep(s)) {
         goToStep(s, false);
         return;
