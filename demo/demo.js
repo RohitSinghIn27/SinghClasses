@@ -1,5 +1,6 @@
 window.QUERY_CONFIG = {
   BRAND_NAME: 'www.SinghClasses.in',
+  DEFAULT_PURPOSE: 'Free Demo Class',
   WHATSAPP_NUMBER: '918800873871',
   DISPLAY_PHONE: '+91 8800873871',
   HOME_PAGE_URL: 'https://www.SinghClasses.in',
@@ -104,9 +105,8 @@ window.QUERY_CONFIG = {
   const stepSub = document.getElementById('step-sub');
   const stepCounterPill = document.getElementById('step-counter-pill');
   const stepHeaderLabel = document.getElementById('step-header-label');
-  const progressPercent = document.getElementById('progress-percent');
   const progressTrack = document.getElementById('progress-track');
-  const progressBar = document.getElementById('progress-bar');
+  const segBars = document.querySelectorAll('.seg-bar');
   const btnPrev = document.getElementById('btn-prev');
   const btnNext = document.getElementById('btn-next');
   const btnSubmit = document.getElementById('btn-submit');
@@ -204,6 +204,16 @@ window.QUERY_CONFIG = {
       .replace(/>/g, '&gt;')
       .replace(/"/g, '&quot;')
       .replace(/'/g, '&#39;');
+  }
+  function renderStepHeading(step) {
+    if (step === 1) {
+      const accent = document.createElement('span');
+      accent.className = 'brand-accent';
+      accent.textContent = CFG.BRAND_NAME;
+      stepHeading.replaceChildren(document.createTextNode('How can '), accent, document.createTextNode(' help you today?'));
+      return;
+    }
+    stepHeading.textContent = STEP_META[step].heading;
   }
   function isValidName(raw) {
     const val = raw.trim();
@@ -400,16 +410,6 @@ window.QUERY_CONFIG = {
     }
     return true;
   }
-  function calculateCompletionPercent() {
-    const checks = [
-      Boolean(purposeInput.value),
-      isValidName(nameInput.value) && isMobileValidOrEmpty(),
-      Boolean(classInput.value),
-      Boolean(subjectInput.value),
-      isStepComplete(3)
-    ];
-    return Math.round((checks.filter(Boolean).length / checks.length) * 100);
-  }
   function validateStep(step) {
     let valid = true;
     let firstInvalid = null;
@@ -455,16 +455,20 @@ window.QUERY_CONFIG = {
     return valid;
   }
   function updateProgressUI() {
-    const pct = calculateCompletionPercent();
     const meta = STEP_META[currentStep];
     stepCounterPill.textContent = `Step ${currentStep} of ${totalSteps}`;
     stepHeaderLabel.textContent = meta.label;
-    stepHeading.textContent = meta.heading;
+    renderStepHeading(currentStep);
     stepSub.textContent = meta.sub;
-    progressPercent.textContent = pct === 100 ? '100% Ready' : `${pct}% Complete`;
-    progressPercent.classList.toggle('is-ready', pct === 100);
-    progressBar.style.width = `${pct}%`;
-    progressTrack.setAttribute('aria-valuenow', String(pct));
+    progressTrack.setAttribute('aria-valuenow', String(currentStep));
+    progressTrack.setAttribute('aria-valuetext', `Step ${currentStep} of ${totalSteps}: ${meta.label}`);
+    segBars.forEach((bar) => {
+      const seg = Number(bar.dataset.seg);
+      let state = 'idle';
+      if (seg < currentStep && isStepComplete(seg)) state = 'done';
+      else if (seg === currentStep) state = isStepComplete(seg) ? 'ready' : 'active';
+      bar.dataset.state = state;
+    });
     validNameIcon.classList.toggle('is-hidden', !isValidName(nameInput.value));
     validMobileIcon.classList.toggle('is-hidden', !/^[6-9]\d{9}$/.test(mobileInput.value.trim()));
     noteCount.textContent = `${noteInput.value.length}/180`;
@@ -638,6 +642,9 @@ window.QUERY_CONFIG = {
       const mapped = TOPIC_PARAM_MAP[topicParam] || params.get('topic').trim();
       const match = Array.from(purposeGroup.querySelectorAll('[role="radio"]')).find((b) => b.dataset.value.toLowerCase() === mapped.toLowerCase());
       if (match) setRadioValue(purposeGroup, purposeInput, match.dataset.value);
+    }
+    if (!purposeInput.value && CFG.DEFAULT_PURPOSE) {
+      setRadioValue(purposeGroup, purposeInput, CFG.DEFAULT_PURPOSE);
     }
     const classParam = (params.get('class') || '').trim();
     const subjectParam = (params.get('subject') || '').trim();
