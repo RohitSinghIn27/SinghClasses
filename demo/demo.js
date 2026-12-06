@@ -34,9 +34,9 @@ window.QUERY_CONFIG = {
       sub: 'Choose Live Online, Sant Nagar or Mukherjee Nagar Center, or Flexible options.'
     },
     5: {
-      label: 'Slot, Note & Submit',
-      heading: 'Time Slot & Optional Note',
-      sub: 'Select a preferred slot or add a short question, then submit your response.'
+      label: 'Final Step',
+      heading: 'Preferred Class Time & Additional Details',
+      sub: 'Choose your preferred class time and share any questions or special requests before submitting your enquiry.'
     }
   };
   const SUBJECTS_BY_CLASS = {
@@ -365,7 +365,7 @@ window.QUERY_CONFIG = {
       mode,
       center,
       modeDisplay,
-      timeSlot: selectedSlotInput.value || 'Flexible / Any Slot',
+      timeSlot: selectedSlotInput.value || 'Flexible — Any Time',
       note: noteInput.value.trim(),
       source: getCampaignSummary(),
       campaign: { ...campaign }
@@ -384,9 +384,9 @@ window.QUERY_CONFIG = {
       `*Class / Course:* ${data.studentClass || '—'}`,
       `*Subject:* ${data.subject || '—'}`,
       `*Mode of Class:* ${data.modeDisplay}`,
-      `*Preferred Time Slot:* ${data.timeSlot}`
+      `*Preferred Class Time:* ${data.timeSlot}`
     );
-    if (data.note) lines.push(`*Quick Question / Note:* ${data.note}`);
+    if (data.note) lines.push(`*Additional Questions / Note:* ${data.note}`);
     if (data.source) lines.push(`*Campaign / Source:* ${data.source}`);
     return lines.join('\n');
   }
@@ -543,7 +543,8 @@ window.QUERY_CONFIG = {
   function setSlot(val, toggle = true) {
     const nextVal = toggle && selectedSlotInput.value === val ? '' : val;
     selectedSlotInput.value = nextVal;
-    slotHint.textContent = nextVal || 'Flexible / Any Slot';
+    const labelSpan = slotHint.querySelector('span:last-child') || slotHint;
+    labelSpan.textContent = nextVal || 'Flexible — Any Time';
     slotHint.classList.toggle('is-active', Boolean(nextVal));
     slotGroup.querySelectorAll('[data-value]').forEach((btn) => {
       btn.setAttribute('aria-pressed', String(btn.dataset.value === nextVal));
