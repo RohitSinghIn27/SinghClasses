@@ -16,7 +16,7 @@ window.QUERY_CONFIG = {
     1: {
       label: 'Query Topic',
       heading: `How can ${CFG.BRAND_NAME} help you today?`,
-      sub: `Choose what you are looking for to get started with ${CFG.INSTRUCTOR_NAME} (PGT CS • MCA • BCA).`
+      sub: 'Select an option below to book a demo, check fees & batches, or ask a question.'
     },
     2: {
       label: 'Student & Class Details',
@@ -91,8 +91,9 @@ window.QUERY_CONFIG = {
   const TOPIC_PARAM_MAP = {
     demo: 'Free Demo Class',
     fees: 'Fees & Timings',
-    syllabus: 'Syllabus / Projects',
-    projects: 'Syllabus / Projects',
+    syllabus: 'Study Material & Projects',
+    materials: 'Study Material & Projects',
+    projects: 'Study Material & Projects',
     other: 'Other Query'
   };
   const MODE_PARAM_MAP = {
