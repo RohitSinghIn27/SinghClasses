@@ -70,6 +70,14 @@ document.addEventListener('DOMContentLoaded', function() {
   });
 
   // 5. Lock Unready Links (# or empty href) with Coming Soon Toast & Normalize Ready Links
+  const isExternalMediaOrDrive = url =>
+    url && (
+      url.includes('youtube.com') ||
+      url.includes('youtu.be') ||
+      url.includes('drive.google.com') ||
+      url.includes('vimeo.com')
+    );
+
   document.querySelectorAll('.sc-custom-card .sc-card-links a').forEach(link => {
     const href = link.getAttribute('href');
     const isReady = href && href !== '#' && href.trim() !== '';
@@ -89,9 +97,12 @@ document.addEventListener('DOMContentLoaded', function() {
         e.preventDefault();
         showToast('🚧 Coming Soon: This study resource is currently being prepared.');
       });
-    } else {
+    } else if (isExternalMediaOrDrive(href)) {
       link.setAttribute('target', '_blank');
       link.setAttribute('rel', 'noopener noreferrer');
+    } else {
+      link.removeAttribute('target');
+      link.removeAttribute('rel');
     }
   });
 
@@ -162,7 +173,7 @@ document.addEventListener('DOMContentLoaded', function() {
 
   // 9. Reusable CBT Button Component
   function buildCBTButtonHTML(href = '#', highlight = 'Attempt the CBT', text = 'of CBSE Objective Questions') {
-    const targetAttr = href && href !== '#' ? ' target="_blank" rel="noopener noreferrer"' : '';
+    const targetAttr = isExternalMediaOrDrive(href) ? ' target="_blank" rel="noopener noreferrer"' : '';
     return `
       <div class="sc-cbt-wrapper">
         <a href="${href}" class="sc-cbt-btn"${targetAttr}>
