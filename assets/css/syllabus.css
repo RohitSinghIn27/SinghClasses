@@ -606,13 +606,30 @@ a:focus-visible, button:focus-visible { outline: 2.5px solid var(--royal-blue); 
   width: 100%;
 }
 
-/* Balanced rows for 3-button and 4-button cards without orphan rows */
+/* Balanced rows for 3-button, 4-button, and 5-button cards */
 .sc-card-links:has(> a:nth-child(3):last-child) {
   grid-template-columns: repeat(3, 1fr);
 }
 
 .sc-card-links:has(> a:nth-child(4):last-child) {
   grid-template-columns: repeat(2, 1fr);
+}
+
+/* 5 buttons: 2 wide buttons on row 1 (matching 2-col width) + 3 buttons on row 2 */
+.sc-card-links:has(> a:nth-child(5):last-child) {
+  grid-template-columns: repeat(6, 1fr);
+  gap: 6px 5px;
+}
+
+.sc-card-links:has(> a:nth-child(5):last-child) > a:nth-child(1),
+.sc-card-links:has(> a:nth-child(5):last-child) > a:nth-child(2) {
+  grid-column: span 3;
+  min-height: 36px;
+  padding: 6px 10px;
+}
+
+.sc-card-links:has(> a:nth-child(5):last-child) > a:nth-child(n+3) {
+  grid-column: span 2;
 }
 
 .sc-card-links.sc-links-sets { grid-template-columns: repeat(3, 1fr); gap: 5px; margin-top: 0; }
@@ -695,6 +712,9 @@ a:focus-visible, button:focus-visible { outline: 2.5px solid var(--royal-blue); 
 .sc-cards-grid > .sc-custom-card:last-child:nth-child(3n+2) { grid-column: span 3; }
 .sc-cards-grid > .sc-custom-card:last-child:nth-child(3n+1) { grid-column: span 6; }
 .sc-cards-grid > .sc-custom-card:last-child:nth-child(3n+1) .sc-card-links { grid-template-columns: repeat(6, 1fr); gap: 5px; }
+.sc-cards-grid > .sc-custom-card:last-child:nth-child(3n+1) .sc-card-links:has(> a:nth-child(5):last-child) > a:nth-child(1),
+.sc-cards-grid > .sc-custom-card:last-child:nth-child(3n+1) .sc-card-links:has(> a:nth-child(5):last-child) > a:nth-child(2) { grid-column: span 3; }
+.sc-cards-grid > .sc-custom-card:last-child:nth-child(3n+1) .sc-card-links:has(> a:nth-child(5):last-child) > a:nth-child(n+3) { grid-column: span 2; }
 
 .sc-card-links:has(> a:only-child) { grid-template-columns: 1fr; }
 .sc-card-links:has(> a:only-child) a { justify-content: center; gap: 6px; padding: 5px 12px; }
@@ -839,6 +859,10 @@ a:focus-visible, button:focus-visible { outline: 2.5px solid var(--royal-blue); 
   .sc-cards-grid > .sc-custom-card:last-child:nth-child(2n+1) { grid-column: span 2; }
   .sc-card-links,
   .sc-cards-grid > .sc-custom-card:last-child:nth-child(3n+1) .sc-card-links { grid-template-columns: repeat(3, 1fr); }
+  .sc-card-links:has(> a:nth-child(5):last-child) { grid-template-columns: repeat(6, 1fr); }
+  .sc-card-links:has(> a:nth-child(5):last-child) > a:nth-child(1),
+  .sc-card-links:has(> a:nth-child(5):last-child) > a:nth-child(2) { grid-column: span 3; }
+  .sc-card-links:has(> a:nth-child(5):last-child) > a:nth-child(n+3) { grid-column: span 2; }
 }
 
 @media (max-width: 880px) {
@@ -893,6 +917,19 @@ a:focus-visible, button:focus-visible { outline: 2.5px solid var(--royal-blue); 
   .sc-cards-grid > .sc-custom-card:last-child:nth-child(3n+1) .sc-card-links {
     grid-template-columns: repeat(2, 1fr);
     gap: 6px;
+  }
+  .sc-card-links:has(> a:nth-child(5):last-child) {
+    grid-template-columns: repeat(6, 1fr);
+    gap: 6px;
+  }
+  .sc-card-links:has(> a:nth-child(5):last-child) > a:nth-child(1),
+  .sc-card-links:has(> a:nth-child(5):last-child) > a:nth-child(2) {
+    grid-column: span 3;
+    min-height: 36px;
+    padding: 6px 8px;
+  }
+  .sc-card-links:has(> a:nth-child(5):last-child) > a:nth-child(n+3) {
+    grid-column: span 2;
   }
   .sc-card-links a { min-height: 36px; padding: 6px 8px; }
   .sc-card-links .sc-btn-label { font-size: 0.76rem; }
