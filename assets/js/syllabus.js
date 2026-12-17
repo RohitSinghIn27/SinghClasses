@@ -172,7 +172,7 @@ document.addEventListener('DOMContentLoaded', function() {
   }
 
   // 9. Reusable CBT Button Component
-  function buildCBTButtonHTML(href = '#', highlight = 'Attempt the CBT', text = 'of CBSE Objective Questions') {
+  function buildCBTButtonHTML(href = '#', highlight = 'Attempt', text = 'Objective Questions') {
     const targetAttr = isExternalMediaOrDrive(href) ? ' target="_blank" rel="noopener noreferrer"' : '';
     return `
       <div class="sc-cbt-wrapper">
@@ -207,8 +207,8 @@ document.addEventListener('DOMContentLoaded', function() {
   function initCBTButtons() {
     document.querySelectorAll('.sc-cbt-section').forEach(section => {
       const href = section.getAttribute('data-cbt-href') || '#';
-      const highlight = section.getAttribute('data-cbt-highlight') || 'Attempt the CBT';
-      const text = section.getAttribute('data-cbt-text') || 'of CBSE Objective Questions';
+      const highlight = section.getAttribute('data-cbt-highlight') || 'Attempt';
+      const text = section.getAttribute('data-cbt-text') || 'Objective Questions';
 
       if (!section.querySelector('.sc-cbt-btn')) {
         section.innerHTML = buildCBTButtonHTML(href, highlight, text);
@@ -233,8 +233,8 @@ document.addEventListener('DOMContentLoaded', function() {
     const section = document.createElement('div');
     section.className = 'sc-cbt-section';
     section.setAttribute('data-cbt-href', options.href || '#');
-    section.setAttribute('data-cbt-highlight', options.highlight || 'Attempt the CBT');
-    section.setAttribute('data-cbt-text', options.text || 'of CBSE Objective Questions');
+    section.setAttribute('data-cbt-highlight', options.highlight || 'Attempt');
+    section.setAttribute('data-cbt-text', options.text || 'Objective Questions');
     container.appendChild(section);
     initCBTButtons();
   };
