@@ -1,119 +1,32 @@
 :root {
-  --deep-navy: #061B4F;
-  --deep-navy-dark: #051433;
-  --deep-navy-hover: #041238;
-  --royal-blue: #0649B8;
-  --royal-blue-hover: #053991;
-  --bright-blue: #0066EE;
-  --warm-cream: #FFF4D6;
-  --accent-yellow: #F5C400;
-  --accent-yellow-hover: #E0B200;
-  --card: #FFFFFF;
-  --border: #E2E8F0;
-  --border-strong: #CBD5E1;
-  --primary-orange: #DC2626;
-  --primary-orange-hover: #B91C1C;
-  --bg-cream: #F8FAFC;
-  --ink: #061B4F;
-  --muted: #334155;
-  --paper: #F8FAFC;
-  --border-soft: #F1F5F9;
-  --mint: #00A859;
-  --gold: #D97706;
-  --sec-a-bg: #F4F8FF;
-  --sec-a-border: #CFE0F5;
-  --sec-b-bg: #FFFBF0;
-  --sec-b-border: #FDE68A;
-  --sec-c-bg: #FFF8E7;
-  --sec-c-border: #FCD34D;
-  --sec-d-bg: #F8FAFC;
-  --sec-d-border: #CBD5E1;
-  --radius-sm: 6px;
-  --radius-md: 10px;
-  --radius-lg: 16px;
-  --shadow-card: 0 1px 3px rgba(6, 27, 79, 0.05), 0 1px 2px rgba(6, 27, 79, 0.03);
-  --shadow-soft: 0 8px 24px rgba(6, 27, 79, 0.06);
-  --transition-smooth: all 0.2s cubic-bezier(0.25, 0.8, 0.25, 1);
-  --font-body: 'Inter', system-ui, -apple-system, sans-serif;
-  --font-heading: 'Poppins', system-ui, -apple-system, sans-serif;
-  --font-cursive: 'Dancing Script', cursive;
+  --deep-navy: #061B4F; --deep-navy-dark: #051433; --deep-navy-hover: #041238; --royal-blue: #0649B8; --royal-blue-hover: #053991; --bright-blue: #0066EE; --warm-cream: #FFF4D6; --accent-yellow: #F5C400; --accent-yellow-hover: #E0B200; --card: #FFFFFF; --border: #E2E8F0; --border-strong: #CBD5E1; --primary-orange: #DC2626; --primary-orange-hover: #B91C1C; --bg-cream: #F8FAFC; --ink: #061B4F; --muted: #334155; --paper: #F8FAFC; --border-soft: #F1F5F9; --mint: #00A859; --gold: #D97706; --sec-a-bg: #F4F8FF; --sec-a-border: #CFE0F5; --sec-b-bg: #FFFBF0; --sec-b-border: #FDE68A; --sec-c-bg: #FFF8E7; --sec-c-border: #FCD34D; --sec-d-bg: #F8FAFC; --sec-d-border: #CBD5E1; --radius-sm: 6px; --radius-md: 10px; --radius-lg: 16px; --shadow-card: 0 1px 3px rgba(6, 27, 79, 0.05), 0 1px 2px rgba(6, 27, 79, 0.03); --shadow-soft: 0 8px 24px rgba(6, 27, 79, 0.06); --transition-smooth: all 0.2s cubic-bezier(0.25, 0.8, 0.25, 1); --font-body: 'Inter', system-ui, -apple-system, sans-serif; --font-heading: 'Poppins', system-ui, -apple-system, sans-serif; --font-cursive: 'Dancing Script', cursive;
 }
 
 * { box-sizing: border-box; margin: 0; padding: 0; }
-
-body {
-  font-family: var(--font-body);
-  font-size: 16px;
-  background: var(--bg-cream);
-  color: var(--ink);
-  line-height: 1.5;
-  -webkit-font-smoothing: antialiased;
-  overflow-x: hidden;
-}
-
+body { font-family: var(--font-body); font-size: 16px; background: var(--bg-cream); color: var(--ink); line-height: 1.5; -webkit-font-smoothing: antialiased; overflow-x: hidden; }
 h1, h2, h3, h4, h5, h6 { font-family: var(--font-heading); }
 a { text-decoration: none; transition: var(--transition-smooth); }
 a:focus-visible, button:focus-visible { outline: 2.5px solid var(--royal-blue); outline-offset: 2px; border-radius: 4px; }
-.announcement-bar a:focus-visible,
-.sc-hero-banner a:focus-visible,
-.sc-subscribe-banner-green a:focus-visible,
-.site-footer a:focus-visible { outline-color: var(--accent-yellow); }
-
+.announcement-bar a:focus-visible, .sc-hero-banner a:focus-visible, .sc-subscribe-banner-green a:focus-visible, .site-footer a:focus-visible { outline-color: var(--accent-yellow); }
 .inline-svg-icon { display: inline-flex; align-items: center; justify-content: center; width: 15px; height: 15px; vertical-align: middle; margin-right: 5px; flex-shrink: 0; }
 .inline-svg-icon svg { width: 15px; height: 15px; display: block; }
 
 /* Announcement Bar */
-.announcement-bar {
-  width: calc(100% - 32px);
-  max-width: 1250px;
-  margin: 14px auto 0 auto;
-  background: linear-gradient(90deg, var(--deep-navy-dark) 0%, #071d4a 100%);
-  color: #FFFFFF;
-  border: 1px solid rgba(255, 255, 255, 0.08);
-  border-bottom: none;
-  border-radius: 14px 14px 0 0;
-  padding: 7px 20px;
-  box-shadow: var(--shadow-card);
-  font-family: var(--font-body);
-  font-size: 13px;
-  font-weight: 600;
-  line-height: 1.3;
-}
-.announcement-inner { width: 100%; margin: 0 auto; display: flex; justify-content: space-between; align-items: center; gap: 10px; flex-wrap: wrap; min-height: 28px; }
+.announcement-bar { width: calc(100% - 32px); max-width: 1250px; margin: 14px auto 0 auto; background: linear-gradient(90deg, var(--deep-navy-dark) 0%, #071d4a 100%); color: #FFFFFF; border: 1px solid rgba(255, 255, 255, 0.08); border-bottom: none; border-radius: 14px 14px 0 0; padding: 9px 22px; box-shadow: var(--shadow-card); font-family: var(--font-body); font-size: 13px; font-weight: 600; line-height: 1.3; }
+.announcement-inner { width: 100%; margin: 0 auto; display: flex; justify-content: space-between; align-items: center; gap: 12px; flex-wrap: wrap; min-height: 32px; }
 .announcement-left { display: inline-flex; align-items: center; gap: 10px; flex-wrap: wrap; }
 .announcement-right { display: inline-flex; align-items: center; gap: 14px; flex-wrap: wrap; margin-left: auto; }
-.announcement-cursive {
-  font-family: var(--font-cursive);
-  font-size: 1.25rem;
-  font-weight: 700;
-  letter-spacing: 0.02em;
-  color: #FFE45E;
-  line-height: 1.15;
-  transform: translateY(-0.5px);
-  text-shadow: 0 1px 4px rgba(0, 0, 0, 0.4);
-}
+.announcement-cursive { font-family: var(--font-cursive); font-size: 1.45rem; font-weight: 700; letter-spacing: 0.02em; color: #FFE45E; line-height: 1.15; text-shadow: 0 1px 4px rgba(0, 0, 0, 0.35); white-space: nowrap; }
 .announcement-badge { display: inline-flex; align-items: center; background: rgba(255, 255, 255, 0.14); border: 1px solid rgba(255, 255, 255, 0.22); color: #FFFFFF; padding: 2px 8px; border-radius: 5px; font-weight: 700; letter-spacing: 0.02em; }
 .announcement-segment { display: inline-flex; align-items: center; color: #F8FAFC; }
 .announcement-muted { color: #E2E8F0; font-weight: 500; }
 .announcement-bar .icon-gold { color: var(--accent-yellow); }
 .announcement-bar .divider { color: rgba(255, 255, 255, 0.3); font-weight: 400; }
-.announcement-cta {
-  display: inline-flex;
-  align-items: center;
-  gap: 6px;
-  background: rgba(245, 196, 0, 0.18);
-  border: 1px solid rgba(245, 196, 0, 0.55);
-  color: #FFE45E;
-  padding: 4px 13px;
-  border-radius: 999px;
-  font-size: 13px;
-  font-weight: 700;
-  transition: var(--transition-smooth);
-}
-.announcement-cta .cta-icon { width: 14px; height: 14px; flex-shrink: 0; display: block; }
+.announcement-cta { display: inline-flex; align-items: center; gap: 7px; background: var(--accent-yellow); border: 1px solid var(--accent-yellow); color: var(--deep-navy-dark); padding: 6px 16px; border-radius: 999px; font-size: 13.5px; font-weight: 700; box-shadow: 0 2px 8px rgba(245, 196, 0, 0.25); transition: var(--transition-smooth); }
+.announcement-cta .cta-icon { width: 15px; height: 15px; flex-shrink: 0; display: block; stroke-width: 2.2; }
 .announcement-cta .inline-svg-icon { color: currentColor; margin-right: 2px; }
-.announcement-cta .cta-arrow { transition: transform 0.2s ease; display: inline-block; }
-.announcement-cta:hover { background: var(--accent-yellow); border-color: var(--accent-yellow); color: var(--deep-navy-dark); text-decoration: none; }
+.announcement-cta .cta-arrow { transition: transform 0.2s ease; display: inline-block; font-weight: 800; }
+.announcement-cta:hover { background: var(--accent-yellow-hover); border-color: var(--accent-yellow-hover); color: var(--deep-navy-dark); transform: translateY(-1px); text-decoration: none; }
 .announcement-cta:hover .cta-arrow { transform: translateX(2px); }
 
 /* Header & Navigation */
@@ -128,21 +41,7 @@ a:focus-visible, button:focus-visible { outline: 2.5px solid var(--royal-blue); 
 .logo-in { color: var(--bright-blue); font-size: 1.05rem; font-weight: 800; margin-left: 1px; }
 .logo-brand .logo-tagline-row { display: flex; align-items: center; gap: 5px; margin-top: 4px; opacity: 1; visibility: visible; }
 .logo-brand .tagline-line { display: none; }
-.logo-brand .tagline-text,
-.logo-brand .tagline-text * {
-  font-family: var(--font-body);
-  font-size: 12px;
-  font-weight: 700;
-  letter-spacing: 0.06em;
-  text-transform: uppercase;
-  white-space: nowrap;
-  color: #1E293B;
-  -webkit-text-fill-color: #1E293B;
-  opacity: 1;
-  visibility: visible;
-  display: inline-flex;
-  align-items: center;
-}
+.logo-brand .tagline-text, .logo-brand .tagline-text * { font-family: var(--font-body); font-size: 12px; font-weight: 700; letter-spacing: 0.02em; text-transform: none; white-space: nowrap; color: #1E293B; -webkit-text-fill-color: #1E293B; opacity: 1; visibility: visible; display: inline-flex; align-items: center; }
 .logo-brand .logo-tagline-row .tagline-separator { display: inline-block; color: #B45309; -webkit-text-fill-color: #B45309; font-size: 11px; opacity: 1; visibility: visible; }
 .main-navigation { flex: 1 1 auto; display: flex; justify-content: flex-end; min-width: 0; }
 .nav-links-list { list-style: none; display: flex; align-items: center; gap: 4px; flex-wrap: wrap; justify-content: flex-end; }
@@ -156,177 +55,47 @@ a:focus-visible, button:focus-visible { outline: 2.5px solid var(--royal-blue); 
 .hamburger-toggle { display: none; position: relative; flex-direction: column; justify-content: space-between; width: 24px; height: 18px; cursor: pointer; z-index: 102; background: transparent; border: none; padding: 0; }
 .hamburger-bar { width: 100%; height: 2.4px; background-color: var(--deep-navy); border-radius: 3px; transition: transform 0.3s ease, opacity 0.3s ease; }
 
-/* Hero Banner (Compact & Purposeful) */
-.sc-hero-banner {
-  width: 100%;
-  border-radius: 12px;
-  margin-bottom: 24px;
-  position: relative;
-  overflow: hidden;
-  background: radial-gradient(circle at 50% 30%, rgba(6, 73, 184, 0.38) 0%, rgba(6, 27, 79, 0.94) 58%, #041236 100%), linear-gradient(180deg, #061B4F 0%, #041236 100%);
-  padding: 16px 16px 18px 16px;
-  border: 1px solid rgba(255, 255, 255, 0.08);
-  text-align: center;
-  color: #FFFFFF;
-}
-.sc-hero-dots-left, .sc-hero-dots-right { position: absolute; top: 50%; transform: translateY(-50%); width: 114px; height: 76px; background-image: radial-gradient(rgba(56, 189, 248, 0.32) 1.8px, transparent 1.8px); background-size: 16px 16px; pointer-events: none; z-index: 1; }
-.sc-hero-dots-left { left: 22px; }
-.sc-hero-dots-right { right: 22px; }
-.sc-hero-inner { position: relative; z-index: 2; max-width: 1040px; margin: 0 auto; display: flex; flex-direction: column; align-items: center; }
-
-.sc-hero-eyebrow {
-  display: inline-block;
-  font-family: var(--font-heading);
-  font-size: 0.72rem;
-  font-weight: 700;
-  letter-spacing: 0.12em;
-  text-transform: uppercase;
-  color: #FFE45E;
-  background: rgba(245, 196, 0, 0.12);
-  border: 1px solid rgba(245, 196, 0, 0.32);
-  padding: 2px 10px;
-  border-radius: 999px;
-  margin-bottom: 6px;
-}
-
-.sc-hero-main-title {
-  font-family: var(--font-heading);
-  font-size: clamp(2rem, 4.1vw, 2.95rem);
-  font-weight: 800;
-  line-height: 1.08;
-  letter-spacing: -0.025em;
-  color: #FFFFFF;
-  margin-bottom: 6px;
-}
+/* Hero Banner (Compact) */
+.sc-hero-banner { width: 100%; border-radius: 14px; margin-bottom: 34px; position: relative; overflow: hidden; background: radial-gradient(circle at 50% 25%, rgba(6, 73, 184, 0.34) 0%, rgba(6, 27, 79, 0.96) 58%, #041236 100%), linear-gradient(180deg, #061B4F 0%, #041236 100%); padding: 15px 18px 17px 18px; border: 1px solid rgba(255, 255, 255, 0.08); text-align: center; color: #FFFFFF; }
+.sc-hero-dots-left, .sc-hero-dots-right { position: absolute; top: 48%; transform: translateY(-50%); width: 84px; height: 64px; background-image: radial-gradient(rgba(56, 189, 248, 0.42) 2px, transparent 2px); background-size: 15px 15px; pointer-events: none; z-index: 1; }
+.sc-hero-dots-left { left: 24px; }
+.sc-hero-dots-right { right: 24px; }
+.sc-hero-inner { position: relative; z-index: 2; max-width: 900px; margin: 0 auto; display: flex; flex-direction: column; align-items: center; }
+.sc-hero-eyebrow { position: relative; display: inline-flex; align-items: center; justify-content: center; font-family: var(--font-heading); font-size: 0.7rem; font-weight: 700; letter-spacing: 0.09em; text-transform: uppercase; color: #FFFFFF; background: rgba(255, 255, 255, 0.04); border: 1px solid rgba(255, 255, 255, 0.7); padding: 2px 14px; border-radius: 999px; margin-bottom: 6px; }
+.sc-hero-eyebrow::before, .sc-hero-eyebrow::after { content: ""; position: absolute; top: 50%; width: 40px; height: 1px; background: rgba(255, 255, 255, 0.5); pointer-events: none; }
+.sc-hero-eyebrow::before { right: calc(100% + 10px); }
+.sc-hero-eyebrow::after { left: calc(100% + 10px); }
+.sc-hero-main-title { font-family: var(--font-heading); font-size: clamp(1.75rem, 3.6vw, 2.55rem); font-weight: 800; line-height: 1.08; letter-spacing: -0.025em; color: #FFFFFF; margin-bottom: 7px; }
 .sc-hero-main-title span { color: var(--accent-yellow); }
-
-.sc-hero-session-row { display: inline-flex; align-items: center; justify-content: center; gap: 8px; flex-wrap: wrap; margin-bottom: 8px; }
-.sc-hero-session-text { font-family: var(--font-heading); font-size: clamp(0.95rem, 1.4vw, 1.1rem); font-weight: 700; color: #F8FAFC; }
-.sc-hero-session-sep { color: rgba(255, 255, 255, 0.45); font-size: 1rem; }
-.sc-hero-session-pill { background: var(--accent-yellow); color: var(--deep-navy-dark); font-family: var(--font-heading); font-size: 0.82rem; font-weight: 800; padding: 2px 12px; border-radius: 999px; box-shadow: 0 2px 8px rgba(245, 196, 0, 0.28); }
-
-.sc-hero-banner .sc-hero-desc {
-  font-family: var(--font-body);
-  font-size: 15px;
-  font-weight: 400;
-  color: #E2E8F0;
-  max-width: 760px;
-  width: 100%;
-  margin: 0 auto 11px auto;
-  line-height: 1.45;
-  text-align: center !important;
-}
-
-.sc-hero-quick-pills { display: flex; align-items: center; justify-content: center; flex-wrap: wrap; gap: 8px; margin-bottom: 12px; width: 100%; }
-.sc-quick-pill {
-  display: inline-flex;
-  align-items: center;
-  gap: 6px;
-  padding: 5px 12px;
-  border-radius: 8px;
-  background: rgba(11, 37, 94, 0.68);
-  border: 1px solid rgba(56, 189, 248, 0.34);
-  color: #F8FAFC;
-  font-family: var(--font-heading);
-  font-size: 12.5px;
-  font-weight: 600;
-  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.14);
-}
-.sc-quick-pill:hover { transform: translateY(-1.5px); background: rgba(16, 51, 126, 0.94); border-color: var(--accent-yellow); color: var(--accent-yellow); }
-.sc-qp-icon { width: 18px; height: 18px; border-radius: 4px; display: inline-flex; align-items: center; justify-content: center; color: var(--accent-yellow); flex-shrink: 0; }
-.sc-qp-icon svg { width: 15px; height: 15px; }
-
-.sc-hero-cta-row { display: flex; align-items: center; justify-content: center; flex-wrap: wrap; gap: 10px; }
-.sc-hero-btn-primary {
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  gap: 7px;
-  padding: 8px 22px;
-  border-radius: 10px;
-  background: var(--accent-yellow);
-  color: var(--deep-navy-dark);
-  font-family: var(--font-heading);
-  font-size: 14px;
-  font-weight: 800;
-  border: 1.5px solid var(--accent-yellow);
-  box-shadow: 0 4px 14px rgba(245, 196, 0, 0.28);
-}
-.sc-hero-btn-primary:hover { background: var(--accent-yellow-hover); border-color: var(--accent-yellow-hover); transform: translateY(-1.5px); box-shadow: 0 6px 18px rgba(245, 196, 0, 0.36); }
-
-.sc-hero-btn-secondary {
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  gap: 7px;
-  padding: 8px 18px;
-  border-radius: 10px;
-  background: rgba(255, 255, 255, 0.06);
-  color: #E2E8F0;
-  font-family: var(--font-heading);
-  font-size: 13.5px;
-  font-weight: 600;
-  border: 1px solid rgba(255, 255, 255, 0.28);
-}
-.sc-hero-btn-secondary:hover { background: rgba(255, 255, 255, 0.14); border-color: rgba(255, 255, 255, 0.55); color: #FFFFFF; transform: translateY(-1px); }
+.sc-hero-session-row { display: inline-flex; align-items: center; justify-content: center; gap: 10px; flex-wrap: wrap; margin-bottom: 8px; }
+.sc-hero-session-row::before, .sc-hero-session-row::after { content: ""; display: inline-block; width: 42px; height: 1px; background: rgba(255, 255, 255, 0.5); flex-shrink: 0; }
+.sc-hero-session-text { display: inline-flex; align-items: center; justify-content: center; font-family: var(--font-heading); font-size: 0.82rem; font-weight: 700; color: #FFFFFF; background: rgba(255, 255, 255, 0.04); border: 1px solid rgba(255, 255, 255, 0.7); padding: 2px 14px; border-radius: 999px; }
+.sc-hero-session-pill { display: inline-flex; align-items: center; justify-content: center; background: var(--accent-yellow); color: var(--deep-navy-dark); font-family: var(--font-heading); font-size: 0.82rem; font-weight: 800; padding: 3px 14px; border-radius: 999px; box-shadow: 0 2px 8px rgba(245, 196, 0, 0.25); }
+.sc-hero-banner .sc-hero-desc { font-family: var(--font-body); font-size: 13.5px; font-weight: 400; color: #E2E8F0; max-width: 650px; width: 100%; margin: 0 auto 12px auto; line-height: 1.4; text-align: center !important; }
+.sc-hero-cta-row { display: flex; align-items: center; justify-content: center; flex-wrap: wrap; gap: 10px; margin-bottom: 12px; }
+.sc-hero-btn-primary { display: inline-flex; align-items: center; justify-content: center; gap: 7px; min-height: 38px; min-width: 185px; padding: 7px 22px; border-radius: 999px; background: var(--accent-yellow); color: var(--deep-navy-dark); font-family: var(--font-heading); font-size: 14px; font-weight: 800; border: 1.5px solid var(--accent-yellow); box-shadow: 0 3px 10px rgba(245, 196, 0, 0.25); }
+.sc-hero-btn-primary:hover { background: var(--accent-yellow-hover); border-color: var(--accent-yellow-hover); transform: translateY(-1.5px); box-shadow: 0 5px 14px rgba(245, 196, 0, 0.34); }
+.sc-hero-btn-secondary { display: inline-flex; align-items: center; justify-content: center; gap: 7px; min-height: 38px; min-width: 185px; padding: 7px 22px; border-radius: 999px; background: rgba(255, 255, 255, 0.04); color: #FFFFFF; font-family: var(--font-heading); font-size: 14px; font-weight: 700; border: 1.5px solid rgba(255, 255, 255, 0.85); }
+.sc-hero-btn-secondary:hover { background: rgba(255, 255, 255, 0.14); border-color: #FFFFFF; color: #FFFFFF; transform: translateY(-1px); }
 .sc-hero-btn-primary svg, .sc-hero-btn-secondary svg { width: 15px; height: 15px; flex-shrink: 0; }
+.sc-hero-quick-pills { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 10px; width: 100%; max-width: 740px; margin: 0 auto; }
+.sc-quick-pill { display: flex; align-items: center; justify-content: center; gap: 8px; padding: 7px 12px; border-radius: 10px; background: rgba(6, 27, 79, 0.55); border: 1px solid rgba(255, 255, 255, 0.65); color: #FFFFFF; font-family: var(--font-heading); font-size: 12.5px; font-weight: 700; text-align: left; line-height: 1.2; white-space: nowrap; box-shadow: 0 2px 6px rgba(0, 0, 0, 0.14); }
+.sc-quick-pill:hover { transform: translateY(-1.5px); background: rgba(20, 52, 122, 0.92); border-color: var(--accent-yellow); color: var(--accent-yellow); }
+.sc-qp-icon { width: 18px; height: 18px; display: inline-flex; align-items: center; justify-content: center; color: var(--accent-yellow); flex-shrink: 0; }
+.sc-qp-icon svg { width: 16px; height: 16px; }
+.sc-qp-label { display: block; }
 
 /* Main Content & Sections */
 .main-content.container-inner { width: 100%; max-width: 1282px; display: flex; flex-direction: column; align-items: center; margin: 14px auto 0 auto; padding: 0 16px; }
 .sc-widget-container { width: 100%; max-width: 1250px; margin: 0 auto; padding: 20px 18px; position: relative; background: var(--card); border: 1px solid var(--border); border-radius: 16px; box-shadow: var(--shadow-card); }
 .sc-main-grid { display: flex; flex-direction: column; gap: 30px; margin-bottom: 16px; }
 .sc-column { width: 100%; padding: 26px 14px 16px 14px; border-radius: 12px; position: relative; box-shadow: var(--shadow-card); }
-.sc-section-title {
-  font-family: var(--font-heading);
-  font-size: 17px;
-  letter-spacing: 0.03em;
-  font-weight: 700;
-  text-transform: uppercase;
-  text-align: center;
-  padding: 7px 24px;
-  border-radius: 999px;
-  box-shadow: 0 2.5px 0 var(--accent-yellow);
-  width: fit-content;
-  max-width: calc(100% - 32px);
-  margin: -42px auto 10px auto;
-  position: relative;
-  z-index: 2;
-  background-color: var(--deep-navy);
-  color: #FFFFFF;
-  border: 1px solid var(--deep-navy);
-}
-.sc-column-a .sc-section-title {
-  background-color: #0649B8;
-  border-color: #0649B8;
-  box-shadow: 0 2.5px 0 #93C5FD;
-}
-.sc-column-b .sc-section-title {
-  background-color: #061B4F;
-  border-color: #061B4F;
-  box-shadow: 0 2.5px 0 #F5C400;
-}
-.sc-column-c .sc-section-title {
-  background-color: #047857;
-  border-color: #047857;
-  box-shadow: 0 2.5px 0 #6EE7B7;
-}
-.sc-column-d .sc-section-title {
-  background-color: #0F172A;
-  border-color: #0F172A;
-  box-shadow: 0 2.5px 0 #94A3B8;
-}
-.sc-section-subtitle {
-  font-family: var(--font-body);
-  font-size: 14px;
-  font-weight: 500;
-  color: #334155;
-  text-align: center;
-  margin: 0 auto 14px auto;
-  max-width: 780px;
-  position: relative;
-  z-index: 2;
-  line-height: 1.45;
-}
+.sc-section-title { font-family: var(--font-heading); font-size: 17px; letter-spacing: 0.03em; font-weight: 700; text-transform: uppercase; text-align: center; padding: 7px 24px; border-radius: 999px; box-shadow: 0 2.5px 0 var(--accent-yellow); width: fit-content; max-width: calc(100% - 32px); margin: -42px auto 10px auto; position: relative; z-index: 2; background-color: var(--deep-navy); color: #FFFFFF; border: 1px solid var(--deep-navy); }
+.sc-column-a .sc-section-title { background-color: #0649B8; border-color: #0649B8; box-shadow: 0 2.5px 0 #93C5FD; }
+.sc-column-b .sc-section-title { background-color: #061B4F; border-color: #061B4F; box-shadow: 0 2.5px 0 #F5C400; }
+.sc-column-c .sc-section-title { background-color: #047857; border-color: #047857; box-shadow: 0 2.5px 0 #6EE7B7; }
+.sc-column-d .sc-section-title { background-color: #0F172A; border-color: #0F172A; box-shadow: 0 2.5px 0 #94A3B8; }
+.sc-section-subtitle { font-family: var(--font-body); font-size: 14px; font-weight: 500; color: #334155; text-align: center; margin: 0 auto 14px auto; max-width: 780px; position: relative; z-index: 2; line-height: 1.45; }
 .sc-column-a { background-color: var(--sec-a-bg); border: 1px solid var(--sec-a-border); }
 .sc-column-b { background-color: var(--sec-b-bg); border: 1px solid var(--sec-b-border); }
 .sc-column-c { background-color: var(--sec-c-bg); border: 1px solid var(--sec-c-border); }
@@ -338,7 +107,7 @@ a:focus-visible, button:focus-visible { outline: 2.5px solid var(--royal-blue); 
 .sc-custom-card:hover { transform: translateY(-2px); box-shadow: var(--shadow-soft); border-color: var(--border-strong); }
 .sc-unit-badge { position: relative; z-index: 1; display: flex; justify-content: space-between; align-items: center; gap: 6px; padding: 3px 4px; background: var(--bg-cream); border: 1px solid var(--border); border-radius: 6px; width: 100%; margin-bottom: 9px; }
 .sc-unit-badge > span:first-child { display: inline-flex; align-items: center; gap: 3px; background: var(--deep-navy); color: #FFFFFF; font-family: var(--font-body); font-size: 12px; font-weight: 600; padding: 2px 7px; border-radius: 4px; letter-spacing: 0.2px; line-height: 1.25; white-space: nowrap; }
-.sc-unit-badge > span:last-child { margin-left: auto; display: inline-flex; align-items: center; justify-content: center; background: var(--warm-cream); color: #78350F; border: 1px solid #F59E0B; font-family: var(--font-body); font-size: 12px; font-weight: 700; padding: 2px 7px; border-radius: 4px; line-height: 1.25; white-space: nowrap; }
+.sc-unit-badge > span:last-child:not(:first-child) { margin-left: auto; display: inline-flex; align-items: center; justify-content: center; background: var(--warm-cream); color: #78350F; border: 1px solid #F59E0B; font-family: var(--font-body); font-size: 12px; font-weight: 700; padding: 2px 7px; border-radius: 4px; line-height: 1.25; white-space: nowrap; }
 .sc-unit-badge .sc-badge-hl { color: var(--accent-yellow); font-weight: 700; }
 .sc-unit-badge .sc-badge-dot { color: #FFFFFF; margin: 0 1px; opacity: 0.85; }
 .sc-custom-card h3, .sc-custom-card h4 { position: relative; z-index: 1; font-family: var(--font-heading); font-size: 17px; font-weight: 700; letter-spacing: -0.015em; margin: 0 0 12px 0; padding-bottom: 8px; color: var(--deep-navy); text-align: center; line-height: 1.3; }
@@ -355,8 +124,7 @@ a:focus-visible, button:focus-visible { outline: 2.5px solid var(--royal-blue); 
 .sc-card-links:has(> a:nth-child(3):last-child) > a:first-child { grid-column: span 2; min-height: 38px; padding: 6px 10px; }
 .sc-card-links:has(> a:nth-child(4):last-child) { grid-template-columns: repeat(2, 1fr); gap: 6px; }
 .sc-card-links:has(> a:nth-child(5):last-child) { grid-template-columns: repeat(6, 1fr); gap: 6px; }
-.sc-card-links:has(> a:nth-child(5):last-child) > a:nth-child(1),
-.sc-card-links:has(> a:nth-child(5):last-child) > a:nth-child(2) { grid-column: span 3; min-height: 38px; padding: 6px 10px; }
+.sc-card-links:has(> a:nth-child(5):last-child) > a:nth-child(1), .sc-card-links:has(> a:nth-child(5):last-child) > a:nth-child(2) { grid-column: span 3; min-height: 38px; padding: 6px 10px; }
 .sc-card-links:has(> a:nth-child(5):last-child) > a:nth-child(n+3) { grid-column: span 2; }
 .sc-card-links.sc-links-sets { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 7px; margin: auto 0; width: 100%; max-height: none; overflow: visible; padding-right: 0; }
 .sc-card-links.sc-links-sets > a { grid-column: span 1 !important; min-height: 38px; padding: 6px 10px; }
@@ -367,43 +135,34 @@ a:focus-visible, button:focus-visible { outline: 2.5px solid var(--royal-blue); 
 .sc-card-links .sc-btn-label { flex: 0 0 auto; font-family: var(--font-body); font-weight: 600; font-size: 13px; line-height: 14px; letter-spacing: -0.01em; display: inline-flex; align-items: center; }
 .sc-card-links .sc-btn-arrow { width: 14px; height: 14px; border-radius: 50%; display: inline-flex; align-items: center; justify-content: center; flex-shrink: 0; transition: transform 0.18s ease, background-color 0.18s ease, color 0.18s ease; }
 .sc-card-links .sc-btn-arrow svg { width: 7.5px; height: 7.5px; stroke-width: 3.2; }
-
 .sc-btn-oneshot { background: #FFF5F5; color: #991B1B; border: 1px solid #FECACA; }
 .sc-btn-oneshot .sc-svg-icon { color: #DC2626; }
 .sc-btn-oneshot .sc-btn-arrow { background: #FEE2E2; color: #991B1B; }
 .sc-btn-oneshot:hover:not(.sc-locked) { background: #DC2626; border-color: #DC2626; color: #FFFFFF; }
-
 .sc-btn-notes { background: #F0F7FF; color: #053991; border: 1px solid #BFDBFE; }
 .sc-btn-notes .sc-svg-icon { color: #0649B8; }
 .sc-btn-notes .sc-btn-arrow { background: #DBEAFE; color: #053991; }
 .sc-btn-notes:hover:not(.sc-locked) { background: #0649B8; border-color: #0649B8; color: #FFFFFF; }
-
 .sc-btn-pyq { background: #FFFDF0; color: #78350F; border: 1px solid #FDE68A; }
 .sc-btn-pyq .sc-svg-icon { color: #B45309; }
 .sc-btn-pyq .sc-btn-arrow { background: #FEF3C7; color: #78350F; }
 .sc-btn-pyq:hover:not(.sc-locked) { background: #D97706; border-color: #D97706; color: #FFFFFF; }
-
 .sc-btn-dpp { background: #F0FDF7; color: #065F46; border: 1px solid #A7F3D0; }
 .sc-btn-dpp .sc-svg-icon { color: #059669; }
 .sc-btn-dpp .sc-btn-arrow { background: #D1FAE5; color: #065F46; }
 .sc-btn-dpp:hover:not(.sc-locked) { background: #059669; border-color: #059669; color: #FFFFFF; }
-
 .sc-btn-mcq { background: #F8F5FF; color: #4C1D95; border: 1px solid #DDD6FE; }
 .sc-btn-mcq .sc-svg-icon { color: #6D28D9; }
 .sc-btn-mcq .sc-btn-arrow { background: #EDE9FE; color: #4C1D95; }
 .sc-btn-mcq:hover:not(.sc-locked) { background: #6D28D9; border-color: #6D28D9; color: #FFFFFF; }
-
 .sc-btn-pro { background: #F1F5F9; color: #061B4F; border: 1px solid #CBD5E1; }
 .sc-btn-pro .sc-svg-icon { color: #061B4F; }
 .sc-btn-pro .sc-btn-arrow { background: #E2E8F0; color: #061B4F; }
 .sc-btn-pro:hover:not(.sc-locked) { background: #061B4F; border-color: #061B4F; color: #FFFFFF; }
-
 .sc-card-links a:hover:not(.sc-locked) { transform: translateY(-1px); box-shadow: 0 3px 6px rgba(6, 27, 79, 0.12); }
 .sc-card-links a:hover:not(.sc-locked) .sc-svg-icon { color: #FFFFFF; }
 .sc-card-links a:hover:not(.sc-locked) .sc-btn-arrow { background: rgba(255, 255, 255, 0.25); color: #FFFFFF; transform: translateX(1.5px); }
-
-.sc-cards-grid > .sc-custom-card:nth-last-child(2):nth-child(3n+1),
-.sc-cards-grid > .sc-custom-card:last-child:nth-child(3n+2) { grid-column: span 3; }
+.sc-cards-grid > .sc-custom-card:nth-last-child(2):nth-child(3n+1), .sc-cards-grid > .sc-custom-card:last-child:nth-child(3n+2) { grid-column: span 3; }
 .sc-cards-grid > .sc-custom-card:last-child:nth-child(3n+1) { grid-column: span 6; }
 .sc-cards-grid > .sc-custom-card:last-child:nth-child(3n+1) .sc-card-links { grid-template-columns: repeat(6, 1fr); gap: 5px; }
 .sc-cards-grid > .sc-custom-card:last-child:nth-child(3n+1) .sc-card-links:has(> a:only-child) { grid-template-columns: 1fr; }
@@ -412,21 +171,11 @@ a:focus-visible, button:focus-visible { outline: 2.5px solid var(--royal-blue); 
 .sc-cards-grid > .sc-custom-card:last-child:nth-child(3n+1) .sc-card-links:has(> a:nth-child(3):last-child) { grid-template-columns: repeat(2, 1fr); }
 .sc-cards-grid > .sc-custom-card:last-child:nth-child(3n+1) .sc-card-links:has(> a:nth-child(3):last-child) > a:first-child { grid-column: span 2; }
 .sc-cards-grid > .sc-custom-card:last-child:nth-child(3n+1) .sc-card-links:has(> a:nth-child(5):last-child) { grid-template-columns: repeat(6, 1fr); }
-.sc-cards-grid > .sc-custom-card:last-child:nth-child(3n+1) .sc-card-links:has(> a:nth-child(5):last-child) > a:nth-child(1),
-.sc-cards-grid > .sc-custom-card:last-child:nth-child(3n+1) .sc-card-links:has(> a:nth-child(5):last-child) > a:nth-child(2) { grid-column: span 3; }
+.sc-cards-grid > .sc-custom-card:last-child:nth-child(3n+1) .sc-card-links:has(> a:nth-child(5):last-child) > a:nth-child(1), .sc-cards-grid > .sc-custom-card:last-child:nth-child(3n+1) .sc-card-links:has(> a:nth-child(5):last-child) > a:nth-child(2) { grid-column: span 3; }
 .sc-cards-grid > .sc-custom-card:last-child:nth-child(3n+1) .sc-card-links:has(> a:nth-child(5):last-child) > a:nth-child(n+3) { grid-column: span 2; }
 
 /* Locked Links */
-.sc-card-links a.sc-locked {
-  background: #F1F5F9;
-  color: #334155;
-  border: 1.2px dashed #94A3B8;
-  justify-content: center;
-  gap: 5px;
-  cursor: not-allowed;
-  box-shadow: none;
-  transform: none;
-}
+.sc-card-links a.sc-locked { background: #F1F5F9; color: #334155; border: 1.2px dashed #94A3B8; justify-content: center; gap: 5px; cursor: not-allowed; box-shadow: none; transform: none; }
 .sc-card-links a.sc-locked .sc-btn-arrow { display: none; }
 .sc-card-links a.sc-locked .sc-btn-label { flex: 0 0 auto; color: #334155; }
 .sc-card-links a.sc-locked .sc-svg-icon { color: #475569; }
@@ -483,22 +232,18 @@ a:focus-visible, button:focus-visible { outline: 2.5px solid var(--royal-blue); 
 @media (max-width: 1024px) {
   .nav-links-list { gap: 4px; }
   .nav-link { font-size: 0.90rem; padding: 5px 9px; }
-  .sc-hero-dots-left, .sc-hero-dots-right { opacity: 0.45; width: 72px; }
+  .sc-hero-dots-left, .sc-hero-dots-right { opacity: 0.45; width: 64px; }
 }
 @media (max-width: 992px) {
   .sc-cards-grid { grid-template-columns: repeat(2, 1fr); }
-  .sc-custom-card,
-  .sc-cards-grid > .sc-custom-card:last-child:nth-child(3n+1),
-  .sc-cards-grid > .sc-custom-card:nth-last-child(2):nth-child(3n+1),
-  .sc-cards-grid > .sc-custom-card:last-child:nth-child(3n+2) { grid-column: span 1; }
+  .sc-custom-card, .sc-cards-grid > .sc-custom-card:last-child:nth-child(3n+1), .sc-cards-grid > .sc-custom-card:nth-last-child(2):nth-child(3n+1), .sc-cards-grid > .sc-custom-card:last-child:nth-child(3n+2) { grid-column: span 1; }
   .sc-cards-grid > .sc-custom-card:last-child:nth-child(2n+1) { grid-column: span 2; }
   .sc-card-links, .sc-cards-grid > .sc-custom-card:last-child:nth-child(3n+1) .sc-card-links { grid-template-columns: repeat(3, 1fr); }
   .sc-card-links:has(> a:only-child), .sc-card-links:has(> a:first-child:nth-last-child(2)) { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .sc-card-links:has(> a:nth-child(3):last-child) { grid-template-columns: repeat(2, 1fr); }
   .sc-card-links:has(> a:nth-child(3):last-child) > a:first-child { grid-column: span 2; }
   .sc-card-links:has(> a:nth-child(5):last-child) { grid-template-columns: repeat(6, 1fr); }
-  .sc-card-links:has(> a:nth-child(5):last-child) > a:nth-child(1),
-  .sc-card-links:has(> a:nth-child(5):last-child) > a:nth-child(2) { grid-column: span 3; }
+  .sc-card-links:has(> a:nth-child(5):last-child) > a:nth-child(1), .sc-card-links:has(> a:nth-child(5):last-child) > a:nth-child(2) { grid-column: span 3; }
   .sc-card-links:has(> a:nth-child(5):last-child) > a:nth-child(n+3) { grid-column: span 2; }
 }
 @media (max-width: 880px) {
@@ -511,36 +256,34 @@ a:focus-visible, button:focus-visible { outline: 2.5px solid var(--royal-blue); 
   .nav-link.active { background: #EFF6FF; border-color: #BFDBFE; }
 }
 @media (max-width: 768px) {
-  .sc-hero-banner .sc-hero-desc { white-space: normal; font-size: 15px; }
+  .sc-hero-banner .sc-hero-desc { white-space: normal; font-size: 13.5px; }
+  .sc-hero-quick-pills { grid-template-columns: repeat(2, minmax(0, 1fr)); max-width: 500px; }
 }
 @media (max-width: 680px) {
-  .announcement-bar { width: calc(100% - 16px); margin-top: 8px; border-radius: 12px 12px 0 0; padding: 7px 12px; }
+  .announcement-bar { width: calc(100% - 16px); margin-top: 8px; border-radius: 12px 12px 0 0; padding: 8px 12px; }
   .site-header { width: calc(100% - 16px); border-radius: 0 0 12px 12px; padding: 0 12px; }
-  .announcement-inner { justify-content: center; text-align: center; }
-  .announcement-right { margin-left: 0; justify-content: center; gap: 10px; }
-  .announcement-cursive { font-size: 1.15rem; }
+  .announcement-inner { justify-content: center; text-align: center; gap: 8px; }
+  .announcement-left { justify-content: center; width: 100%; }
+  .announcement-right { margin-left: 0; justify-content: center; width: 100%; gap: 8px 12px; }
+  .announcement-cursive { font-size: 1.25rem; }
   .announcement-bar .divider, .hide-mobile { display: none; }
-  .sc-hero-banner { padding: 15px 12px 16px 12px; margin-bottom: 22px; }
-  .sc-hero-dots-left, .sc-hero-dots-right { display: none; }
-  .sc-hero-quick-pills { gap: 7px; }
-  .sc-quick-pill { padding: 5px 10px; font-size: 12.5px; }
-  .sc-hero-cta-row { flex-direction: column; width: 100%; }
-  .sc-hero-btn-primary, .sc-hero-btn-secondary { width: 100%; }
+  .sc-hero-banner { padding: 14px 12px 16px 12px; margin-bottom: 28px; }
+  .sc-hero-dots-left, .sc-hero-dots-right, .sc-hero-eyebrow::before, .sc-hero-eyebrow::after, .sc-hero-session-row::before, .sc-hero-session-row::after { display: none; }
+  .sc-hero-cta-row { flex-direction: column; width: 100%; gap: 8px; margin-bottom: 12px; }
+  .sc-hero-btn-primary, .sc-hero-btn-secondary { width: 100%; min-width: 0; }
+  .sc-hero-quick-pills { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 7px; }
+  .sc-quick-pill { padding: 8px 10px; font-size: 12px; gap: 6px; white-space: normal; justify-content: flex-start; }
   .main-content.container-inner { padding: 0 8px; margin-top: 12px; }
   .sc-widget-container { padding: 14px 10px; border-radius: 12px; }
   .sc-section-title { font-size: 15px; padding: 6px 14px; margin: -36px auto 10px auto; width: 92%; }
   .sc-cards-grid { grid-template-columns: 1fr; gap: 10px; }
   .sc-custom-card, .sc-cards-grid > .sc-custom-card:last-child:nth-child(2n+1) { grid-column: 1 / -1; padding: 10px; }
-  .sc-card-links,
-  .sc-cards-grid > .sc-custom-card:nth-last-child(2):nth-child(3n+1) .sc-card-links,
-  .sc-cards-grid > .sc-custom-card:last-child:nth-child(3n+2) .sc-card-links,
-  .sc-cards-grid > .sc-custom-card:last-child:nth-child(3n+1) .sc-card-links { grid-template-columns: repeat(2, 1fr); gap: 6px; }
+  .sc-card-links, .sc-cards-grid > .sc-custom-card:nth-last-child(2):nth-child(3n+1) .sc-card-links, .sc-cards-grid > .sc-custom-card:last-child:nth-child(3n+2) .sc-card-links, .sc-cards-grid > .sc-custom-card:last-child:nth-child(3n+1) .sc-card-links { grid-template-columns: repeat(2, 1fr); gap: 6px; }
   .sc-card-links:has(> a:only-child), .sc-card-links:has(> a:first-child:nth-last-child(2)) { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .sc-card-links:has(> a:nth-child(3):last-child) { grid-template-columns: repeat(2, 1fr); }
   .sc-card-links:has(> a:nth-child(3):last-child) > a:first-child { grid-column: span 2; }
   .sc-card-links:has(> a:nth-child(5):last-child) { grid-template-columns: repeat(6, 1fr); gap: 6px; }
-  .sc-card-links:has(> a:nth-child(5):last-child) > a:nth-child(1),
-  .sc-card-links:has(> a:nth-child(5):last-child) > a:nth-child(2) { grid-column: span 3; min-height: 38px; padding: 6px 8px; }
+  .sc-card-links:has(> a:nth-child(5):last-child) > a:nth-child(1), .sc-card-links:has(> a:nth-child(5):last-child) > a:nth-child(2) { grid-column: span 3; min-height: 38px; padding: 6px 8px; }
   .sc-card-links:has(> a:nth-child(5):last-child) > a:nth-child(n+3) { grid-column: span 2; }
   .sc-card-links a { min-height: 38px; padding: 6px 8px; }
   .sc-card-links .sc-btn-label { font-size: 13px; }
@@ -550,838 +293,3 @@ a:focus-visible, button:focus-visible { outline: 2.5px solid var(--royal-blue); 
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after { animation-duration: 0.01ms !important; animation-iteration-count: 1 !important; transition-duration: 0.01ms !important; scroll-behavior: auto !important; }
 }
-```[cite: 1]
-
-### 2. `syllabus.js`
-
-```javascript
-document.addEventListener('DOMContentLoaded', function() {
-  // 1. Dynamic Footer Year
-  const yearEl = document.getElementById('current-year');
-  if (yearEl) yearEl.textContent = new Date().getFullYear();
-
-  // 2. Centralized, Content-Refined SVG Icons
-  const CARD_ICONS = {
-    download: `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path><polyline points="7 10 12 15 17 10"></polyline><line x1="12" y1="15" x2="12" y2="3"></line></svg>`,
-    viewnow: `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"></path><circle cx="12" cy="12" r="3"></circle></svg>`,
-    details: `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"></circle><line x1="12" y1="16" x2="12" y2="12"></line><line x1="12" y1="8" x2="12.01" y2="8"></line></svg>`,
-    oneshot: `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="5" width="15" height="14" rx="2.5"></rect><polygon points="22 7 17 12 22 17 22 7" fill="currentColor"></polygon><polygon points="8 9.5 13 12 8 14.5 8 9.5" fill="currentColor"></polygon></svg>`,
-    notes: `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"></path><polyline points="14 2 14 8 20 8"></polyline><line x1="8" y1="13" x2="16" y2="13"></line><line x1="8" y1="17" x2="13" y2="17"></line></svg>`,
-    mcq: `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 11l3 3L22 4"></path><path d="M21 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11"></path></svg>`,
-    mcqs: `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 11l3 3L22 4"></path><path d="M21 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11"></path></svg>`,
-    dpp: `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h7"></path><path d="M14 2v6h6"></path><line x1="8" y1="11" x2="14" y2="11"></line><line x1="8" y1="15" x2="12" y2="15"></line><path d="M18.5 14.5a1.8 1.8 0 0 1 2.5 2.5L16 22l-3.5 1 1-3.5 5-5z"></path></svg>`,
-    skillbuilder: `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"></polygon></svg>`,
-    pro: `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polygon points="6 3 18 3 22 9 12 21 2 9 6 3"></polygon><line x1="2" y1="9" x2="22" y2="9"></line><polyline points="12 21 8 9 10 3"></polyline><polyline points="12 21 16 9 14 3"></polyline></svg>`,
-    pyq: `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 20H4a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2v1"></path><rect x="8" y="6" width="13" height="16" rx="2"></rect><line x1="11.5" y1="11" x2="17.5" y2="11"></line><line x1="11.5" y1="14.5" x2="17.5" y2="14.5"></line><line x1="11.5" y1="18" x2="15" y2="18"></line></svg>`,
-    pyqs: `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 20H4a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2v1"></path><rect x="8" y="6" width="13" height="16" rx="2"></rect><line x1="11.5" y1="11" x2="17.5" y2="11"></line><line x1="11.5" y1="14.5" x2="17.5" y2="14.5"></line><line x1="11.5" y1="18" x2="15" y2="18"></line></svg>`,
-    lock: `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="11" width="16" height="10" rx="2.5" ry="2.5"></rect><path d="M8 11V7a4 4 0 0 1 8 0v4"></path></svg>`,
-    chevronRight: `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><polyline points="9 18 15 12 9 6"></polyline></svg>`
-  };
-
-  const toast = document.getElementById('scToast');
-  let toastTimeout;
-  function showToast(msg) {
-    if (!toast) return;
-    toast.textContent = msg;
-    toast.classList.add('show');
-    clearTimeout(toastTimeout);
-    toastTimeout = setTimeout(() => toast.classList.remove('show'), 3200);
-  }
-
-  // 3. Format Unit Badge Left Pill
-  document.querySelectorAll('.sc-unit-badge').forEach(badge => {
-    const firstSpan = badge.querySelector('span:first-child');
-    if (!firstSpan || firstSpan.querySelector('.sc-badge-hl')) return;
-
-    const rawText = firstSpan.textContent.trim();
-    if (rawText.includes('·') || rawText.includes('•')) {
-      const parts = rawText.split(/[·•]/);
-      const prefix = parts[0].trim();
-      const suffix = parts.slice(1).join('·').trim();
-      firstSpan.innerHTML = `<span class="sc-badge-hl">${prefix}</span><span class="sc-badge-dot">•</span><span>${suffix}</span>`;
-    } else {
-      firstSpan.innerHTML = `<span class="sc-badge-hl">${rawText}</span>`;
-    }
-  });
-
-  // 4. Prepend SVG Icons & Append Chevron Badges on Card Action Links
-  document.querySelectorAll('.sc-card-links a').forEach(link => {
-    link.querySelectorAll('svg:not(.sc-svg-icon svg):not(.sc-btn-arrow svg)').forEach(el => el.remove());
-    if (link.querySelector('.sc-svg-icon')) return;
-
-    const text = link.textContent.trim();
-    const key = text.toLowerCase().replace(/[\s_-]+/g, '');
-    const isSkillBuilder = key === 'skillbuilder';
-
-    const icon =
-      CARD_ICONS[key] ||
-      CARD_ICONS[text.toLowerCase()] ||
-      (link.classList.contains('sc-btn-oneshot') ? CARD_ICONS.oneshot : '') ||
-      (link.classList.contains('sc-btn-notes') ? CARD_ICONS.notes : '') ||
-      (link.classList.contains('sc-btn-mcq') ? CARD_ICONS.mcqs : '') ||
-      (link.classList.contains('sc-btn-dpp') ? CARD_ICONS.dpp : '') ||
-      (link.classList.contains('sc-btn-pyq') ? CARD_ICONS.pyq : '') ||
-      (link.classList.contains('sc-btn-pro') ? CARD_ICONS.pro : '') ||
-      CARD_ICONS.notes;
-
-    const iconMarkup = isSkillBuilder ? '' : `<span class="sc-svg-icon">${icon}</span>`;
-
-    link.innerHTML = `
-      ${iconMarkup}
-      <span class="sc-btn-label">${text}</span>
-      <span class="sc-btn-arrow" aria-hidden="true">${CARD_ICONS.chevronRight}</span>
-    `;
-  });
-
-  // 5. Lock Unready Links (# or empty href) with Coming Soon Toast & Normalize Ready Links
-  const isExternalMediaOrDrive = url =>
-    url && (
-      url.includes('youtube.com') ||
-      url.includes('youtu.be') ||
-      url.includes('drive.google.com') ||
-      url.includes('vimeo.com')
-    );
-
-  document.querySelectorAll('.sc-custom-card .sc-card-links a').forEach(link => {
-    const href = link.getAttribute('href');
-    const isReady = href && href !== '#' && href.trim() !== '';
-    if (!isReady) {
-      link.removeAttribute('target');
-      link.removeAttribute('rel');
-      link.classList.add('sc-locked');
-      link.setAttribute('aria-disabled', 'true');
-      let iconSpan = link.querySelector('.sc-svg-icon');
-      if (!iconSpan) {
-        iconSpan = document.createElement('span');
-        iconSpan.className = 'sc-svg-icon';
-        link.insertBefore(iconSpan, link.firstChild);
-      }
-      iconSpan.innerHTML = CARD_ICONS.lock;
-      link.addEventListener('click', e => {
-        e.preventDefault();
-        showToast('🚧 Coming Soon: This study resource is currently being prepared.');
-      });
-    } else if (isExternalMediaOrDrive(href)) {
-      link.setAttribute('target', '_blank');
-      link.setAttribute('rel', 'noopener noreferrer');
-    } else {
-      link.removeAttribute('target');
-      link.removeAttribute('rel');
-    }
-  });
-
-  // 6. Smooth Scroll for Hero Quick-Jump & CTA Anchor Links
-  const header = document.querySelector('.site-header');
-  document.querySelectorAll('.sc-hero-tab').forEach(tab => {
-    tab.addEventListener('click', function(e) {
-      const href = this.getAttribute('href');
-      if (!href || !href.startsWith('#') || href.length <= 1) return;
-
-      const target = document.getElementById(href.substring(1));
-      if (!target) return;
-
-      e.preventDefault();
-      const headerHeight = header ? header.getBoundingClientRect().height : 0;
-      window.scrollTo({
-        top: target.getBoundingClientRect().top + window.scrollY - (headerHeight + 18),
-        behavior: 'smooth'
-      });
-    });
-  });
-
-  // 7. Video Modal Intercept
-  const videoModal = document.getElementById('scVideoModal');
-  const btnStay = document.getElementById('scModalStay');
-  const btnWatch = document.getElementById('scModalWatch');
-  let currentVideoUrl = '';
-
-  const isVideoUrl = url => url && (url.includes('youtube.com') || url.includes('youtu.be') || url.includes('vimeo.com'));
-
-  document.querySelectorAll('.sc-btn-oneshot').forEach(link => {
-    link.addEventListener('click', function(e) {
-      const href = this.getAttribute('href');
-      if (href && href !== '#' && !this.classList.contains('sc-locked') && isVideoUrl(href) && videoModal) {
-        e.preventDefault();
-        currentVideoUrl = href;
-        videoModal.classList.add('show');
-        if (btnWatch) btnWatch.focus();
-      }
-    });
-  });
-
-  const closeModal = () => {
-    if (videoModal) videoModal.classList.remove('show');
-    currentVideoUrl = '';
-  };
-
-  if (videoModal) videoModal.addEventListener('click', e => { if (e.target === videoModal) closeModal(); });
-  if (btnStay) btnStay.addEventListener('click', closeModal);
-  if (btnWatch) {
-    btnWatch.addEventListener('click', () => {
-      if (currentVideoUrl) {
-        window.open(currentVideoUrl, '_blank', 'noopener,noreferrer');
-        closeModal();
-      }
-    });
-  }
-
-  // 8. Mobile Navigation Hamburger Menu Toggle
-  const hamburgerBtn = document.getElementById('hamburgerToggle');
-  const navMenu = document.getElementById('nav-menu');
-  if (hamburgerBtn && navMenu) {
-    hamburgerBtn.addEventListener('click', function() {
-      const isOpen = navMenu.classList.toggle('open');
-      this.setAttribute('aria-expanded', isOpen);
-    });
-  }
-
-  // 9. Reusable CBT Button Component
-  function buildCBTButtonHTML(href = '#', highlight = 'Attempt', text = 'Objective Questions') {
-    const targetAttr = isExternalMediaOrDrive(href) ? ' target="_blank" rel="noopener noreferrer"' : '';
-    return `
-      <div class="sc-cbt-wrapper">
-        <a href="${href}" class="sc-cbt-btn"${targetAttr}>
-          <span class="sc-cbt-doc-icon" aria-hidden="true">
-            <svg width="24" height="26" viewBox="0 0 32 34" fill="none">
-              <path d="M4 4C4 2.34315 5.34315 1 7 1H19L26 8V27C26 28.6569 24.6569 30 23 30H7C5.34315 30 4 28.6569 4 27V4Z" fill="#ffffff"/>
-              <path d="M19 1L26 8H21C19.8954 8 19 7.10457 19 6V1Z" fill="#BFDBFE"/>
-              <rect x="8" y="12" width="12" height="2" rx="1" fill="#0649B8"/>
-              <rect x="8" y="16" width="12" height="2" rx="1" fill="#0649B8"/>
-              <rect x="8" y="20" width="8" height="2" rx="1" fill="#0649B8"/>
-              <circle cx="24" cy="26" r="7" fill="#F5C400"/>
-              <path d="M21.2 26.2L23.1 28.1L26.8 24.2" stroke="#061B4F" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
-            </svg>
-          </span>
-          <span class="sc-cbt-label">
-            <strong class="sc-cbt-highlight">${highlight}</strong>
-            <span class="sc-cbt-subtext">${text}</span>
-          </span>
-          <span class="sc-cbt-divider" aria-hidden="true"></span>
-          <span class="sc-cbt-arrow" aria-hidden="true">
-            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round">
-              <line x1="5" y1="12" x2="19" y2="12"></line>
-              <polyline points="12 5 19 12 12 19"></polyline>
-            </svg>
-          </span>
-        </a>
-      </div>
-    `;
-  }
-
-  function initCBTButtons() {
-    document.querySelectorAll('.sc-cbt-section').forEach(section => {
-      const href = section.getAttribute('data-cbt-href') || '#';
-      const highlight = section.getAttribute('data-cbt-highlight') || 'Attempt';
-      const text = section.getAttribute('data-cbt-text') || 'Objective Questions';
-
-      if (!section.querySelector('.sc-cbt-btn')) {
-        section.innerHTML = buildCBTButtonHTML(href, highlight, text);
-      }
-
-      const btn = section.querySelector('.sc-cbt-btn');
-      if (btn) {
-        btn.addEventListener('click', e => {
-          const currentHref = btn.getAttribute('href');
-          if (!currentHref || currentHref === '#' || currentHref.trim() === '') {
-            e.preventDefault();
-            showToast('🚧 Coming Soon: This study resource is currently being prepared.');
-          }
-        });
-      }
-    });
-  }
-
-  window.renderCBTButton = function(targetSelector, options = {}) {
-    const container = typeof targetSelector === 'string' ? document.querySelector(targetSelector) : targetSelector;
-    if (!container) return;
-    const section = document.createElement('div');
-    section.className = 'sc-cbt-section';
-    section.setAttribute('data-cbt-href', options.href || '#');
-    section.setAttribute('data-cbt-highlight', options.highlight || 'Attempt');
-    section.setAttribute('data-cbt-text', options.text || 'Objective Questions');
-    container.appendChild(section);
-    initCBTButtons();
-  };
-
-  initCBTButtons();
-});
-```[cite: 2]
-
-### 3. `index.html`
-
-```html
-<!DOCTYPE html>
-<html lang="en-IN">
-<head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Class 11 Computer Science (083) Notes, Syllabus, MCQs &amp; Prep | SinghClasses.in</title>
-  <meta name="description" content="Class 11 Computer Science (Code 083) notes, OneShot videos, MCQs, DPPs, NCERT textbook, and syllabus for CBSE 2026-27 taught by Rohit Singh.">
-  <meta name="author" content="Rohit Singh">
-  <meta name="robots" content="index, follow, max-snippet:-1, max-image-preview:large, max-video-preview:-1">
-  <link rel="canonical" href="https://singhclasses.in/computer-science/class-11/index.html">
-
-  <!-- Open Graph Metadata -->
-  <meta property="og:type" content="website">
-  <meta property="og:site_name" content="SinghClasses.in">
-  <meta property="og:title" content="Class 11 Computer Science (083) Notes, Syllabus, MCQs &amp; Prep | SinghClasses.in">
-  <meta property="og:description" content="Class 11 Computer Science (Code 083) notes, OneShot videos, MCQs, DPPs, NCERT textbook, and syllabus for CBSE 2026-27 taught by Rohit Singh.">
-  <meta property="og:url" content="https://singhclasses.in/computer-science/class-11/index.html">
-  <meta name="twitter:card" content="summary_large_image">
-  <meta name="twitter:title" content="Class 11 Computer Science (083) Notes, Syllabus, MCQs &amp; Prep | SinghClasses.in">
-  <meta name="twitter:description" content="Class 11 Computer Science (Code 083) notes, OneShot videos, MCQs, DPPs, NCERT textbook, and syllabus for CBSE 2026-27 taught by Rohit Singh.">
-
-  <!-- Fonts -->
-  <link rel="icon" href="../../assets/images/favicon/favicon.ico" type="image/x-icon">
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Dancing+Script:wght@500;600;700&family=Inter:wght@400;500;600;700&family=Poppins:wght@600;700;800&display=swap" rel="stylesheet">
-
-  <!-- Stylesheets -->
-  <link rel="stylesheet" href="../../assets/css/style.css">
-  <link rel="stylesheet" href="../../assets/css/dashboard.css">
-  <link rel="stylesheet" href="../../assets/css/syllabus.css">
-
-  <!-- JSON-LD Structured Data: BreadcrumbList & Course -->
-  <script type="application/ld+json">
-  {
-    "@context": "https://schema.org",
-    "@graph": [
-      {
-        "@type": "BreadcrumbList",
-        "@id": "https://singhclasses.in/computer-science/class-11/index.html#breadcrumb",
-        "itemListElement": [
-          {
-            "@type": "ListItem",
-            "position": 1,
-            "name": "Home",
-            "item": "https://singhclasses.in/"
-          },
-          {
-            "@type": "ListItem",
-            "position": 2,
-            "name": "Computer Science",
-            "item": "https://singhclasses.in/computer-science/index.html"
-          },
-          {
-            "@type": "ListItem",
-            "position": 3,
-            "name": "Class 11 Computer Science",
-            "item": "https://singhclasses.in/computer-science/class-11/index.html"
-          }
-        ]
-      },
-      {
-        "@type": "Course",
-        "@id": "https://singhclasses.in/computer-science/class-11/index.html#course",
-        "name": "Class 11 Computer Science (Code 083) - Session 2026-27",
-        "courseCode": "083",
-        "description": "Class 11 Computer Science (Code 083) study resource for Session 2026-27 covering NCERT textbook, theory syllabus (70 Marks), practical guidelines (30 Marks), chapter-wise notes, MCQs, and DPPs.",
-        "provider": {
-          "@type": "Organization",
-          "name": "SinghClasses.in",
-          "url": "https://singhclasses.in/"
-        },
-        "instructor": {
-          "@type": "Person",
-          "name": "Rohit Singh"
-        },
-        "educationalLevel": "Class 11",
-        "inLanguage": "en",
-        "timeRequired": "P1Y"
-      }
-    ]
-  }
-  </script>
-</head>
-<body>
-
-  <!-- Top Announcement Bar -->
-  <div class="announcement-bar" role="region" aria-label="Admissions Announcement">
-    <div class="announcement-inner">
-      <div class="announcement-left"></div>
-
-      <div class="announcement-right">
-        <span class="announcement-cursive">Computer Science by Rohit Singh</span>
-        <a href="../../demo/democlass.html" target="_blank" rel="noopener noreferrer" class="announcement-cta">
-          <svg class="cta-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-            <rect x="3" y="4" width="18" height="18" rx="2" ry="2"></rect>
-            <line x1="16" y1="2" x2="16" y2="6"></line>
-            <line x1="8" y1="2" x2="8" y2="6"></line>
-            <line x1="3" y1="10" x2="21" y2="10"></line>
-          </svg>
-          <span>Book a Free Demo Class</span>
-          <span class="cta-arrow" aria-hidden="true">→</span>
-        </a>
-      </div>
-    </div>
-  </div>
-
-  <!-- Main Header Navigation -->
-  <header class="site-header" role="banner">
-    <div class="header-container">
-      <a class="logo-brand" href="../../index.html" aria-label="SinghClasses Home">
-        <div class="logo-text-group">
-          <div class="logo-title-row">
-            <span class="logo-singh">Singh</span><span class="logo-classes">Classes</span><span class="logo-in">.in</span>
-          </div>
-          <div class="logo-tagline-row">
-            <span class="tagline-text">Think Logic</span>
-            <span class="tagline-separator" aria-hidden="true">✦</span>
-            <span class="tagline-text">Code Magic</span>
-          </div>
-        </div>
-      </a>
-
-      <button type="button" class="hamburger-toggle" id="hamburgerToggle" aria-label="Toggle Navigation Menu" aria-expanded="false" aria-controls="nav-menu">
-        <span class="hamburger-bar"></span>
-        <span class="hamburger-bar"></span>
-        <span class="hamburger-bar"></span>
-      </button>
-
-      <nav class="main-navigation" id="nav-menu" aria-label="Primary Navigation">
-        <ul class="nav-links-list">
-          <li>
-            <a class="nav-link active" href="../../computer-science/index.html" aria-current="page">
-              Computer Science
-              <svg class="nav-chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="6 9 12 15 18 9"></polyline></svg>
-            </a>
-          </li>
-          <li>
-            <a class="nav-link" href="../../informatics-practices/index.html">
-              Informatics Practices
-              <svg class="nav-chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="6 9 12 15 18 9"></polyline></svg>
-            </a>
-          </li>
-          <li>
-            <a class="nav-link" href="../../artificial-intelligence/index.html">
-              Artificial Intelligence
-              <svg class="nav-chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="6 9 12 15 18 9"></polyline></svg>
-            </a>
-          </li>
-          <li>
-            <a class="nav-link" href="../../higher-education/index.html">
-              Higher Education
-              <svg class="nav-chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="6 9 12 15 18 9"></polyline></svg>
-            </a>
-          </li>
-          <li class="nav-divider" aria-hidden="true"></li>
-          <li><a class="nav-link nav-link-muted" href="../../legal/about-us.html">About Us</a></li>
-          <li><a class="nav-link nav-link-muted" href="../../legal/contact-us.html">Contact Us</a></li>
-        </ul>
-      </nav>
-    </div>
-  </header>
-
-  <!-- Main Container -->
-  <main class="main-content container-inner">
-
-    <div class="sc-widget-container">
-
-      <!-- Shortened Dark Navy Hero Banner -->
-      <section class="sc-hero-banner" aria-labelledby="page-main-heading">
-        <div class="sc-hero-dots-left" aria-hidden="true"></div>
-        <div class="sc-hero-dots-right" aria-hidden="true"></div>
-
-        <div class="sc-hero-inner">
-          <span class="sc-hero-eyebrow">CBSE BOARD EXAM PREPARATION</span>
-
-          <h1 class="sc-hero-main-title" id="page-main-heading">
-            Class XI <span>Computer Science</span>
-          </h1>
-
-          <div class="sc-hero-session-row">
-            <span class="sc-hero-session-text">CBSE Code 083</span>
-            <span class="sc-hero-session-sep" aria-hidden="true">|</span>
-            <span class="sc-hero-session-pill">Session 2026–27</span>
-          </div>
-
-          <p class="sc-hero-desc">
-            Concise chapter notes, OneShot videos, MCQs, DPPs, SkillBuilder sets, practical prep, and timed CBT mock tests by Rohit Singh.
-          </p>
-
-          <nav class="sc-hero-quick-pills" aria-label="Quick Section Shortcuts">
-            <a href="#colA" class="sc-quick-pill sc-hero-tab">
-              <span class="sc-qp-icon" aria-hidden="true">
-                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"></path><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"></path></svg>
-              </span>
-              <span>CBSE Resources</span>
-            </a>
-
-            <a href="#colB" class="sc-quick-pill sc-hero-tab">
-              <span class="sc-qp-icon" aria-hidden="true">
-                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"></path><polyline points="14 2 14 8 20 8"></polyline><line x1="8" y1="13" x2="16" y2="13"></line><line x1="8" y1="17" x2="13" y2="17"></line></svg>
-              </span>
-              <span>Theory Syllabus</span>
-            </a>
-
-            <a href="#colC" class="sc-quick-pill sc-hero-tab">
-              <span class="sc-qp-icon" aria-hidden="true">
-                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 3h6"></path><path d="M10 3v6.5L5.5 18A2 2 0 0 0 7.3 21h9.4a2 2 0 0 0 1.8-3L14 9.5V3"></path></svg>
-              </span>
-              <span>Practical Prep</span>
-            </a>
-
-            <a href="#colD" class="sc-quick-pill sc-hero-tab">
-              <span class="sc-qp-icon" aria-hidden="true">
-                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="3" width="20" height="14" rx="2" ry="2"></rect><line x1="8" y1="21" x2="16" y2="21"></line><line x1="12" y1="17" x2="12" y2="21"></line></svg>
-              </span>
-              <span>Exam Practice</span>
-            </a>
-          </nav>
-
-          <div class="sc-hero-cta-row">
-            <a href="#colB" class="sc-hero-btn-primary sc-hero-tab">
-              <span>Explore Chapters</span>
-              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="5" y1="12" x2="19" y2="12"></line><polyline points="12 5 19 12 12 19"></polyline></svg>
-            </a>
-
-            <a href="https://www.youtube.com/playlist?list=PL_xrPHUh3EKrCyBavxEiWyX4NusGAkaHc" target="_blank" rel="noopener noreferrer" class="sc-hero-btn-secondary" title="Complete OneShot YouTube Playlist">
-              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"></circle><polygon points="10 8 16 12 10 16 10 8"></polygon></svg>
-              <span>Complete OneShot</span>
-            </a>
-          </div>
-        </div>
-      </section>
-
-      <!-- Main Syllabus Grid -->
-      <div class="sc-main-grid">
-
-        <!-- Section A: Official CBSE Resources -->
-        <section class="sc-column sc-column-a" id="colA" aria-labelledby="sec-a-heading">
-          <h2 class="sc-section-title" id="sec-a-heading">SECTION A: OFFICIAL CBSE RESOURCES • 2026–27</h2>
-          <p class="sc-section-subtitle">Official CBSE Class 11 curriculum documents, NCERT textbook, question bank, and quick revision notes</p>
-
-          <div class="sc-cards-grid">
-            <article class="sc-custom-card">
-              <div class="sc-unit-badge"><span>01</span><span>XI CS 2026–27</span></div>
-              <h3>CBSE Curriculum &amp; Syllabus</h3>
-              <div class="sc-card-links">
-                <a href="../../computer-science/class-11/resource/class-xi-syllabus.html" target="_blank" rel="noopener noreferrer" class="sc-btn-notes" title="CBSE Syllabus">View Now</a>
-              </div>
-            </article>
-
-            <article class="sc-custom-card">
-              <div class="sc-unit-badge"><span>02</span><span>XI CS 2026–27</span></div>
-              <h3>NCERT Textbook</h3>
-              <div class="sc-card-links">
-                <a href="../../computer-science/class-11/resource/ncert-book.html" target="_blank" rel="noopener noreferrer" class="sc-btn-notes" title="NCERT Textbook">View Now</a>
-              </div>
-            </article>
-
-            <article class="sc-custom-card">
-              <div class="sc-unit-badge"><span>03</span><span>XI CS 2026–27</span></div>
-              <h3>Supporting Study Material</h3>
-              <div class="sc-card-links">
-                <a href="../../computer-science/class-11/resource/supporting-material.html" target="_blank" rel="noopener noreferrer" class="sc-btn-notes" title="Supporting Material Book 01">Resource Book 01</a>
-                <a href="https://drive.google.com/file/d/1rT3xwHG5FVapkPpUeZNI1WRnVBwfTXjy/view?usp=sharing" target="_blank" rel="noopener noreferrer" class="sc-btn-notes" title="Supporting Material Book 02">Resource Book 02</a>
-              </div>
-            </article>
-
-            <article class="sc-custom-card">
-              <div class="sc-unit-badge"><span>04</span><span>XI CS 2026–27</span></div>
-              <h3>Chapter-Wise Question Bank</h3>
-              <div class="sc-card-links">
-                <a href="../../computer-science/class-11/resource/question-bank.html" target="_blank" rel="noopener noreferrer" class="sc-btn-notes" title="Chapter-Wise Question Bank">View Now</a>
-              </div>
-            </article>
-
-            <article class="sc-custom-card">
-              <div class="sc-unit-badge"><span>05</span><span>XI CS 2026–27</span></div>
-              <h3>Quick Revision Notes (QRN)</h3>
-              <div class="sc-card-links">
-                <a href="../../computer-science/class-11/resource/QuickRevisionNotes.html" target="_blank" rel="noopener noreferrer" class="sc-btn-notes" title="Quick Revision Notes">View Now</a>
-              </div>
-            </article>
-
-            <article class="sc-custom-card">
-              <div class="sc-unit-badge"><span>06</span><span>XI CS 2026–27</span></div>
-              <h3>Sample Question Papers</h3>
-              <div class="sc-card-links">
-                <a href="https://drive.google.com/file/d/1BMkAzYVtP49Qd3tDELddkH5aEhMK3AQT/view?usp=sharing" target="_blank" rel="noopener noreferrer" class="sc-btn-notes" title="Sample Question Papers">View Now</a>
-              </div>
-            </article>
-          </div>
-        </section>
-
-        <!-- Section B: Theory Syllabus (70 Marks) -->
-        <section class="sc-column sc-column-b" id="colB" aria-labelledby="sec-b-heading">
-          <h2 class="sc-section-title" id="sec-b-heading">SECTION B: THEORY SYLLABUS • 70 MARKS</h2>
-          <p class="sc-section-subtitle">Chapter-wise OneShot videos, notes, and practice resources for CBSE exam preparation.</p>
-
-          <div class="sc-cards-grid">
-            <article class="sc-custom-card">
-              <div class="sc-unit-badge"><span>Ch 01 · Unit I</span><span>10 Marks</span></div>
-              <h3>Computer System</h3>
-              <div class="sc-card-links">
-                <a href="../../computer-science/class-11/mcq/computer-system.html" target="_blank" rel="noopener noreferrer" class="sc-btn-mcq" title="Multiple-Choice Questions">MCQs</a>
-                <a href="../../computer-science/class-11/pro/computer-system.html" target="_blank" rel="noopener noreferrer" class="sc-btn-pro" title="Pro Study Notes &amp; Deep-Dive">Pro</a>
-              </div>
-            </article>
-
-            <article class="sc-custom-card">
-              <div class="sc-unit-badge"><span>Ch 02 · Unit I</span><span>8 Marks</span></div>
-              <h3>Data Representation</h3>
-              <div class="sc-card-links">
-                <a href="../../computer-science/class-11/notes/data-representation.html" target="_blank" rel="noopener noreferrer" class="sc-btn-notes" title="Chapter Notes">Notes</a>
-                <a href="../../computer-science/class-11/mcq/data-representation.html" target="_blank" rel="noopener noreferrer" class="sc-btn-mcq" title="Multiple-Choice Questions">MCQs</a>
-              </div>
-            </article>
-
-            <article class="sc-custom-card">
-              <div class="sc-unit-badge"><span>Ch 03 · Unit I</span><span>8 Marks</span></div>
-              <h3>Boolean Algebra</h3>
-              <div class="sc-card-links">
-                <a href="../../computer-science/class-11/mcq/boolean-logic.html" target="_blank" rel="noopener noreferrer" class="sc-btn-mcq" title="Multiple-Choice Questions">MCQs</a>
-                <a href="../../computer-science/class-11/pro/boolean-logic.html" target="_blank" rel="noopener noreferrer" class="sc-btn-pro" title="Pro Study Notes &amp; Deep-Dive">Pro</a>
-              </div>
-            </article>
-
-            <article class="sc-custom-card">
-              <div class="sc-unit-badge"><span>Ch 04 · Unit I</span><span>8 Marks</span></div>
-              <h3>Computational Thinking</h3>
-              <div class="sc-card-links">
-                <a href="../../computer-science/class-11/mcq/computational-thinking.html" target="_blank" rel="noopener noreferrer" class="sc-btn-mcq" title="Multiple-Choice Questions">MCQs</a>
-                <a href="../../computer-science/class-11/pro/computational-thinking.html" target="_blank" rel="noopener noreferrer" class="sc-btn-pro" title="Pro Study Notes &amp; Deep-Dive">Pro</a>
-              </div>
-            </article>
-
-            <article class="sc-custom-card">
-              <div class="sc-unit-badge"><span>Ch 05 · Unit II</span><span>10 Marks</span></div>
-              <h3>Getting Started with Python</h3>
-              <div class="sc-card-links">
-                <a href="https://youtu.be/n65gTCOeWbQ" target="_blank" rel="noopener noreferrer" class="sc-btn-oneshot" title="Full Chapter OneShot Video">OneShot</a>
-                <a href="../../computer-science/class-11/notes/getting-started-with-python.html" target="_blank" rel="noopener noreferrer" class="sc-btn-notes" title="Chapter Notes">Notes</a>
-                <a href="../../computer-science/class-11/mcq/getting-started-with-python.html" target="_blank" rel="noopener noreferrer" class="sc-btn-mcq" title="Multiple-Choice Questions">MCQs</a>
-                <a href="https://www.singhclasses.in/2026/05/getting-started-with-python-class-11.html" target="_blank" rel="noopener noreferrer" class="sc-btn-dpp" title="Daily Practice Problems">DPP</a>
-                <a href="../../computer-science/class-11/pro/getting-started-with-python.html" target="_blank" rel="noopener noreferrer" class="sc-btn-pro" title="Pro Study Notes &amp; Deep-Dive">Pro</a>
-              </div>
-            </article>
-
-            <article class="sc-custom-card">
-              <div class="sc-unit-badge"><span>Ch 06 · Unit II</span><span>8 Marks</span></div>
-              <h3>Python Fundamentals</h3>
-              <div class="sc-card-links">
-                <a href="https://youtu.be/dvvhZZRLx0M" target="_blank" rel="noopener noreferrer" class="sc-btn-oneshot" title="Full Chapter OneShot Video">OneShot</a>
-                <a href="../../computer-science/class-11/notes/python-fundamental.html" target="_blank" rel="noopener noreferrer" class="sc-btn-notes" title="Chapter Notes">Notes</a>
-                <a href="../../computer-science/class-11/mcq/python-fundamental.html" target="_blank" rel="noopener noreferrer" class="sc-btn-mcq" title="Multiple-Choice Questions">MCQs</a>
-                <a href="https://www.singhclasses.in/2026/05/python-fundamental-class-11-dpp-cs-ip.html" target="_blank" rel="noopener noreferrer" class="sc-btn-dpp" title="Daily Practice Problems">DPP</a>
-                <a href="https://drive.google.com/file/d/1bV78H4ClbHO7X0PhVe7e3zPcQnoC9vq9/view?usp=sharing" target="_blank" rel="noopener noreferrer" class="sc-btn-pro" title="Pro Study Notes &amp; Deep-Dive">Pro</a>
-              </div>
-            </article>
-
-            <article class="sc-custom-card">
-              <div class="sc-unit-badge"><span>Ch 07 · Unit II</span><span>5 Marks</span></div>
-              <h3>Conditional &amp; Looping Constructs</h3>
-              <div class="sc-card-links">
-                <a href="https://youtu.be/BR5YWExMhXg" target="_blank" rel="noopener noreferrer" class="sc-btn-oneshot" title="Full Chapter OneShot Video">OneShot</a>
-                <a href="../../computer-science/class-11/notes/conditional-and-looping-constructs.html" target="_blank" rel="noopener noreferrer" class="sc-btn-notes" title="Chapter Notes">Notes</a>
-                <a href="../../computer-science/class-11/mcq/conditional-and-looping-constructs.html" target="_blank" rel="noopener noreferrer" class="sc-btn-mcq" title="Multiple-Choice Questions">MCQs</a>
-                <a href="https://www.singhclasses.in/2026/05/flow-of-control-conditionals-loops-in.html" target="_blank" rel="noopener noreferrer" class="sc-btn-dpp" title="Daily Practice Problems">DPP</a>
-                <a href="https://drive.google.com/file/d/1v3sCX2o7Y2MMSuSmkfEEMnnSgC-dutjN/view?usp=sharing" target="_blank" rel="noopener noreferrer" class="sc-btn-pro" title="Pro Study Notes &amp; Deep-Dive">Pro</a>
-              </div>
-            </article>
-
-            <article class="sc-custom-card">
-              <div class="sc-unit-badge"><span>Ch 08 · Unit II</span><span>8 Marks</span></div>
-              <h3>Lists in Python</h3>
-              <div class="sc-card-links">
-                <a href="https://youtu.be/uymi5FreoEg" target="_blank" rel="noopener noreferrer" class="sc-btn-oneshot" title="Full Chapter OneShot Video">OneShot</a>
-                <a href="../../computer-science/class-11/notes/list-in-python.html" target="_blank" rel="noopener noreferrer" class="sc-btn-notes" title="Chapter Notes">Notes</a>
-                <a href="../../computer-science/class-11/mcq/list-in-python.html" target="_blank" rel="noopener noreferrer" class="sc-btn-mcq" title="Multiple-Choice Questions">MCQs</a>
-                <a href="https://drive.google.com/file/d/1yuat3WPqRjlXNs69DQBRaQPR2hrFYM9O/view?usp=sharing" target="_blank" rel="noopener noreferrer" class="sc-btn-pro" title="Pro Study Notes &amp; Deep-Dive">Pro</a>
-              </div>
-            </article>
-
-            <article class="sc-custom-card">
-              <div class="sc-unit-badge"><span>Ch 09 · Unit II</span><span>6 Marks</span></div>
-              <h3>Strings in Python</h3>
-              <div class="sc-card-links">
-                <a href="https://youtu.be/nYOja8oeDHI" target="_blank" rel="noopener noreferrer" class="sc-btn-oneshot" title="Full Chapter OneShot Video">OneShot</a>
-                <a href="../../computer-science/class-11/notes/strings-in-python.html" target="_blank" rel="noopener noreferrer" class="sc-btn-notes" title="Chapter Notes">Notes</a>
-                <a href="../../computer-science/class-11/mcq/string-in-python.html" target="_blank" rel="noopener noreferrer" class="sc-btn-mcq" title="Multiple-Choice Questions">MCQs</a>
-                <a href="https://drive.google.com/file/d/1obiE_gncahrIS8Hh5KQzrRjvEtStiezR/view?usp=sharing" target="_blank" rel="noopener noreferrer" class="sc-btn-pro" title="Pro Study Notes &amp; Deep-Dive">Pro</a>
-              </div>
-            </article>
-
-            <article class="sc-custom-card">
-              <div class="sc-unit-badge"><span>Ch 10 · Unit II</span><span>8 Marks</span></div>
-              <h3>Tuples in Python</h3>
-              <div class="sc-card-links">
-                <a href="https://youtu.be/Y3-4kzPcIiU" target="_blank" rel="noopener noreferrer" class="sc-btn-oneshot" title="Full Chapter OneShot Video">OneShot</a>
-                <a href="../../computer-science/class-11/notes/tuple-in-python.html" target="_blank" rel="noopener noreferrer" class="sc-btn-notes" title="Chapter Notes">Notes</a>
-                <a href="../../computer-science/class-11/mcq/tuple-in-python.html" target="_blank" rel="noopener noreferrer" class="sc-btn-mcq" title="Multiple-Choice Questions">MCQs</a>
-                <a href="https://drive.google.com/file/d/15SsMu_elBGu8yX58O8Tik13DU0fEqrfN/view?usp=sharing" target="_blank" rel="noopener noreferrer" class="sc-btn-pro" title="Pro Study Notes &amp; Deep-Dive">Pro</a>
-              </div>
-            </article>
-
-            <article class="sc-custom-card">
-              <div class="sc-unit-badge"><span>Ch 11 · Unit II</span><span>8 Marks</span></div>
-              <h3>Dictionaries in Python</h3>
-              <div class="sc-card-links">
-                <a href="https://youtu.be/xCnwvR6YJnU" target="_blank" rel="noopener noreferrer" class="sc-btn-oneshot" title="Full Chapter OneShot Video">OneShot</a>
-                <a href="../../computer-science/class-11/notes/dictionary-in-python.html" target="_blank" rel="noopener noreferrer" class="sc-btn-notes" title="Chapter Notes">Notes</a>
-                <a href="../../computer-science/class-11/mcq/dictionary-in-python.html" target="_blank" rel="noopener noreferrer" class="sc-btn-mcq" title="Multiple-Choice Questions">MCQs</a>
-                <a href="../class-11/dpp/dictionary-in-python.html" class="sc-btn-dpp" title="Daily Practice Problems">DPP</a>
-                <a href="../class-11/skill-builder/dictionary-in-python.html" class="sc-btn-pyq" title="SkillBuilder Practice">Skill Builder</a>
-                <a href="https://drive.google.com/file/d/1QS1YewIDhWoSqAb1FPFijbfWmPttVAxo/view?usp=sharing" target="_blank" rel="noopener noreferrer" class="sc-btn-pro" title="Pro Study Notes &amp; Deep-Dive">Pro</a>
-              </div>
-            </article>
-
-            <article class="sc-custom-card">
-              <div class="sc-unit-badge"><span>Ch 12 · Unit II</span><span>8 Marks</span></div>
-              <h3>Modules in Python</h3>
-              <div class="sc-card-links">
-                <a href="https://youtu.be/7LEfvXyPa3M" target="_blank" rel="noopener noreferrer" class="sc-btn-oneshot" title="Full Chapter OneShot Video">OneShot</a>
-                <a href="../../computer-science/class-11/notes/modules-in-python.html" target="_blank" rel="noopener noreferrer" class="sc-btn-notes" title="Chapter Notes">Notes</a>
-                <a href="../../computer-science/class-11/mcq/modules-in-python.html" target="_blank" rel="noopener noreferrer" class="sc-btn-mcq" title="Multiple-Choice Questions">MCQs</a>
-                <a href="https://drive.google.com/file/d/1W1jEFxZeKIZtSiytAXYTMDLiXRjuyi6H/view?usp=sharing" target="_blank" rel="noopener noreferrer" class="sc-btn-pro" title="Pro Study Notes &amp; Deep-Dive">Pro</a>
-              </div>
-            </article>
-
-            <article class="sc-custom-card">
-              <div class="sc-unit-badge"><span>Ch 13 · Unit III</span><span>6 Marks</span></div>
-              <h3>Society, Law and Ethics</h3>
-              <div class="sc-card-links">
-                <a href="https://youtu.be/aqKIn85r-HE?si=qEht1-uHbC_u2PWP" target="_blank" rel="noopener noreferrer" class="sc-btn-oneshot" title="Full Chapter OneShot Video">OneShot</a>
-                <a href="../../computer-science/class-11/notes/society-law-and-ethics.html" target="_blank" rel="noopener noreferrer" class="sc-btn-notes" title="Chapter Notes">Notes</a>
-                <a href="../../computer-science/class-11/mcq/societal-impact.html" target="_blank" rel="noopener noreferrer" class="sc-btn-mcq" title="Multiple-Choice Questions">MCQs</a>
-                <a href="https://drive.google.com/file/d/1u_3OEwJAtA_lmeQf9S4mOKxuuA463PCF/view?usp=sharing" target="_blank" rel="noopener noreferrer" class="sc-btn-pro" title="Pro Study Notes &amp; Deep-Dive">Pro</a>
-              </div>
-            </article>
-          </div>
-        </section>
-
-        <!-- Section C: Practical Preparation (30 Marks) -->
-        <section class="sc-column sc-column-c" id="colC" aria-labelledby="sec-c-heading">
-          <h2 class="sc-section-title" id="sec-c-heading">SECTION C: PRACTICAL PREPARATION • 30 MARKS</h2>
-          <p class="sc-section-subtitle">CBSE Practical Breakdown: Lab Test (12M) • Report File &amp; Viva (10M) • Project Work (8M)</p>
-
-          <div class="sc-cards-grid">
-            <article class="sc-custom-card">
-              <div class="sc-unit-badge"><span>01</span><span>12 Marks</span></div>
-              <h3>Lab Test: Python Program</h3>
-              <div class="sc-card-links">
-                <a href="#" class="sc-btn-notes" title="Lab Test Details">Details</a>
-              </div>
-            </article>
-
-            <article class="sc-custom-card">
-              <div class="sc-unit-badge"><span>02</span><span>10 Marks</span></div>
-              <h3>Report File &amp; Viva</h3>
-              <div class="sc-card-links">
-                <a href="#" class="sc-btn-notes" title="Report File &amp; Viva Details">Details</a>
-              </div>
-            </article>
-
-            <article class="sc-custom-card">
-              <div class="sc-unit-badge"><span>Part III · Project</span><span>8 Marks</span></div>
-              <h3>Project Work</h3>
-              <div class="sc-card-links">
-                <a href="#" class="sc-btn-notes" title="Project Work Details">Details</a>
-              </div>
-            </article>
-          </div>
-        </section>
-
-        <!-- Section D: Exam Practice -->
-        <section class="sc-column sc-column-d" id="colD" aria-labelledby="sec-d-heading">
-          <h2 class="sc-section-title" id="sec-d-heading">SECTION D: EXAM PRACTICE • 2026–27</h2>
-          <p class="sc-section-subtitle">Sectional practice sets, full-length mock papers, and CBSE school exam papers</p>
-
-          <div class="sc-cards-grid">
-            <!-- Card 1: PYQs / Practice Papers -->
-            <article class="sc-custom-card">
-              <div class="sc-unit-badge"><span>01 • PYQs</span><span>70 Marks</span></div>
-              <h3>Previous-Year Questions</h3>
-              <div class="sc-card-links sc-links-sets">
-                <a href="#" class="sc-btn-notes" title="Previous-Year Questions Set 01">Set 01</a>
-                <a href="#" class="sc-btn-notes" title="Previous-Year Questions Set 02">Set 02</a>
-              </div>
-              <div class="sc-cbt-section" data-cbt-href="../class-11/mcq/cbse-objective-questions.html" data-cbt-highlight="Attempt" data-cbt-text="Objective Questions"></div>
-            </article>
-
-            <!-- Card 2: Sample Papers -->
-            <article class="sc-custom-card">
-              <div class="sc-unit-badge"><span>02 • Exam Pattern</span><span>70 Marks</span></div>
-              <h3>Sample Papers</h3>
-              <div class="sc-card-links sc-links-sets">
-                <a href="#" class="sc-btn-notes" title="Sample Paper Set 01">Set 01</a>
-                <a href="#" class="sc-btn-notes" title="Sample Paper Set 02">Set 02</a>
-              </div>
-              <div class="sc-cbt-section" data-cbt-href="../class-11/mcq/cbse-objective-questions.html" data-cbt-highlight="Attempt" data-cbt-text="Objective Questions"></div>
-            </article>
-
-            <!-- Card 3: Mock Papers -->
-            <article class="sc-custom-card">
-              <div class="sc-unit-badge"><span>03 • Board Pattern</span><span>70 Marks</span></div>
-              <h3>Mock Question Papers</h3>
-              <div class="sc-card-links sc-links-sets">
-                <a href="#" class="sc-btn-pyq" title="Mock Question Paper Set 01">Set 01</a>
-                <a href="#" class="sc-btn-pyq" title="Mock Question Paper Set 02">Set 02</a>
-              </div>
-              <div class="sc-cbt-section" data-cbt-href="../class-11/mcq/cbse-objective-questions.html" data-cbt-highlight="Attempt" data-cbt-text="Objective Questions"></div>
-            </article>
-          </div>
-        </section>
-
-      </div>
-
-      <!-- YouTube Channel Banner -->
-      <aside class="sc-subscribe-banner-green" id="bottomSection" aria-label="YouTube Channel Subscription">
-        <div class="sc-sbg-left">
-          <div class="sc-sbg-icon" aria-hidden="true">
-            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"></polygon><path d="M15.54 8.46a5 5 0 0 1 0 7.07"></path><path d="M19.07 4.93a10 10 0 0 1 0 14.14"></path></svg>
-          </div>
-          <div class="sc-sbg-text">
-            <h2>Master Concepts with OneShot Revision Classes</h2>
-            <p>Concise explanations. Exam-ready preparation.</p>
-          </div>
-        </div>
-        <a href="https://www.youtube.com/channel/UCQpNeGvzbBLsRLnNX7ga8FQ?sub_confirmation=1" target="_blank" rel="noopener noreferrer" class="sc-sbg-btn">
-          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 8A6 6 0 0 0 6 8c0 7-3 9-3 9h18s-3-2-3-9"></path><path d="M13.73 21a2 2 0 0 1-3.46 0"></path></svg>
-          Subscribe Now
-        </a>
-      </aside>
-
-    </div>
-
-  </main>
-
-  <!-- Site Footer -->
-  <footer class="site-footer" role="contentinfo">
-    <div class="footer-bottom-bar">
-      <div class="copyright-text">© <span id="current-year">2026</span> SinghClasses.in | Designed with <span class="heart-icon" aria-label="love">❤️</span> by Rohit Singh</div>
-      <div class="footer-legal-links">
-        <a href="../../legal/privacy.html">Privacy Policy</a>
-        <a href="../../legal/terms-and-condition.html">Terms of Service</a>
-        <a href="../../legal/disclaimer.html">Disclaimer</a>
-      </div>
-    </div>
-  </footer>
-
-  <!-- Video Confirmation Modal -->
-  <div id="scVideoModal" class="sc-modal-overlay" role="dialog" aria-modal="true" aria-labelledby="scModalTitle">
-    <div class="sc-modal-card">
-      <div class="sc-modal-icon-wrapper" aria-hidden="true">
-        <div class="sc-modal-icon-bg"></div>
-        <div class="sc-modal-play-btn">▶</div>
-      </div>
-      <h2 id="scModalTitle">Watch OneShot Lecture?</h2>
-      <p>This will open the video lecture on YouTube in a new tab.</p>
-      <div class="sc-modal-actions">
-        <button id="scModalStay" type="button" class="sc-modal-btn sc-btn-stay">Stay on Page</button>
-        <button id="scModalWatch" type="button" class="sc-modal-btn sc-btn-watch">▶ Watch on YouTube</button>
-      </div>
-    </div>
-  </div>
-
-  <!-- Toast Notification -->
-  <div id="scToast" class="sc-toast" role="status" aria-live="polite">🚧 Coming Soon: This study resource is currently being prepared.</div>
-
-  <!-- Scripts -->
-  <script src="../../assets/js/script.js" defer></script>
-  <script src="../../assets/js/dashboard.js" defer></script>
-  <script src="../../assets/js/syllabus.js" defer></script>
-</body>
-</html>
