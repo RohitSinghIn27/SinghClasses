@@ -3,16 +3,20 @@ document.addEventListener('DOMContentLoaded', function() {
   const yearEl = document.getElementById('current-year');
   if (yearEl) yearEl.textContent = new Date().getFullYear();
 
-  // 2. Centralized SVG Icons
+  // 2. Centralized, Content-Refined SVG Icons
   const CARD_ICONS = {
     download: `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path><polyline points="7 10 12 15 17 10"></polyline><line x1="12" y1="15" x2="12" y2="3"></line></svg>`,
-    oneshot: `<svg viewBox="0 0 26 24" fill="none" xmlns="http://www.w3.org/2000/svg"><rect x="1" y="4" width="17" height="16" rx="3.5" fill="currentColor"/><path d="M18 9.5L24.2 5.8C24.8 5.4 25.5 5.9 25.5 6.6V17.4C25.5 18.1 24.8 18.6 24.2 18.2L18 14.5V9.5Z" fill="currentColor"/><polygon points="7.5,8.3 7.5,15.7 13.8,12" fill="#ffffff"/></svg>`,
+    viewnow: `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"></path><circle cx="12" cy="12" r="3"></circle></svg>`,
+    details: `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"></circle><line x1="12" y1="16" x2="12" y2="12"></line><line x1="12" y1="8" x2="12.01" y2="8"></line></svg>`,
+    oneshot: `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="5" width="15" height="14" rx="2.5"></rect><polygon points="22 7 17 12 22 17 22 7" fill="currentColor"></polygon><polygon points="8 9.5 13 12 8 14.5 8 9.5" fill="currentColor"></polygon></svg>`,
     notes: `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"></path><polyline points="14 2 14 8 20 8"></polyline><line x1="8" y1="13" x2="16" y2="13"></line><line x1="8" y1="17" x2="13" y2="17"></line></svg>`,
-    pro: `<svg viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M6 3H18L22 9L12 21L2 9L6 3Z" fill="#38bdf8" stroke="#0284c7" stroke-width="1.5" stroke-linejoin="round"/><path d="M2 9H22" stroke="#bae6fd" stroke-width="1.5"/><path d="M12 21L8 9L10 3" stroke="#bae6fd" stroke-width="1.4" stroke-linejoin="round"/><path d="M12 21L16 9L14 3" stroke="#0284c7" stroke-width="1.4" stroke-linejoin="round"/></svg>`,
+    mcq: `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 11l3 3L22 4"></path><path d="M21 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11"></path></svg>`,
+    mcqs: `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 11l3 3L22 4"></path><path d="M21 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11"></path></svg>`,
+    dpp: `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h7"></path><path d="M14 2v6h6"></path><line x1="8" y1="11" x2="14" y2="11"></line><line x1="8" y1="15" x2="12" y2="15"></line><path d="M18.5 14.5a1.8 1.8 0 0 1 2.5 2.5L16 22l-3.5 1 1-3.5 5-5z"></path></svg>`,
+    skillbuilder: `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"></polygon></svg>`,
+    pro: `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polygon points="6 3 18 3 22 9 12 21 2 9 6 3"></polygon><line x1="2" y1="9" x2="22" y2="9"></line><polyline points="12 21 8 9 10 3"></polyline><polyline points="12 21 16 9 14 3"></polyline></svg>`,
     pyq: `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 20H4a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2v1"></path><rect x="8" y="6" width="13" height="16" rx="2"></rect><line x1="11.5" y1="11" x2="17.5" y2="11"></line><line x1="11.5" y1="14.5" x2="17.5" y2="14.5"></line><line x1="11.5" y1="18" x2="15" y2="18"></line></svg>`,
     pyqs: `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 20H4a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2v1"></path><rect x="8" y="6" width="13" height="16" rx="2"></rect><line x1="11.5" y1="11" x2="17.5" y2="11"></line><line x1="11.5" y1="14.5" x2="17.5" y2="14.5"></line><line x1="11.5" y1="18" x2="15" y2="18"></line></svg>`,
-    mcq: `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="M16 4h2a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2h2"></path><rect x="8" y="2" width="8" height="4" rx="1" ry="1"></rect><circle cx="9" cy="12" r="1" fill="currentColor"></circle><line x1="12.5" y1="12" x2="16.5" y2="12"></line><circle cx="9" cy="16" r="1" fill="currentColor"></circle><line x1="12.5" y1="16" x2="16.5" y2="16"></line></svg>`,
-    dpp: `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h7"></path><path d="M14 2v6h6"></path><line x1="8" y1="11" x2="14" y2="11"></line><line x1="8" y1="15" x2="12" y2="15"></line><path d="M18.5 14.5a1.8 1.8 0 0 1 2.5 2.5L16 22l-3.5 1 1-3.5 5-5z"></path></svg>`,
     lock: `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="11" width="16" height="10" rx="2.5" ry="2.5"></rect><path d="M8 11V7a4 4 0 0 1 8 0v4"></path></svg>`,
     chevronRight: `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><polyline points="9 18 15 12 9 6"></polyline></svg>`
   };
@@ -50,20 +54,23 @@ document.addEventListener('DOMContentLoaded', function() {
 
     const text = link.textContent.trim();
     const key = text.toLowerCase().replace(/[\s_-]+/g, '');
+    const isSkillBuilder = key === 'skillbuilder';
 
     const icon =
       CARD_ICONS[key] ||
       CARD_ICONS[text.toLowerCase()] ||
       (link.classList.contains('sc-btn-oneshot') ? CARD_ICONS.oneshot : '') ||
-      (link.classList.contains('sc-btn-pro') ? CARD_ICONS.pro : '') ||
-      (link.classList.contains('sc-btn-pyq') ? CARD_ICONS.pyq : '') ||
-      (link.classList.contains('sc-btn-mcq') ? CARD_ICONS.mcq : '') ||
-      (link.classList.contains('sc-btn-dpp') ? CARD_ICONS.dpp : '') ||
       (link.classList.contains('sc-btn-notes') ? CARD_ICONS.notes : '') ||
-      (text === 'Download Now' ? CARD_ICONS.download : CARD_ICONS.notes);
+      (link.classList.contains('sc-btn-mcq') ? CARD_ICONS.mcqs : '') ||
+      (link.classList.contains('sc-btn-dpp') ? CARD_ICONS.dpp : '') ||
+      (link.classList.contains('sc-btn-pyq') ? CARD_ICONS.pyq : '') ||
+      (link.classList.contains('sc-btn-pro') ? CARD_ICONS.pro : '') ||
+      CARD_ICONS.notes;
+
+    const iconMarkup = isSkillBuilder ? '' : `<span class="sc-svg-icon">${icon}</span>`;
 
     link.innerHTML = `
-      <span class="sc-svg-icon">${icon}</span>
+      ${iconMarkup}
       <span class="sc-btn-label">${text}</span>
       <span class="sc-btn-arrow" aria-hidden="true">${CARD_ICONS.chevronRight}</span>
     `;
