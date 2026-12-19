@@ -50,15 +50,17 @@ document.addEventListener('DOMContentLoaded', () => {
   }
 
   function setAnswerBoxState(answerBox, btn, shouldShow) {
-    if (!answerBox || !btn) return;
+    if (!answerBox) return;
     if (shouldShow) {
       answerBox.hidden = false;
       if (!prefersReducedMotion) {
         answerBox.classList.add('is-opening');
         requestAnimationFrame(() => answerBox.classList.remove('is-opening'));
       }
-      btn.setAttribute('aria-expanded', 'true');
-      btn.textContent = 'Hide Answer';
+      if (btn) {
+        btn.setAttribute('aria-expanded', 'true');
+        btn.textContent = 'Hide Answer';
+      }
       const query = (document.getElementById('questionSearch')?.value || '').trim().toLowerCase();
       if (query) {
         clearHighlights(answerBox);
@@ -67,9 +69,23 @@ document.addEventListener('DOMContentLoaded', () => {
     } else {
       answerBox.hidden = true;
       answerBox.classList.remove('is-opening');
-      btn.setAttribute('aria-expanded', 'false');
-      btn.textContent = 'Show Answer';
+      if (btn) {
+        btn.setAttribute('aria-expanded', 'false');
+        btn.textContent = 'Show Answer';
+      }
     }
+  }
+
+  function syncGroupButtons() {
+    document.querySelectorAll('.sb-section:not(#sec-case) .sb-case-stack').forEach((stack) => {
+      const groupBtn = stack.querySelector(':scope > .sb-group-ans-btn');
+      if (!groupBtn) return;
+      const visibleCards = Array.from(stack.querySelectorAll('.sb-q-card:not(.is-hidden)'));
+      groupBtn.classList.toggle('is-hidden', visibleCards.length === 0);
+      const allOpen = visibleCards.length > 0 && visibleCards.every((c) => !c.querySelector('.sb-answer')?.hidden);
+      groupBtn.setAttribute('aria-expanded', String(allOpen));
+      groupBtn.textContent = allOpen ? 'Hide Solutions' : 'Show Solutions';
+    });
   }
 
   function initAnswerToggles() {
@@ -78,12 +94,14 @@ document.addEventListener('DOMContentLoaded', () => {
     if (!answerButtons.length) return;
 
     const syncToggleAllButton = () => {
+      syncGroupButtons();
       if (!toggleAllBtn) return;
       const allOpen = answerButtons.every((b) => b.getAttribute('aria-expanded') === 'true');
       toggleAllBtn.setAttribute('aria-pressed', String(allOpen));
       toggleAllBtn.textContent = allOpen ? 'Hide All Answers' : 'Show All Answers';
     };
 
+    // Per-card toggle (used in Case-Based section)
     answerButtons.forEach((btn) => {
       btn.addEventListener('click', () => {
         const answerBox = btn.closest('.sb-q-card')?.querySelector('.sb-answer');
@@ -93,6 +111,25 @@ document.addEventListener('DOMContentLoaded', () => {
       });
     });
 
+    // One solution button at the end of each non-case section/subsection
+    document.querySelectorAll('.sb-section:not(#sec-case) .sb-case-stack').forEach((stack) => {
+      if (stack.querySelector(':scope > .sb-group-ans-btn')) return;
+      const groupBtn = document.createElement('button');
+      groupBtn.type = 'button';
+      groupBtn.className = 'sb-group-ans-btn';
+      groupBtn.setAttribute('aria-expanded', 'false');
+      groupBtn.textContent = 'Show Solutions';
+      groupBtn.addEventListener('click', () => {
+        const nextState = groupBtn.getAttribute('aria-expanded') !== 'true';
+        stack.querySelectorAll('.sb-q-card:not(.is-hidden)').forEach((card) => {
+          setAnswerBoxState(card.querySelector('.sb-answer'), card.querySelector('.sb-ans-btn'), nextState);
+        });
+        syncToggleAllButton();
+      });
+      stack.appendChild(groupBtn);
+    });
+
+    // Global toolbar toggle
     toggleAllBtn?.addEventListener('click', () => {
       const nextState = toggleAllBtn.getAttribute('aria-pressed') !== 'true';
       answerButtons.forEach((btn) => {
@@ -203,6 +240,7 @@ document.addEventListener('DOMContentLoaded', () => {
       section.classList.toggle('is-hidden', sectionVisible === 0);
     });
 
+    syncGroupButtons();
     if (emptyStateEl) emptyStateEl.hidden = visibleCards > 0;
   }
 
