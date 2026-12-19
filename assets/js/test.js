@@ -1,11 +1,16 @@
 /**
- * SinghClasses.in — Dictionaries in Python (Test Builder)
- * Interactive Worksheet Controller
+ * SinghClasses.in — Dictionaries in Python (Chapter Test Paper)
+ * Interactive Test Controller with Password-Locked Solutions (20-min & on-hide auto-lock)
  */
 document.addEventListener('DOMContentLoaded', () => {
   const prefersReducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-  let activeFilter = 'objective';
-  let searchDebounceTimer = null;
+  const toggleAllBtn = document.getElementById('toggleAllAnswersBtn');
+  const expectedPassword = (toggleAllBtn?.getAttribute('data-solution-password') || '').trim();
+  const storageKey = `sc_test_unlock_exp_${window.location.pathname}`;
+  const UNLOCK_DURATION_MS = 20 * 60 * 1000;
+  let isUnlocked = !expectedPassword;
+  let lockTimer = null;
+  let pendingUnlockAction = null;
 
   function initFooterYear() {
     const yearEl = document.getElementById('current-year');
@@ -28,11 +33,11 @@ document.addEventListener('DOMContentLoaded', () => {
     const meta = document.createElement('div');
     meta.className = 'tb-print-meta';
     const today = new Date().toLocaleDateString('en-IN', { day: '2-digit', month: 'short', year: 'numeric' });
-    meta.textContent = `Class XI Computer Science (083) · Dictionaries in Python (Worksheet 01) · Printed: ${today}`;
+    meta.textContent = `Class XI Computer Science (083) · Dictionaries in Python (Chapter Test · 50 Marks) · Printed: ${today}`;
     container.querySelector('.tb-hero-banner')?.insertAdjacentElement('afterend', meta);
   }
 
-  function setAnswerBoxState(answerBox, btn, shouldShow) {
+  function setAnswerState(answerBox, shouldShow) {
     if (!answerBox) return;
     if (shouldShow) {
       answerBox.hidden = false;
@@ -40,241 +45,140 @@ document.addEventListener('DOMContentLoaded', () => {
         answerBox.classList.add('is-opening');
         requestAnimationFrame(() => answerBox.classList.remove('is-opening'));
       }
-      if (btn) {
-        btn.setAttribute('aria-expanded', 'true');
-        btn.textContent = 'Hide Answer';
-      }
-      const query = (document.getElementById('questionSearch')?.value || '').trim().toLowerCase();
-      if (query) {
-        clearHighlights(answerBox);
-        highlightTextInElement(answerBox, query);
-      }
     } else {
       answerBox.hidden = true;
       answerBox.classList.remove('is-opening');
-      if (btn) {
-        btn.setAttribute('aria-expanded', 'false');
-        btn.textContent = 'Show Answer';
-      }
     }
   }
 
-  function syncGroupButtons() {
-    document.querySelectorAll('.tb-question-stack').forEach((stack) => {
-      const groupBtn = stack.querySelector(':scope > .tb-group-ans-btn');
-      if (!groupBtn) return;
-      const visibleCards = Array.from(stack.querySelectorAll('.tb-q-card:not(.is-hidden)'));
-      groupBtn.classList.toggle('is-hidden', visibleCards.length === 0);
-      const allOpen = visibleCards.length > 0 && visibleCards.every((c) => !c.querySelector('.tb-answer')?.hidden);
-      groupBtn.setAttribute('aria-expanded', String(allOpen));
-      groupBtn.textContent = allOpen ? 'Hide Solutions' : 'Show Solutions';
-    });
+  function applySolutionsState(show) {
+    const answers = Array.from(document.querySelectorAll('.tb-answer'));
+    answers.forEach((ans) => setAnswerState(ans, show));
+    if (toggleAllBtn) {
+      toggleAllBtn.setAttribute('aria-pressed', String(show));
+      toggleAllBtn.textContent = show ? 'Hide All Solutions' : 'Show All Solutions';
+    }
   }
 
-  function initAnswerToggles() {
-    const answerButtons = Array.from(document.querySelectorAll('.tb-ans-btn'));
-    const toggleAllBtn = document.getElementById('toggleAllAnswersBtn');
-    if (!answerButtons.length) return;
+  function lockSolutions() {
+    if (expectedPassword) {
+      isUnlocked = false;
+      window.clearTimeout(lockTimer);
+      lockTimer = null;
+      try { sessionStorage.removeItem(storageKey); } catch (_) {}
+    }
+    applySolutionsState(false);
+  }
 
-    const syncToggleAllButton = () => {
-      syncGroupButtons();
-      if (!toggleAllBtn) return;
-      const allOpen = answerButtons.every((b) => b.getAttribute('aria-expanded') === 'true');
-      toggleAllBtn.setAttribute('aria-pressed', String(allOpen));
-      toggleAllBtn.textContent = allOpen ? 'Hide All Answers' : 'Show All Answers';
+  function scheduleAutoLock(remainingMs) {
+    window.clearTimeout(lockTimer);
+    lockTimer = window.setTimeout(lockSolutions, Math.max(0, remainingMs));
+  }
+
+  function getRemainingUnlockMs() {
+    if (!expectedPassword) return Infinity;
+    try {
+      const exp = Number(sessionStorage.getItem(storageKey) || 0);
+      return exp - Date.now();
+    } catch (_) {
+      return isUnlocked ? UNLOCK_DURATION_MS : 0;
+    }
+  }
+
+  function restoreUnlockSession() {
+    if (!expectedPassword) return;
+    const remaining = getRemainingUnlockMs();
+    if (remaining > 0) {
+      isUnlocked = true;
+      scheduleAutoLock(remaining);
+    } else {
+      isUnlocked = false;
+      try { sessionStorage.removeItem(storageKey); } catch (_) {}
+    }
+  }
+
+  function initPasswordModal() {
+    const modal = document.getElementById('passwordModal');
+    const form = document.getElementById('passwordForm');
+    const input = document.getElementById('solutionPasswordInput');
+    const errorEl = document.getElementById('passwordError');
+    const closeBtn = document.getElementById('closePasswordModal');
+    const cancelBtn = document.getElementById('cancelPasswordBtn');
+
+    const closeModal = () => {
+      if (!modal) return;
+      modal.hidden = true;
+      pendingUnlockAction = null;
+      if (input) input.value = '';
+      if (errorEl) errorEl.hidden = true;
     };
 
-    document.querySelectorAll('.tb-question-stack').forEach((stack) => {
-      if (stack.querySelector(':scope > .tb-group-ans-btn')) return;
-      const groupBtn = document.createElement('button');
-      groupBtn.type = 'button';
-      groupBtn.className = 'tb-group-ans-btn';
-      groupBtn.setAttribute('aria-expanded', 'false');
-      groupBtn.textContent = 'Show Solutions';
-      groupBtn.addEventListener('click', () => {
-        const nextState = groupBtn.getAttribute('aria-expanded') !== 'true';
-        stack.querySelectorAll('.tb-q-card:not(.is-hidden)').forEach((card) => {
-          setAnswerBoxState(card.querySelector('.tb-answer'), card.querySelector('.tb-ans-btn'), nextState);
-        });
-        syncToggleAllButton();
-      });
-      stack.appendChild(groupBtn);
+    const openModal = (onSuccess) => {
+      if (!modal || !input) return;
+      pendingUnlockAction = onSuccess;
+      input.value = '';
+      if (errorEl) errorEl.hidden = true;
+      modal.hidden = false;
+      requestAnimationFrame(() => input.focus());
+    };
+
+    input?.addEventListener('input', () => {
+      if (errorEl && !errorEl.hidden) errorEl.hidden = true;
     });
 
-    toggleAllBtn?.addEventListener('click', () => {
-      const nextState = toggleAllBtn.getAttribute('aria-pressed') !== 'true';
-      answerButtons.forEach((btn) => {
-        const answerBox = btn.closest('.tb-q-card')?.querySelector('.tb-answer');
-        setAnswerBoxState(answerBox, btn, nextState);
-      });
-      syncToggleAllButton();
-    });
-  }
-
-  function clearHighlights(root) {
-    if (!root) return;
-    root.querySelectorAll('mark.tb-highlight').forEach((mark) => {
-      const parent = mark.parentNode;
-      if (!parent) return;
-      parent.replaceChild(document.createTextNode(mark.textContent || ''), mark);
-      parent.normalize();
-    });
-  }
-
-  function highlightTextInElement(el, term) {
-    if (!term || !el) return;
-    const lowerTerm = term.toLowerCase();
-    const walker = document.createTreeWalker(el, NodeFilter.SHOW_TEXT, {
-      acceptNode(node) {
-        if (!node.nodeValue || !node.nodeValue.trim()) return NodeFilter.FILTER_REJECT;
-        const parentEl = node.parentElement;
-        if (!parentEl || parentEl.closest('code, pre, button, mark')) return NodeFilter.FILTER_REJECT;
-        return NodeFilter.FILTER_ACCEPT;
-      }
-    });
-
-    const nodes = [];
-    while (walker.nextNode()) nodes.push(walker.currentNode);
-
-    nodes.forEach((textNode) => {
-      const text = textNode.nodeValue;
-      const lower = text.toLowerCase();
-      let idx = lower.indexOf(lowerTerm);
-      if (idx === -1) return;
-
-      const frag = document.createDocumentFragment();
-      let lastIdx = 0;
-      while (idx !== -1) {
-        if (idx > lastIdx) frag.appendChild(document.createTextNode(text.slice(lastIdx, idx)));
-        const mark = document.createElement('mark');
-        mark.className = 'tb-highlight';
-        mark.textContent = text.slice(idx, idx + term.length);
-        frag.appendChild(mark);
-        lastIdx = idx + term.length;
-        idx = lower.indexOf(lowerTerm, lastIdx);
-      }
-      if (lastIdx < text.length) frag.appendChild(document.createTextNode(text.slice(lastIdx)));
-      textNode.parentNode.replaceChild(frag, textNode);
-    });
-  }
-
-  function applyFilters() {
-    const searchInput = document.getElementById('questionSearch');
-    const clearSearchBtn = document.getElementById('clearSearchBtn');
-    const emptyStateEl = document.getElementById('emptySearchState');
-    const sections = Array.from(document.querySelectorAll('.tb-section'));
-    const allCards = Array.from(document.querySelectorAll('.tb-q-card'));
-
-    const query = (searchInput?.value || '').trim().toLowerCase();
-    if (clearSearchBtn) clearSearchBtn.hidden = !query;
-
-    allCards.forEach((card) => clearHighlights(card));
-
-    let visibleCards = 0;
-
-    sections.forEach((section) => {
-      const category = section.getAttribute('data-category');
-      const sectionMatches = activeFilter === 'all' || category === activeFilter;
-
-      if (!sectionMatches) {
-        section.classList.add('is-hidden');
-        section.querySelectorAll('.tb-q-card').forEach((c) => c.classList.add('is-hidden'));
-        return;
-      }
-
-      const cards = Array.from(section.querySelectorAll('.tb-q-card'));
-      let sectionVisible = 0;
-
-      cards.forEach((card) => {
-        const searchableText = [
-          card.querySelector('.tb-q-num')?.textContent || '',
-          card.querySelector('p')?.textContent || '',
-          card.querySelector('.tb-options')?.textContent || '',
-          card.querySelector('.tb-sublist')?.textContent || '',
-          card.querySelector('.tb-table')?.textContent || '',
-          card.querySelector('.tb-answer')?.textContent || ''
-        ].join(' ').toLowerCase();
-
-        const show = !query || searchableText.includes(query);
-        card.classList.toggle('is-hidden', !show);
-
-        if (show) {
-          sectionVisible += 1;
-          visibleCards += 1;
-          if (query) {
-            highlightTextInElement(card.querySelector('p'), query);
-            highlightTextInElement(card.querySelector('.tb-options'), query);
-            highlightTextInElement(card.querySelector('.tb-sublist'), query);
-            const answerEl = card.querySelector('.tb-answer');
-            if (answerEl && !answerEl.hidden) highlightTextInElement(answerEl, query);
-          }
-        }
-      });
-
-      section.classList.toggle('is-hidden', sectionVisible === 0);
-    });
-
-    syncGroupButtons();
-    if (emptyStateEl) emptyStateEl.hidden = visibleCards > 0;
-  }
-
-  function initFilterAndSearch() {
-    const filterBar = document.querySelector('.tb-filter-bar');
-    const filterChips = Array.from(document.querySelectorAll('.tb-filter-chip'));
-    const searchInput = document.getElementById('questionSearch');
-    const clearSearchBtn = document.getElementById('clearSearchBtn');
-    const clearFiltersBtn = document.getElementById('clearFiltersBtn');
-
-    filterChips.forEach((chip) => {
-      chip.addEventListener('click', () => {
-        activeFilter = chip.getAttribute('data-filter') || 'objective';
-        filterChips.forEach((btn) => {
-          const isActive = btn === chip;
-          btn.classList.toggle('active', isActive);
-          btn.setAttribute('aria-pressed', String(isActive));
-        });
-        applyFilters();
-      });
-    });
-
-    filterBar?.addEventListener('keydown', (e) => {
-      if (e.key !== 'ArrowRight' && e.key !== 'ArrowLeft') return;
-      const idx = filterChips.indexOf(document.activeElement);
-      if (idx === -1) return;
+    form?.addEventListener('submit', (e) => {
       e.preventDefault();
-      const nextIdx = e.key === 'ArrowRight' ? (idx + 1) % filterChips.length : (idx - 1 + filterChips.length) % filterChips.length;
-      filterChips[nextIdx].focus();
-    });
-
-    searchInput?.addEventListener('input', () => {
-      window.clearTimeout(searchDebounceTimer);
-      searchDebounceTimer = window.setTimeout(applyFilters, 150);
-    });
-
-    searchInput?.addEventListener('keydown', (e) => {
-      if (e.key === 'Escape') {
-        searchInput.value = '';
-        window.clearTimeout(searchDebounceTimer);
-        applyFilters();
+      const entered = (input?.value || '').trim();
+      if (entered === expectedPassword) {
+        isUnlocked = true;
+        try { sessionStorage.setItem(storageKey, String(Date.now() + UNLOCK_DURATION_MS)); } catch (_) {}
+        scheduleAutoLock(UNLOCK_DURATION_MS);
+        const action = pendingUnlockAction;
+        closeModal();
+        if (typeof action === 'function') action();
+      } else {
+        if (errorEl) errorEl.hidden = false;
+        input?.focus();
+        input?.select();
       }
     });
 
-    clearSearchBtn?.addEventListener('click', () => {
-      if (!searchInput) return;
-      searchInput.value = '';
-      searchInput.focus();
-      applyFilters();
+    closeBtn?.addEventListener('click', closeModal);
+    cancelBtn?.addEventListener('click', closeModal);
+    modal?.addEventListener('click', (e) => {
+      if (e.target === modal) closeModal();
+    });
+    document.addEventListener('keydown', (e) => {
+      if (e.key === 'Escape' && modal && !modal.hidden) closeModal();
     });
 
-    clearFiltersBtn?.addEventListener('click', () => {
-      activeFilter = 'all';
-      if (searchInput) searchInput.value = '';
-      filterChips.forEach((btn) => {
-        const isAll = btn.getAttribute('data-filter') === 'all';
-        btn.classList.toggle('active', isAll);
-        btn.setAttribute('aria-pressed', String(isAll));
-      });
-      applyFilters();
+    document.addEventListener('visibilitychange', () => {
+      if (!document.hidden && isUnlocked && getRemainingUnlockMs() <= 0) {
+        lockSolutions();
+      }
+    });
+
+    return {
+      requireUnlock(action) {
+        if (isUnlocked && getRemainingUnlockMs() > 0) {
+          action();
+        } else {
+          if (isUnlocked) lockSolutions();
+          openModal(action);
+        }
+      }
+    };
+  }
+
+  function initSolutionsToggle(auth) {
+    if (!toggleAllBtn || !document.querySelector('.tb-answer')) return;
+    toggleAllBtn.addEventListener('click', () => {
+      const nextState = toggleAllBtn.getAttribute('aria-pressed') !== 'true';
+      if (nextState) {
+        auth.requireUnlock(() => applySolutionsState(true));
+      } else {
+        lockSolutions();
+      }
     });
   }
 
@@ -294,7 +198,7 @@ document.addEventListener('DOMContentLoaded', () => {
     });
   }
 
-  function initPrintMenu() {
+  function initPrintMenu(auth) {
     const fabBtn = document.getElementById('floatingPrintBtn');
     const menu = document.getElementById('printMenuList');
     if (!fabBtn || !menu) return;
@@ -302,6 +206,12 @@ document.addEventListener('DOMContentLoaded', () => {
     const setMenuOpen = (open) => {
       menu.hidden = !open;
       fabBtn.setAttribute('aria-expanded', String(open));
+    };
+
+    const runPrint = (mode) => {
+      document.body.classList.remove('print-worksheet', 'print-key');
+      document.body.classList.add(mode === 'key' ? 'print-key' : 'print-worksheet');
+      window.print();
     };
 
     fabBtn.addEventListener('click', (e) => {
@@ -312,10 +222,12 @@ document.addEventListener('DOMContentLoaded', () => {
     menu.querySelectorAll('[data-print-mode]').forEach((opt) => {
       opt.addEventListener('click', () => {
         const mode = opt.getAttribute('data-print-mode');
-        document.body.classList.remove('print-worksheet', 'print-key');
-        document.body.classList.add(mode === 'key' ? 'print-key' : 'print-worksheet');
         setMenuOpen(false);
-        window.print();
+        if (mode === 'key') {
+          auth.requireUnlock(() => runPrint('key'));
+        } else {
+          runPrint('worksheet');
+        }
       });
     });
 
@@ -335,9 +247,9 @@ document.addEventListener('DOMContentLoaded', () => {
   initFooterYear();
   initMobileNav();
   initPrintMeta();
-  initAnswerToggles();
-  initFilterAndSearch();
+  restoreUnlockSession();
+  const auth = initPasswordModal();
+  initSolutionsToggle(auth);
   initBackToTop();
-  initPrintMenu();
-  applyFilters();
+  initPrintMenu(auth);
 });
