@@ -13,7 +13,7 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Dancing+Script:wght@600;700&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&family=Poppins:wght@600;700;800&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="../../../assets/css/test.css">
-  <noscript><style>.tb-answer[hidden]{display:block!important;opacity:1!important}#toggleAllAnswersBtn,.tb-fab-print-wrap,.tb-back-top{display:none!important}</style></noscript>
+  <noscript><style>.tb-answer[hidden]{display:none!important}#toggleAllAnswersBtn,.tb-fab-print-wrap,.tb-back-top,.tb-modal-backdrop{display:none!important}</style></noscript>
 </head>
 <body>
   <div class="announcement-bar" role="region" aria-label="Admissions Announcement">
@@ -62,10 +62,27 @@
       </section>
       <div class="tb-sections-wrapper" id="worksheetContent"></div>
       <div class="tb-bottom-actions">
-        <button type="button" class="tb-toggle-all-btn" id="toggleAllAnswersBtn" aria-pressed="false">Show All Solutions</button>
+        <button type="button" class="tb-toggle-all-btn" id="toggleAllAnswersBtn" data-solution-password="doremonplshelp" aria-pressed="false">Show All Solutions</button>
       </div>
     </div>
   </main>
+  <div class="tb-modal-backdrop" id="passwordModal" role="dialog" aria-modal="true" aria-labelledby="passwordModalTitle" hidden>
+    <div class="tb-modal-card">
+      <div class="tb-modal-head">
+        <h3 id="passwordModalTitle">Unlock Solutions</h3>
+        <button type="button" class="tb-modal-close" id="closePasswordModal" aria-label="Close">×</button>
+      </div>
+      <p class="tb-modal-desc">Enter the teacher/session password to view solutions or print the answer key.</p>
+      <form id="passwordForm" novalidate>
+        <input type="password" id="solutionPasswordInput" class="tb-modal-input" placeholder="Enter password" autocomplete="off" required>
+        <p class="tb-modal-error" id="passwordError" role="alert" hidden>Incorrect password. Please try again.</p>
+        <div class="tb-modal-actions">
+          <button type="button" class="tb-modal-btn-cancel" id="cancelPasswordBtn">Cancel</button>
+          <button type="submit" class="tb-modal-btn-submit">Unlock</button>
+        </div>
+      </form>
+    </div>
+  </div>
   <button type="button" class="tb-back-top" id="backToTopBtn" aria-label="Back to top" title="Back to top" hidden>↑</button>
   <div class="tb-fab-print-wrap">
     <div class="tb-print-menu" id="printMenuList" role="menu" hidden>
