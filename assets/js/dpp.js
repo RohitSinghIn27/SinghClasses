@@ -39,7 +39,6 @@ document.addEventListener('DOMContentLoaded', () => {
         const qNum = card.getAttribute('data-q-num') || String(cIdx + 1);
         const subBadge = card.getAttribute('data-badge-label');
         card.id = `q-${sectionNum}-${qNum}`;
-
         const numBadge = card.querySelector('.sb-q-num');
         if (numBadge) {
           numBadge.title = numBadge.textContent.trim();
@@ -101,7 +100,6 @@ document.addEventListener('DOMContentLoaded', () => {
       toggleAllBtn.textContent = allOpen ? 'Hide All Answers' : 'Show All Answers';
     };
 
-    // Per-card toggle (used in Case-Based section)
     answerButtons.forEach((btn) => {
       btn.addEventListener('click', () => {
         const answerBox = btn.closest('.sb-q-card')?.querySelector('.sb-answer');
@@ -111,7 +109,6 @@ document.addEventListener('DOMContentLoaded', () => {
       });
     });
 
-    // One solution button at the end of each non-case section/subsection
     document.querySelectorAll('.sb-section:not(#sec-case) .sb-case-stack').forEach((stack) => {
       if (stack.querySelector(':scope > .sb-group-ans-btn')) return;
       const groupBtn = document.createElement('button');
@@ -129,7 +126,6 @@ document.addEventListener('DOMContentLoaded', () => {
       stack.appendChild(groupBtn);
     });
 
-    // Global toolbar toggle
     toggleAllBtn?.addEventListener('click', () => {
       const nextState = toggleAllBtn.getAttribute('aria-pressed') !== 'true';
       answerButtons.forEach((btn) => {
@@ -161,16 +157,13 @@ document.addEventListener('DOMContentLoaded', () => {
         return NodeFilter.FILTER_ACCEPT;
       }
     });
-
     const nodes = [];
     while (walker.nextNode()) nodes.push(walker.currentNode);
-
     nodes.forEach((textNode) => {
       const text = textNode.nodeValue;
       const lower = text.toLowerCase();
       let idx = lower.indexOf(lowerTerm);
       if (idx === -1) return;
-
       const frag = document.createDocumentFragment();
       let lastIdx = 0;
       while (idx !== -1) {
@@ -193,27 +186,20 @@ document.addEventListener('DOMContentLoaded', () => {
     const emptyStateEl = document.getElementById('emptyState');
     const sections = Array.from(document.querySelectorAll('.sb-section'));
     const allCards = Array.from(document.querySelectorAll('.sb-q-card'));
-
     const query = (searchInput?.value || '').trim().toLowerCase();
     if (clearSearchBtn) clearSearchBtn.hidden = !query;
-
     allCards.forEach((card) => clearHighlights(card));
-
     let visibleCards = 0;
-
     sections.forEach((section) => {
       const category = section.getAttribute('data-category');
       const sectionMatches = activeFilter === 'all' || category === activeFilter;
-
       if (!sectionMatches) {
         section.classList.add('is-hidden');
         section.querySelectorAll('.sb-q-card').forEach((c) => c.classList.add('is-hidden'));
         return;
       }
-
       const cards = Array.from(section.querySelectorAll('.sb-q-card'));
       let sectionVisible = 0;
-
       cards.forEach((card) => {
         const searchableText = [
           card.querySelector('.sb-q-top')?.textContent || '',
@@ -221,10 +207,8 @@ document.addEventListener('DOMContentLoaded', () => {
           card.querySelector('.sb-sublist')?.textContent || '',
           card.querySelector('.sb-answer')?.textContent || ''
         ].join(' ').toLowerCase();
-
         const show = !query || searchableText.includes(query);
         card.classList.toggle('is-hidden', !show);
-
         if (show) {
           sectionVisible += 1;
           visibleCards += 1;
@@ -236,10 +220,8 @@ document.addEventListener('DOMContentLoaded', () => {
           }
         }
       });
-
       section.classList.toggle('is-hidden', sectionVisible === 0);
     });
-
     syncGroupButtons();
     if (emptyStateEl) emptyStateEl.hidden = visibleCards > 0;
   }
@@ -307,14 +289,11 @@ document.addEventListener('DOMContentLoaded', () => {
   function initBackToTop() {
     const backTopBtn = document.getElementById('backToTopBtn');
     if (!backTopBtn) return;
-
     const onScroll = () => {
       backTopBtn.hidden = window.scrollY < 600;
     };
-
     window.addEventListener('scroll', onScroll, { passive: true });
     onScroll();
-
     backTopBtn.addEventListener('click', () => {
       window.scrollTo({ top: 0, behavior: prefersReducedMotion ? 'auto' : 'smooth' });
     });
@@ -324,7 +303,6 @@ document.addEventListener('DOMContentLoaded', () => {
     const links = Array.from(document.querySelectorAll('.sb-jump-link'));
     const targets = links.map((link) => document.getElementById(link.getAttribute('data-jump-target') || '')).filter(Boolean);
     if (!links.length || !targets.length || !('IntersectionObserver' in window)) return;
-
     const observer = new IntersectionObserver(
       (entries) => {
         entries.forEach((entry) => {
@@ -334,7 +312,6 @@ document.addEventListener('DOMContentLoaded', () => {
       },
       { rootMargin: '-25% 0px -60% 0px' }
     );
-
     targets.forEach((t) => observer.observe(t));
   }
 
@@ -342,17 +319,14 @@ document.addEventListener('DOMContentLoaded', () => {
     const fabBtn = document.getElementById('floatingPrintBtn');
     const menu = document.getElementById('printMenuList');
     if (!fabBtn || !menu) return;
-
     const setMenuOpen = (open) => {
       menu.hidden = !open;
       fabBtn.setAttribute('aria-expanded', String(open));
     };
-
     fabBtn.addEventListener('click', (e) => {
       e.stopPropagation();
       setMenuOpen(menu.hidden);
     });
-
     menu.querySelectorAll('[data-print-mode]').forEach((opt) => {
       opt.addEventListener('click', () => {
         const mode = opt.getAttribute('data-print-mode');
@@ -362,15 +336,12 @@ document.addEventListener('DOMContentLoaded', () => {
         window.print();
       });
     });
-
     window.addEventListener('afterprint', () => {
       document.body.classList.remove('print-worksheet', 'print-key');
     });
-
     document.addEventListener('click', (e) => {
       if (!menu.hidden && !menu.contains(e.target) && !fabBtn.contains(e.target)) setMenuOpen(false);
     });
-
     document.addEventListener('keydown', (e) => {
       if (e.key === 'Escape' && !menu.hidden) setMenuOpen(false);
     });
