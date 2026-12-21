@@ -217,6 +217,20 @@ document.addEventListener('DOMContentLoaded', () => {
     });
   }
 
+  function initSetsSliders() {
+    document.querySelectorAll('.sc-card-links.sc-links-sets').forEach((list) => {
+      const items = list.querySelectorAll(':scope > a');
+      if (items.length <= 7 || list.dataset.sliderInit === 'true') return;
+      list.dataset.sliderInit = 'true';
+
+      const wrap = document.createElement('div');
+      wrap.className = 'sc-links-slider-wrap';
+      list.parentNode.insertBefore(wrap, list);
+      wrap.appendChild(list);
+      list.classList.add('is-slider');
+    });
+  }
+
   function configureCardLinkStates() {
     document.querySelectorAll('.sc-custom-card .sc-card-links a').forEach((link) => {
       const href = link.getAttribute('href');
@@ -414,6 +428,7 @@ document.addEventListener('DOMContentLoaded', () => {
   initFooterYear();
   formatUnitBadges();
   hydrateCardActionLinks();
+  initSetsSliders();
   configureCardLinkStates();
   initSmoothAnchorScroll();
   initVideoModal();
