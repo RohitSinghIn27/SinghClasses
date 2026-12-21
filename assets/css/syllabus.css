@@ -1,3 +1,7 @@
+/* ==========================================================================
+   SinghClasses.in — Syllabus Dashboard Stylesheet (Updated UI Edition)
+   ========================================================================== */
+
 :root {
   --deep-navy: #061B4F;
   --deep-navy-dark: #051433;
@@ -170,9 +174,8 @@ a:focus-visible, button:focus-visible { outline: 2.5px solid var(--royal-blue); 
 .sc-card-links:has(> a:nth-child(5):last-child) { grid-template-columns: repeat(6, 1fr); }
 .sc-card-links:has(> a:nth-child(5):last-child) > a:nth-child(1), .sc-card-links:has(> a:nth-child(5):last-child) > a:nth-child(2) { grid-column: span 3; min-height: 36px; padding: 5px 9px; }
 .sc-card-links:has(> a:nth-child(5):last-child) > a:nth-child(n+3) { grid-column: span 2; }
-.sc-card-links.sc-links-sets { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 6px; margin: auto 0; width: 100%; }
-.sc-card-links.sc-links-sets > a { grid-column: span 1 !important; min-height: 36px; padding: 5px 9px; }
-.sc-card-links.sc-links-sets > a:last-child:nth-child(odd) { grid-column: 1 / -1 !important; }
+.sc-card-links.sc-links-sets { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 6px; margin: auto 0; width: 100%; }
+.sc-card-links.sc-links-sets > a { grid-column: span 1 !important; min-height: 36px; padding: 5px 8px; }
 .sc-card-links a { position: relative; overflow: hidden; min-height: 34px; padding: 4px 7px; border-radius: 6px; transition: all 0.18s ease; display: inline-flex; justify-content: center; align-items: center; gap: 4px; white-space: nowrap; z-index: 1; }
 .sc-card-links .sc-svg-icon { display: inline-flex; align-items: center; justify-content: center; width: 15px; height: 15px; flex-shrink: 0; line-height: 1; }
 .sc-card-links .sc-svg-icon svg { width: 100%; height: 100%; display: block; }
@@ -217,12 +220,19 @@ a:focus-visible, button:focus-visible { outline: 2.5px solid var(--royal-blue); 
 
 /* Orphan Card Balancing & Locked Links */
 .sc-cards-grid > .sc-custom-card:nth-last-child(2):nth-child(3n+1), .sc-cards-grid > .sc-custom-card:last-child:nth-child(3n+2) { grid-column: span 3; }
-.sc-cards-grid > .sc-custom-card:last-child:nth-child(3n+1) { grid-column: span 6; }
-.sc-cards-grid > .sc-custom-card:last-child:nth-child(3n+1) .sc-card-links { grid-template-columns: repeat(6, 1fr); gap: 5px; }
+.sc-cards-grid > .sc-custom-card:last-child:nth-child(3n+1) { grid-column: 2 / span 4; }
+.sc-cards-grid > .sc-custom-card:last-child:nth-child(3n+1) .sc-card-links { grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 5px; }
 .sc-card-links a.sc-locked { background: #F1F5F9; color: #334155; border: 1.2px dashed #94A3B8; justify-content: center; gap: 5px; cursor: not-allowed; box-shadow: none; transform: none; }
 .sc-card-links a.sc-locked .sc-btn-arrow { display: none; }
 .sc-card-links a.sc-locked .sc-btn-label { flex: 0 0 auto; color: #334155; }
 .sc-card-links a.sc-locked .sc-svg-icon { color: #475569; }
+
+/* Exam Practice Sets — 2.5-Row Vertical Slider (Controls Removed) */
+.sc-links-slider-wrap { position: relative; width: 100%; margin: auto 0; display: flex; flex-direction: column; gap: 6px; }
+.sc-links-slider-wrap::after { content: ""; position: sticky; bottom: 0; left: 0; right: 0; height: 22px; background: linear-gradient(to bottom, rgba(255, 255, 255, 0), rgba(255, 255, 255, 0.92)); pointer-events: none; z-index: 2; }
+.sc-card-links.sc-links-sets.is-slider { max-height: 106px; overflow-y: auto; overflow-x: hidden; scroll-behavior: smooth; scroll-snap-type: y proximity; padding-right: 3px; scrollbar-width: thin; scrollbar-color: var(--border-strong) transparent; }
+.sc-card-links.sc-links-sets.is-slider > a { scroll-snap-align: start; grid-column: span 1 !important; }
+.sc-links-slider-controls { display: none !important; }
 
 /* 8. CBT Practice Button */
 .sc-custom-card .sc-cbt-section { display: flex; justify-content: center; align-items: center; width: 100%; margin: 9px 0 0; padding-top: 8px; border-top: 1px solid var(--border); position: relative; z-index: 2; }
