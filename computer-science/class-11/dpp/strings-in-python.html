@@ -3,38 +3,20 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Class XI Dictionaries in Python — Daily Practice Problem | SinghClasses.in</title>
-  <meta name="description" content="Class XI Computer Science (Code 083) Dictionaries in Python Daily Practice Problem (DPP) with answers covering Case-Based, Competency, Scenario, VSA, SA, LA, HOTS, and Programming Practice by Rohit Singh.">
+  <title>Class XI Strings in Python — Daily Practice Problem | SinghClasses.in</title>
+  <meta name="description" content="Class XI Computer Science (Code 083) Strings in Python Daily Practice Problem (DPP) with answers covering Case-Based, Competency, Scenario, VSA, SA, LA, HOTS, and Programming Practice by Rohit Singh.">
   <meta name="author" content="Rohit Singh">
   <meta name="robots" content="index, follow">
-  <link rel="canonical" href="https://singhclasses.in/computer-science/class-11/dpp/dictionary-in-python.html">
-
-  <!-- Favicon & Fonts -->
+  <link rel="canonical" href="https://singhclasses.in/computer-science/class-11/dpp/string-in-python.html">
   <link rel="icon" href="../../../assets/images/favicon/favicon.ico" type="image/x-icon">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Dancing+Script:wght@600;700&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&family=Poppins:wght@600;700;800&display=swap" rel="stylesheet">
-
-  <!-- Stylesheet -->
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&family=Poppins:wght@600;700;800&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="../../../assets/css/dpp.css">
+  <link rel="stylesheet" href="../../../assets/css/style.css">
+  <noscript><style>.sb-answer[hidden]{display:block!important;opacity:1!important}.sb-ans-btn,.sb-filter-bar,.sb-fab-print,.sb-back-top{display:none!important}</style></noscript>
 </head>
 <body>
-
-  <!-- Top Announcement Bar -->
-  <div class="announcement-bar" role="region" aria-label="Admissions Announcement">
-    <div class="announcement-inner">
-      <div class="announcement-left"><span class="announcement-cursive">Computer Science by Rohit Singh</span></div>
-      <div class="announcement-right">
-        <a href="../../../demo/democlass.html" target="_blank" rel="noopener noreferrer" class="announcement-cta">
-          <svg class="cta-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="18" rx="2" ry="2"></rect><line x1="16" y1="2" x2="16" y2="6"></line><line x1="8" y1="2" x2="8" y2="6"></line><line x1="3" y1="10" x2="21" y2="10"></line></svg>
-          <span>Book a Free Demo Class</span>
-          <span class="cta-arrow" aria-hidden="true">→</span>
-        </a>
-      </div>
-    </div>
-  </div>
-
-  <!-- Main Header Navigation -->
   <header class="site-header" role="banner">
     <div class="header-container">
       <a class="logo-brand" href="../../../index.html" aria-label="SinghClasses Home">
@@ -43,11 +25,11 @@
           <div class="logo-tagline-row"><span class="tagline-text">Think Logic</span><span class="tagline-separator" aria-hidden="true">✦</span><span class="tagline-text">Code Magic</span></div>
         </div>
       </a>
-
       <button type="button" class="hamburger-toggle" id="hamburgerToggle" aria-label="Toggle Navigation Menu" aria-expanded="false" aria-controls="nav-menu">
-        <span class="hamburger-bar"></span><span class="hamburger-bar"></span><span class="hamburger-bar"></span>
+        <span class="hamburger-bar"></span>
+        <span class="hamburger-bar"></span>
+        <span class="hamburger-bar"></span>
       </button>
-
       <nav class="main-navigation" id="nav-menu" aria-label="Primary Navigation">
         <ul class="nav-links-list">
           <li><a class="nav-link active" href="../../../computer-science/index.html" aria-current="page">Computer Science</a></li>
@@ -61,566 +43,252 @@
       </nav>
     </div>
   </header>
-
-  <!-- Main Content -->
   <main class="main-content container-inner">
     <div class="sc-widget-container">
-
-      <!-- Clean Hero Banner -->
       <section class="sc-hero-banner" aria-labelledby="page-main-heading">
         <div class="sc-hero-dots-left" aria-hidden="true"></div>
         <div class="sc-hero-dots-right" aria-hidden="true"></div>
-
         <div class="sc-hero-inner">
-          <span class="sc-hero-eyebrow">CBSE BOARD EXAM PREPARATION</span>
-          <h1 class="sc-hero-main-title" id="page-main-heading">Class XI <span>Dictionaries in Python</span></h1>
-          <h2 class="sc-hero-sub-heading">Daily Practice Problem</h2>
+          <span class="sc-hero-eyebrow">STRINGS IN PYTHON</span>
+          <h1 class="sc-hero-main-title" id="page-main-heading">
+            <span class="sc-hero-highlight">Daily Practice</span>
+            <span class="sc-hero-problem">Problem<svg class="sc-hero-curve" viewBox="0 0 220 12" preserveAspectRatio="none" aria-hidden="true"><path d="M2 10 Q110 1 218 8" fill="none" stroke="#F5C400" stroke-width="3.2" stroke-linecap="round"/></svg></span>
+          </h1>
+          <p class="sc-hero-desc">Daily Practice Problem (DPP) with solutions covering Case-Based, Competency, Scenario, VSA, SA, LA, HOTS, and Programming Practice by <span class="sc-hero-author">Rohit Singh.</span></p>
+        </div>
+        <div class="sb-filter-bar" role="group" aria-label="Filter by section">
+          <button type="button" class="sb-filter-chip active" data-filter="case" aria-pressed="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"></circle><circle cx="12" cy="12" r="5"></circle><circle cx="12" cy="12" r="1.5"></circle></svg><span>Case-Based</span></button>
+          <button type="button" class="sb-filter-chip" data-filter="comp" aria-pressed="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="8" r="5"></circle><path d="M8.5 13.5 7 22l5-3 5 3-1.5-8.5"></path></svg><span>Competency</span></button>
+          <button type="button" class="sb-filter-chip" data-filter="scen" aria-pressed="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polygon points="12 2 2 7 12 12 22 7 12 2"></polygon><polyline points="2 17 12 22 22 17"></polyline><polyline points="2 12 12 17 22 12"></polyline></svg><span>Scenario</span></button>
+          <button type="button" class="sb-filter-chip" data-filter="vsa" aria-pressed="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="8" y1="6" x2="21" y2="6"></line><line x1="8" y1="12" x2="21" y2="12"></line><line x1="8" y1="18" x2="21" y2="18"></line><circle cx="4" cy="6" r="1"></circle><circle cx="4" cy="12" r="1"></circle><circle cx="4" cy="18" r="1"></circle></svg><span>VSA / SA / LA</span></button>
+          <button type="button" class="sb-filter-chip" data-filter="additional" aria-pressed="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="16 18 22 12 16 6"></polyline><polyline points="8 6 2 12 8 18"></polyline></svg><span>Output, Debug &amp; HOTS</span></button>
+          <button type="button" class="sb-filter-chip" data-filter="all" aria-pressed="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="7" height="7" rx="1"></rect><rect x="14" y="3" width="7" height="7" rx="1"></rect><rect x="3" y="14" width="7" height="7" rx="1"></rect><rect x="14" y="14" width="7" height="7" rx="1"></rect></svg><span>All Sections</span></button>
         </div>
       </section>
-
-      <!-- Compact Study Toolbar -->
-      <section class="sb-toolbar" aria-label="Worksheet Controls">
-        <div class="sb-toolbar-top">
-          <div class="sb-search-box">
-            <svg class="sb-search-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="8"></circle><line x1="21" y1="21" x2="16.65" y2="16.65"></line></svg>
-            <input type="search" id="questionSearch" placeholder="Search questions (e.g., get(), KeyError, update, tuple)..." aria-label="Search questions">
-          </div>
-          <button type="button" class="sb-toggle-all-btn" id="toggleAllAnswersBtn" aria-pressed="false">Show All Answers</button>
-        </div>
-
-        <div class="sb-filter-bar" role="tablist" aria-label="Filter by Section">
-          <button type="button" class="sb-filter-chip active" data-filter="all">All Sections</button>
-          <button type="button" class="sb-filter-chip" data-filter="case">Case-Based</button>
-          <button type="button" class="sb-filter-chip" data-filter="comp">Competency</button>
-          <button type="button" class="sb-filter-chip" data-filter="scen">Scenario</button>
-          <button type="button" class="sb-filter-chip" data-filter="vsa">VSA / SA / LA</button>
-          <button type="button" class="sb-filter-chip" data-filter="additional">Output, Debug &amp; HOTS</button>
-        </div>
-      </section>
-
-      <!-- Worksheet Sections -->
-      <div class="sb-sections-wrapper" id="worksheetContent">
-
-        <!-- SECTION 5: CASE-BASED QUESTIONS -->
-        <section class="sb-section" id="sec-case" data-category="case" aria-labelledby="heading-case">
-          <div class="sb-section-header">
-            <span class="sb-section-badge">Section 5</span>
-            <h2 id="heading-case">Case-Based Questions</h2>
-          </div>
-
-          <div class="sb-case-stack">
-            <article class="sb-q-card">
-              <div class="sb-q-top"><span class="sb-q-num">Case 1 · Sports Day Points</span><button type="button" class="sb-ans-btn" aria-expanded="false">Show Answer</button></div>
-              <p>Mrs. Fernandes records the points of four houses on Sports Day:</p>
-              <pre class="sb-code"><code>houses = {'Red': 45, 'Blue': 38, 'Green': 52, 'Yellow': 41}</code></pre>
-              <ol class="sb-sublist">
-                <li>Identify the keys and the values of the dictionary.</li>
-                <li>Write a statement to display the points of the Green house.</li>
-                <li>The Blue house wins the relay and earns 10 more points. Write a single statement to update its points.</li>
-                <li>Write a statement to add a new house <code>'Violet'</code> with 30 points.</li>
-                <li>What happens when <code>print(houses['Orange'])</code> is executed?</li>
-              </ol>
-              <div class="sb-answer" hidden><strong>Answer:</strong> (a) Keys: <code>'Red', 'Blue', 'Green', 'Yellow'</code>; Values: <code>45, 38, 52, 41</code>. (b) <code>print(houses['Green'])</code> (c) <code>houses['Blue'] += 10</code> (d) <code>houses['Violet'] = 30</code> (e) Raises a <code>KeyError</code> because <code>'Orange'</code> is not in <code>houses</code>.</div>
-            </article>
-
-            <article class="sb-q-card">
-              <div class="sb-q-top"><span class="sb-q-num">Case 2 · Railway Platform Board</span><button type="button" class="sb-ans-btn" aria-expanded="false">Show Answer</button></div>
-              <pre class="sb-code"><code>platform = {1: 'Shatabdi', 2: 'Mandor Express', 3: 'Intercity', 4: 'Ajmer Passenger'}</code></pre>
-              <ol class="sb-sublist">
-                <li>Which part of each item is the key?</li>
-                <li>Write the output of <code>print(platform[3])</code>.</li>
-                <li>Write a <code>for</code> loop to display every platform and train in the form: <code>Platform 1 - Shatabdi</code></li>
-                <li>State the effect of: <code>platform[5] = 'Garib Rath'</code> and <code>platform[2] = 'Pink City Express'</code>.</li>
-                <li>What will <code>print(platform.get(6, 'Not Allotted'))</code> display?</li>
-              </ol>
-              <div class="sb-answer" hidden><strong>Answer:</strong> (a) Platform number (1, 2, 3, 4). (b) <code>Intercity</code> (c) <code>for p, t in platform.items(): print('Platform', p, '-', t)</code> (d) First adds key <code>5: 'Garib Rath'</code>; second updates key <code>2</code> to <code>'Pink City Express'</code>. (e) <code>Not Allotted</code></div>
-            </article>
-
-            <article class="sb-q-card">
-              <div class="sb-q-top"><span class="sb-q-num">Case 3 · School Bus Fare Chart</span><button type="button" class="sb-ans-btn" aria-expanded="false">Show Answer</button></div>
-              <pre class="sb-code"><code>fare = {'Sector 9': 600, 'Model Town': 750, 'Civil Lines': 900}</code></pre>
-              <ol class="sb-sublist">
-                <li>Write a statement using <code>get()</code> to display the fare of <code>'Model Town'</code>.</li>
-                <li>What will <code>print(fare.get('Mall Road', 0))</code> display?</li>
-                <li>Write a loop using <code>items()</code> to display each stop and fare in the form: <code>Sector 9 : 600</code></li>
-                <li>Write an <code>if</code> statement using <code>in</code> to check whether <code>'Civil Lines'</code> is present in <code>fare</code>.</li>
-                <li>What happens on <code>print(fare['Mall Road'])</code>? Suggest a safer way.</li>
-              </ol>
-              <div class="sb-answer" hidden><strong>Answer:</strong> (a) <code>print(fare.get('Model Town'))</code> (b) <code>0</code> (c) <code>for s, f in fare.items(): print(s, ':', f)</code> (d) <code>if 'Civil Lines' in fare: print('Present')</code> (e) Raises <code>KeyError</code>. Safer way: <code>print(fare.get('Mall Road', 'Not Found'))</code>.</div>
-            </article>
-
-            <article class="sb-q-card">
-              <div class="sb-q-top"><span class="sb-q-num">Case 4 · Quiz Club Scores</span><button type="button" class="sb-ans-btn" aria-expanded="false">Show Answer</button></div>
-              <pre class="sb-code"><code>scores = eval(input('Enter scores: '))
-for t in scores:
-    scores[t] = scores[t] + 5
-print(scores)</code></pre>
-              <ol class="sb-sublist">
-                <li>State the purpose of <code>eval()</code> in the first line.</li>
-                <li>Write the output for input: <code>{'Alpha': 20, 'Beta': 35, 'Gamma': 28}</code></li>
-                <li>Write the code to display the total of the updated scores.</li>
-                <li>If input is <code>{'Alpha': 20, 'Beta': 35, 'Alpha': 28}</code>, what dictionary will <code>eval()</code> create and what is the output?</li>
-                <li>Which property of a dictionary makes the update inside the loop possible?</li>
-              </ol>
-              <div class="sb-answer" hidden><strong>Answer:</strong> (a) Converts the string typed by the user into a Python dictionary object. (b) <code>{'Alpha': 25, 'Beta': 40, 'Gamma': 33}</code> (c) <code>print(sum(scores.values()))</code> (d) <code>eval()</code> creates <code>{'Alpha': 28, 'Beta': 35}</code>; output: <code>{'Alpha': 33, 'Beta': 40}</code>. (e) Mutability.</div>
-            </article>
-
-            <article class="sb-q-card">
-              <div class="sb-q-top"><span class="sb-q-num">Case 5 · Science Exhibition Projects</span><button type="button" class="sb-ans-btn" aria-expanded="false">Show Answer</button></div>
-              <pre class="sb-code"><code>a = {'Aarav': 'Solar Cooker', 'Meera': 'Water Filter'}
-b = {'Meera': 'Rain Sensor', 'Tanvi': 'Biogas Model'}</code></pre>
-              <ol class="sb-sublist">
-                <li>Write the output of <code>a.update(b)</code> followed by <code>print(a)</code>.</li>
-                <li>On original dictionaries, write the output of <code>b.update(a)</code> followed by <code>print(b)</code>.</li>
-                <li>Why does Meera's project differ in (a) and (b)?</li>
-                <li>Write statement(s) so Meera keeps <code>'Water Filter'</code> and Tanvi is also included.</li>
-                <li>Write a statement to change Aarav's project to <code>'Wind Turbine'</code> in the dictionary from (b).</li>
-              </ol>
-              <div class="sb-answer" hidden><strong>Answer:</strong> (a) <code>{'Aarav': 'Solar Cooker', 'Meera': 'Rain Sensor', 'Tanvi': 'Biogas Model'}</code> (b) <code>{'Meera': 'Water Filter', 'Tanvi': 'Biogas Model', 'Aarav': 'Solar Cooker'}</code> (c) In <code>d1.update(d2)</code>, values from <code>d2</code> overwrite common keys in <code>d1</code>. (d) <code>b.update(a)</code> (e) <code>b['Aarav'] = 'Wind Turbine'</code></div>
-            </article>
-
-            <article class="sb-q-card">
-              <div class="sb-q-top"><span class="sb-q-num">Case 6 · Stationery Stock Backup</span><button type="button" class="sb-ans-btn" aria-expanded="false">Show Answer</button></div>
-              <pre class="sb-code"><code>stock = {'Notebook': 40, 'Pen': 120, 'Eraser': 75}
-backup = stock
-stock['Pen'] = 100
-backup['Ruler'] = 30
-print(stock)
-print(backup)</code></pre>
-              <ol class="sb-sublist">
-                <li>Write the output of the two <code>print</code> statements.</li>
-                <li>Does <code>backup</code> preserve the original stock? Justify.</li>
-                <li>Explain why the shopkeeper's belief that <code>backup</code> is a separate copy is incorrect.</li>
-                <li>Write code to calculate and display the total quantity of all items in <code>stock</code>.</li>
-                <li>Write the output of your code from (d) after the above execution.</li>
-              </ol>
-              <div class="sb-answer" hidden><strong>Answer:</strong> (a) Both print <code>{'Notebook': 40, 'Pen': 100, 'Eraser': 75, 'Ruler': 30}</code>. (b) No, because both reflect the same changes. (c) <code>backup = stock</code> only creates an alias (reference) to the same dictionary, not a new copy. (d) <code>total = 0; for k in stock: total += stock[k]; print(total)</code> (e) <code>245</code></div>
-            </article>
-
-            <article class="sb-q-card">
-              <div class="sb-q-top"><span class="sb-q-num">Case 7 · Seating Plan Records</span><button type="button" class="sb-ans-btn" aria-expanded="false">Show Answer</button></div>
-              <pre class="sb-code"><code>d1 = {101: 'Anaya', 102: 'Rohan'}
-d2 = {('A', 1): 'Front', ('B', 2): 'Back'}
-d3 = {['C', 3]: 'Middle'}
-d4 = {'Class': ['XI', 'XII'], 'Strength': (40, 38)}</code></pre>
-              <ol class="sb-sublist">
-                <li>Which statement raises an error, and what is the name of the error?</li>
-                <li>Give the reason for the error.</li>
-                <li>Rewrite the faulty statement so that it becomes valid.</li>
-                <li>Write the output of <code>print(d2[('B', 2)])</code> and <code>print(d4['Strength'][1])</code>.</li>
-                <li>How many items does <code>d4</code> contain, and what are its keys?</li>
-              </ol>
-              <div class="sb-answer" hidden><strong>Answer:</strong> (a) <code>d3</code> raises <code>TypeError</code>. (b) Lists are mutable/unhashable and cannot be used as dictionary keys. (c) <code>d3 = {('C', 3): 'Middle'}</code> (d) <code>Back</code> and <code>38</code>. (e) 2 items; keys are <code>'Class'</code> and <code>'Strength'</code>.</div>
-            </article>
-
-            <article class="sb-q-card">
-              <div class="sb-q-top"><span class="sb-q-num">Case 8 · Mandi Rates</span><button type="button" class="sb-ans-btn" aria-expanded="false">Show Answer</button></div>
-              <pre class="sb-code"><code>rate = {'Wheat': 2275, 'Rice': 2183, 'Maize': 2090, 'Bajra': 2500}
-for crop in rate:
-    if rate[crop] > 2200:
-        print(crop)</code></pre>
-              <ol class="sb-sublist">
-                <li>Write the output of the code.</li>
-                <li>Update the rate of Maize to 2225, and write the new output of the loop.</li>
-                <li>Write a loop using <code>items()</code> to display crops with rate above 2200 as: <code>Wheat : 2275</code></li>
-                <li>Write a statement using <code>get()</code> for <code>'Jowar'</code> displaying <code>'Not traded'</code> if absent.</li>
-              </ol>
-              <div class="sb-answer" hidden><strong>Answer:</strong> (a) <code>Wheat</code>, <code>Bajra</code> (on separate lines). (b) <code>rate['Maize'] = 2225</code>; new output: <code>Wheat</code>, <code>Maize</code>, <code>Bajra</code>. (c) <code>for c, r in rate.items(): if r &gt; 2200: print(c, ':', r)</code> (d) <code>print(rate.get('Jowar', 'Not traded'))</code></div>
-            </article>
-
-            <article class="sb-q-card">
-              <div class="sb-q-top"><span class="sb-q-num">Case 9 · Olympiad Registration</span><button type="button" class="sb-ans-btn" aria-expanded="false">Show Answer</button></div>
-              <pre class="sb-code"><code>reg = {'OL01': ['Sunrise Public School', 82], 'OL02': ['Lotus Valley School', 67], 'OL03': ['Green Acres School', 91]}</code></pre>
-              <ol class="sb-sublist">
-                <li>Write the output of <code>print(reg['OL02'][1])</code>.</li>
-                <li>Write a loop to display IDs of participants whose score is above 75.</li>
-                <li>Change the score of <code>'OL02'</code> to 71 without changing the school, and add <code>'OL04'</code> with <code>['Hill View School', 88]</code>.</li>
-                <li>What is the sum of scores (<code>t</code>) on the original dictionary, and after the updates in (c)?</li>
-              </ol>
-              <div class="sb-answer" hidden><strong>Answer:</strong> (a) <code>67</code> (b) <code>for k in reg: if reg[k][1] &gt; 75: print(k)</code> (c) <code>reg['OL02'][1] = 71</code> and <code>reg['OL04'] = ['Hill View School', 88]</code> (d) Original: <code>240</code>; Updated: <code>332</code>.</div>
-            </article>
-
-            <article class="sb-q-card">
-              <div class="sb-q-top"><span class="sb-q-num">Case 10 · Student Council Election</span><button type="button" class="sb-ans-btn" aria-expanded="false">Show Answer</button></div>
-              <pre class="sb-code"><code>votes = {}
-n = int(input('Number of votes: '))
-for i in range(n):
-    name = input('Candidate: ')
-    if name in votes:
-        votes[name] = votes[name] + 1
-    else:
-        votes[name] = 1
-print(votes)</code></pre>
-              <ol class="sb-sublist">
-                <li>Write the output if <code>n = 5</code> and names are Tara, Vikram, Tara, Neel, Tara.</li>
-                <li>Explain the role of <code>name in votes</code>.</li>
-                <li>If replaced by only <code>votes[name] = votes[name] + 1</code>, which error occurs and when?</li>
-                <li>Write code to display the candidate with the highest votes, and code using <code>get()</code> to show <code>'No votes'</code> if absent.</li>
-              </ol>
-              <div class="sb-answer" hidden><strong>Answer:</strong> (a) <code>{'Tara': 3, 'Vikram': 1, 'Neel': 1}</code> (b) Checks if the candidate already exists as a key to avoid <code>KeyError</code>. (c) <code>KeyError</code> on the very first vote. (d) <code>winner = max(votes, key=votes.get); print(winner)</code> and <code>c = input('Name: '); print(votes.get(c, 'No votes'))</code>.</div>
-            </article>
-          </div>
-        </section>
-
-        <!-- SECTION 6: COMPETENCY-BASED QUESTIONS -->
-        <section class="sb-section" id="sec-comp" data-category="comp" aria-labelledby="heading-comp">
-          <div class="sb-section-header">
-            <span class="sb-section-badge">Section 6</span>
-            <h2 id="heading-comp">Competency-Based Questions</h2>
-          </div>
-
-          <div class="sb-question-grid">
-            <article class="sb-q-card">
-              <div class="sb-q-top"><span class="sb-q-num">Q1</span><button type="button" class="sb-ans-btn" aria-expanded="false">Show Answer</button></div>
-              <p>A hostel warden records Room 101 - Nikhil, Room 102 - Farhan and Room 204 - Gauri. (a) Create <code>hostel</code>. (b) Display occupant of 204. (c) Replace Farhan with Sahil.</p>
-              <div class="sb-answer" hidden><strong>Answer:</strong> (a) <code>hostel = {101: 'Nikhil', 102: 'Farhan', 204: 'Gauri'}</code> (b) <code>print(hostel[204])</code> (c) <code>hostel[102] = 'Sahil'</code></div>
-            </article>
-
-            <article class="sb-q-card">
-              <div class="sb-q-top"><span class="sb-q-num">Q2</span><button type="button" class="sb-ans-btn" aria-expanded="false">Show Answer</button></div>
-              <p>For <code>goals = {'Rahul': 3, 'Imran': 0, 'Sameer': 2, 'Dev': 5}</code>, write a loop to display players who scored at least 2 goals.</p>
-              <div class="sb-answer" hidden><strong>Answer:</strong> <code>for p in goals: if goals[p] &gt;= 2: print(p)</code></div>
-            </article>
-
-            <article class="sb-q-card">
-              <div class="sb-q-top"><span class="sb-q-num">Q3</span><button type="button" class="sb-ans-btn" aria-expanded="false">Show Answer</button></div>
-              <p>For <code>period = {1: 'Maths', 2: 'Physics', 3: 'Chemistry', 4: 'English'}</code>, replace Chemistry with <code>'Computer Science'</code> and print each as <code>Period 1: Maths</code>.</p>
-              <div class="sb-answer" hidden><strong>Answer:</strong> <code>period[3] = 'Computer Science'</code><br><code>for k, v in period.items(): print('Period', k, ':', v)</code></div>
-            </article>
-
-            <article class="sb-q-card">
-              <div class="sb-q-top"><span class="sb-q-num">Q4</span><button type="button" class="sb-ans-btn" aria-expanded="false">Show Answer</button></div>
-              <p>Given <code>contacts = {'Mohit': 9810011223, 'Nandini': 9899044556}</code>, accept a name and number. Print <code>'Already saved'</code> if present; else save it.</p>
-              <div class="sb-answer" hidden><strong>Answer:</strong> <code>name = input('Name: '); num = int(input('Number: '))</code><br><code>if name in contacts: print('Already saved')</code><br><code>else: contacts[name] = num</code></div>
-            </article>
-
-            <article class="sb-q-card">
-              <div class="sb-q-top"><span class="sb-q-num">Q5</span><button type="button" class="sb-ans-btn" aria-expanded="false">Show Answer</button></div>
-              <p>Two friends are named <code>'Amit'</code>. What happens when the second is saved using first name as key? Suggest a better key.</p>
-              <div class="sb-answer" hidden><strong>Answer:</strong> The second Amit's number overwrites the first Amit's number because keys must be unique. Better key: full name or phone number.</div>
-            </article>
-
-            <article class="sb-q-card">
-              <div class="sb-q-top"><span class="sb-q-num">Q6</span><button type="button" class="sb-ans-btn" aria-expanded="false">Show Answer</button></div>
-              <p>For <code>rain = {'Jun': 120, 'Jul': 310, 'Aug': 280, 'Sep': 150}</code>, calculate and display the total rainfall.</p>
-              <div class="sb-answer" hidden><strong>Answer:</strong> <code>total = 0; for m in rain: total += rain[m]; print(total)</code> (Output: <code>860</code>)</div>
-            </article>
-
-            <article class="sb-q-card">
-              <div class="sb-q-top"><span class="sb-q-num">Q7</span><button type="button" class="sb-ans-btn" aria-expanded="false">Show Answer</button></div>
-              <p>Accept a dictionary of student names and days present (e.g. <code>{'Ishan': 22, 'Pooja': 17}</code>) and display students who attended fewer than 20 days.</p>
-              <div class="sb-answer" hidden><strong>Answer:</strong> <code>att = eval(input('Enter dict: '))</code><br><code>for s in att: if att[s] &lt; 20: print(s)</code></div>
-            </article>
-
-            <article class="sb-q-card">
-              <div class="sb-q-top"><span class="sb-q-num">Q8</span><button type="button" class="sb-ans-btn" aria-expanded="false">Show Answer</button></div>
-              <p>For <code>sizes = {'S': 12, 'M': 20, 'L': 8}</code>, add 5 pieces of <code>'XL'</code> and 10 more pieces of <code>'M'</code>.</p>
-              <div class="sb-answer" hidden><strong>Answer:</strong> <code>sizes['XL'] = 5</code> and <code>sizes['M'] += 10</code></div>
-            </article>
-
-            <article class="sb-q-card">
-              <div class="sb-q-top"><span class="sb-q-num">Q9</span><button type="button" class="sb-ans-btn" aria-expanded="false">Show Answer</button></div>
-              <p>Identify the error in <code>quiz = {1: 'Question one', 2: 'Question two'}; print(quiz['1'])</code> and correct it.</p>
-              <div class="sb-answer" hidden><strong>Answer:</strong> <code>KeyError</code> because key <code>1</code> is an integer, not string <code>'1'</code>. Corrected: <code>print(quiz[1])</code>.</div>
-            </article>
-
-            <article class="sb-q-card">
-              <div class="sb-q-top"><span class="sb-q-num">Q10</span><button type="button" class="sb-ans-btn" aria-expanded="false">Show Answer</button></div>
-              <p>For <code>tickets = {'Fort': 80, 'Museum': 40, 'Garden': 120, 'Temple': 0}</code>, use <code>items()</code> to display monuments with price below 100 as <code>Fort : 80</code>.</p>
-              <div class="sb-answer" hidden><strong>Answer:</strong> <code>for m, p in tickets.items(): if p &lt; 100: print(m, ':', p)</code></div>
-            </article>
-          </div>
-        </section>
-
-        <!-- SECTION 7: SCENARIO-BASED QUESTIONS -->
-        <section class="sb-section" id="sec-scen" data-category="scen" aria-labelledby="heading-scen">
-          <div class="sb-section-header">
-            <span class="sb-section-badge">Section 7</span>
-            <h2 id="heading-scen">Scenario-Based Questions</h2>
-          </div>
-
-          <div class="sb-question-grid">
-            <article class="sb-q-card"><div class="sb-q-top"><span class="sb-q-num">Q1</span><button type="button" class="sb-ans-btn" aria-expanded="false">Show Answer</button></div><p>A cooperative society wants to find a member's name quickly from member ID. Sequence vs Dictionary—which would you select and why?</p><div class="sb-answer" hidden><strong>Answer:</strong> Dictionary, because it maps unique member IDs directly to names for fast key-based lookup without remembering positions.</div></article>
-            <article class="sb-q-card"><div class="sb-q-top"><span class="sb-q-num">Q2</span><button type="button" class="sb-ans-btn" aria-expanded="false">Show Answer</button></div><p><code>treasure = {[2, 3]: 'Map'}</code> fails. Explain why and rewrite it correctly.</p><div class="sb-answer" hidden><strong>Answer:</strong> Lists are mutable/unhashable and raise <code>TypeError</code> as keys. Correct: <code>treasure = {(2, 3): 'Map'}</code>.</div></article>
-            <article class="sb-q-card"><div class="sb-q-top"><span class="sb-q-num">Q3</span><button type="button" class="sb-ans-btn" aria-expanded="false">Show Answer</button></div><p><code>print(marks[name])</code> crashes if <code>name</code> is missing. Suggest two ways to prevent this error.</p><div class="sb-answer" hidden><strong>Answer:</strong> (1) <code>print(marks.get(name, 'Not found'))</code> (2) <code>if name in marks: print(marks[name])</code></div></article>
-            <article class="sb-q-card"><div class="sb-q-top"><span class="sb-q-num">Q4</span><button type="button" class="sb-ans-btn" aria-expanded="false">Show Answer</button></div><p>In <code>temp = {1: 28, 2: 30}</code>, a student writes <code>temp[3] == 31</code>. What happens? Write the correct statement.</p><div class="sb-answer" hidden><strong>Answer:</strong> Raises <code>KeyError</code> because <code>==</code> tries to read missing key <code>3</code> for comparison. Correct: <code>temp[3] = 31</code>.</div></article>
-            <article class="sb-q-card"><div class="sb-q-top"><span class="sb-q-num">Q5</span><button type="button" class="sb-ans-btn" aria-expanded="false">Show Answer</button></div><p>Two students get the same roll number in <code>reg[roll] = name</code>. What happens? Write code to warn before overwriting.</p><div class="sb-answer" hidden><strong>Answer:</strong> The first student's name is overwritten. Guard: <code>if roll in reg: print('Warning: Roll exists!') else: reg[roll] = name</code></div></article>
-            <article class="sb-q-card">
-              <div class="sb-q-top"><span class="sb-q-num">Q6</span><button type="button" class="sb-ans-btn" aria-expanded="false">Show Answer</button></div>
-              <p>Which code displays <code>Soap : 35</code> for <code>price = {'Soap': 35, 'Brush': 20}</code>? (A: <code>print(i)</code>, B: <code>print(i, ':', price[i])</code>, C: <code>print(i, ':', price(i))</code>)</p>
-              <div class="sb-answer" hidden><strong>Answer:</strong> Code B is correct. Code A only prints keys; Code C raises <code>TypeError</code> because parentheses <code>()</code> are used instead of square brackets <code>[]</code>.</div>
-            </article>
-            <article class="sb-q-card"><div class="sb-q-top"><span class="sb-q-num">Q7</span><button type="button" class="sb-ans-btn" aria-expanded="false">Show Answer</button></div><p>To store 3 subject marks per student (e.g. <code>'Kabir': 71, 64, 80</code>) that may need correction later, which value type should be used?</p><div class="sb-answer" hidden><strong>Answer:</strong> A <code>list</code> (e.g. <code>[71, 64, 80]</code>), because lists are mutable and allow individual marks to be updated later.</div></article>
-            <article class="sb-q-card"><div class="sb-q-top"><span class="sb-q-num">Q8</span><button type="button" class="sb-ans-btn" aria-expanded="false">Show Answer</button></div><p>In <code>marks = {'Dev': 85, 'Isha': 72}</code>, <code>if 85 in marks:</code> prints <code>'Not recorded'</code>. Why? Correct it to check for <code>'Dev'</code>.</p><div class="sb-answer" hidden><strong>Answer:</strong> <code>in</code> checks keys, not values. Correct: <code>if 'Dev' in marks: print('Recorded')</code>.</div></article>
-            <article class="sb-q-card"><div class="sb-q-top"><span class="sb-q-num">Q9</span><button type="button" class="sb-ans-btn" aria-expanded="false">Show Answer</button></div><p>User enters <code>{['A', 1]: 'Pass', ['B', 2]: 'Fail'}</code> into <code>eval(input())</code>. What happens and how should input be changed?</p><div class="sb-answer" hidden><strong>Answer:</strong> Raises <code>TypeError</code> (unhashable type: list). Change keys to tuples: <code>{('A', 1): 'Pass', ('B', 2): 'Fail'}</code>.</div></article>
-            <article class="sb-q-card"><div class="sb-q-top"><span class="sb-q-num">Q10</span><button type="button" class="sb-ans-btn" aria-expanded="false">Show Answer</button></div><p>In <code>lab = {'Beaker': 10, 'Burner': 4}; lab['Burner'] = 6; lab['Tripod'] = 3</code>, explain how the same syntax performs two actions.</p><div class="sb-answer" hidden><strong>Answer:</strong> <code>lab['Burner'] = 6</code> updates the existing key; <code>lab['Tripod'] = 3</code> adds a new key-value pair since <code>'Tripod'</code> is absent.</div></article>
-          </div>
-        </section>
-
-        <!-- SECTIONS 8, 9, 10: VSA, SA & LA -->
-        <section class="sb-section" id="sec-vsa" data-category="vsa" aria-labelledby="heading-vsa">
-          <div class="sb-section-header">
-            <span class="sb-section-badge">Sections 8 – 10</span>
-            <h2 id="heading-vsa">Very Short, Short &amp; Long Answer Questions</h2>
-          </div>
-
-          <h3 class="sb-subheading">Section 8: Very Short Answer Questions (VSA)</h3>
-          <div class="sb-fib-list">
-            <article class="sb-q-card sb-q-compact"><div class="sb-q-top"><span class="sb-q-num">Q1</span><button type="button" class="sb-ans-btn" aria-expanded="false">Show Answer</button></div><p>Define a dictionary in Python.</p><div class="sb-answer" hidden><strong>Answer:</strong> An unordered, mutable collection of unique key-value pairs enclosed in curly braces <code>{}</code>.</div></article>
-            <article class="sb-q-card sb-q-compact"><div class="sb-q-top"><span class="sb-q-num">Q2</span><button type="button" class="sb-ans-btn" aria-expanded="false">Show Answer</button></div><p>What is meant by an item in a dictionary?</p><div class="sb-answer" hidden><strong>Answer:</strong> A single <code>key: value</code> pair in a dictionary.</div></article>
-            <article class="sb-q-card sb-q-compact"><div class="sb-q-top"><span class="sb-q-num">Q3</span><button type="button" class="sb-ans-btn" aria-expanded="false">Show Answer</button></div><p>Write two different ways of creating an empty dictionary.</p><div class="sb-answer" hidden><strong>Answer:</strong> <code>d = {}</code> and <code>d = dict()</code></div></article>
-            <article class="sb-q-card sb-q-compact"><div class="sb-q-top"><span class="sb-q-num">Q4</span><button type="button" class="sb-ans-btn" aria-expanded="false">Show Answer</button></div><p>Name any two data types that can be used as dictionary keys.</p><div class="sb-answer" hidden><strong>Answer:</strong> <code>int</code>, <code>str</code>, or <code>tuple</code> (any two).</div></article>
-            <article class="sb-q-card sb-q-compact"><div class="sb-q-top"><span class="sb-q-num">Q5</span><button type="button" class="sb-ans-btn" aria-expanded="false">Show Answer</button></div><p>Why can a list not be used as a dictionary key?</p><div class="sb-answer" hidden><strong>Answer:</strong> Because lists are mutable and therefore unhashable.</div></article>
-            <article class="sb-q-card sb-q-compact"><div class="sb-q-top"><span class="sb-q-num">Q6</span><button type="button" class="sb-ans-btn" aria-expanded="false">Show Answer</button></div><p>What is a <code>KeyError</code>?</p><div class="sb-answer" hidden><strong>Answer:</strong> An error raised when trying to access a key that does not exist using <code>d[key]</code>.</div></article>
-            <article class="sb-q-card sb-q-compact"><div class="sb-q-top"><span class="sb-q-num">Q7</span><button type="button" class="sb-ans-btn" aria-expanded="false">Show Answer</button></div><p>What does <code>get()</code> return when the key is missing and no default is given?</p><div class="sb-answer" hidden><strong>Answer:</strong> <code>None</code></div></article>
-            <article class="sb-q-card sb-q-compact"><div class="sb-q-top"><span class="sb-q-num">Q8</span><button type="button" class="sb-ans-btn" aria-expanded="false">Show Answer</button></div><p>Write the syntax for adding a new pair to a dictionary named <code>dname</code>.</p><div class="sb-answer" hidden><strong>Answer:</strong> <code>dname[key] = value</code></div></article>
-            <article class="sb-q-card sb-q-compact"><div class="sb-q-top"><span class="sb-q-num">Q9</span><button type="button" class="sb-ans-btn" aria-expanded="false">Show Answer</button></div><p>State the purpose of the <code>update()</code> method.</p><div class="sb-answer" hidden><strong>Answer:</strong> Merges key-value pairs from another dictionary into the current one, overwriting common keys.</div></article>
-            <article class="sb-q-card sb-q-compact"><div class="sb-q-top"><span class="sb-q-num">Q10</span><button type="button" class="sb-ans-btn" aria-expanded="false">Show Answer</button></div><p>Which function is used with <code>input()</code> to accept a dictionary from the user?</p><div class="sb-answer" hidden><strong>Answer:</strong> <code>eval()</code></div></article>
-            <article class="sb-q-card sb-q-compact"><div class="sb-q-top"><span class="sb-q-num">Q11</span><button type="button" class="sb-ans-btn" aria-expanded="false">Show Answer</button></div><p>Write any two other names by which a dictionary is known.</p><div class="sb-answer" hidden><strong>Answer:</strong> Mapping, hash, or associative array (any two).</div></article>
-            <article class="sb-q-card sb-q-compact"><div class="sb-q-top"><span class="sb-q-num">Q12</span><button type="button" class="sb-ans-btn" aria-expanded="false">Show Answer</button></div><p>What does the <code>in</code> operator check when used with a dictionary?</p><div class="sb-answer" hidden><strong>Answer:</strong> Whether a specified key exists in the dictionary.</div></article>
-            <article class="sb-q-card sb-q-compact"><div class="sb-q-top"><span class="sb-q-num">Q13</span><button type="button" class="sb-ans-btn" aria-expanded="false">Show Answer</button></div><p>Output of <code>d = {'k': 1}; d['k'] = 5; print(d)</code>?</p><div class="sb-answer" hidden><strong>Answer:</strong> <code>{'k': 5}</code></div></article>
-            <article class="sb-q-card sb-q-compact"><div class="sb-q-top"><span class="sb-q-num">Q14</span><button type="button" class="sb-ans-btn" aria-expanded="false">Show Answer</button></div><p>Differentiate between a key and a value in one line each.</p><div class="sb-answer" hidden><strong>Answer:</strong> A key is a unique, immutable identifier; a value is the data associated with a key and can be mutable or duplicated.</div></article>
-            <article class="sb-q-card sb-q-compact"><div class="sb-q-top"><span class="sb-q-num">Q15</span><button type="button" class="sb-ans-btn" aria-expanded="false">Show Answer</button></div><p>Which method allows a <code>for</code> loop to access keys and values together?</p><div class="sb-answer" hidden><strong>Answer:</strong> <code>items()</code></div></article>
-            <article class="sb-q-card sb-q-compact"><div class="sb-q-top"><span class="sb-q-num">Q16</span><button type="button" class="sb-ans-btn" aria-expanded="false">Show Answer</button></div><p>What happens when a key is repeated in a dictionary?</p><div class="sb-answer" hidden><strong>Answer:</strong> The new value overwrites the previous value for that key.</div></article>
-          </div>
-
-          <h3 class="sb-subheading">Section 9: Short Answer Questions (SA)</h3>
-          <div class="sb-question-grid">
-            <article class="sb-q-card"><div class="sb-q-top"><span class="sb-q-num">Q1</span><button type="button" class="sb-ans-btn" aria-expanded="false">Show Answer</button></div><p>Explain why dictionary keys must be immutable. Give one valid and one invalid example.</p><div class="sb-answer" hidden><strong>Answer:</strong> Keys are hashed for fast lookup; if a key changed, its hash would break. Valid: <code>{(1, 2): 'ok'}</code>; Invalid: <code>{[1, 2]: 'err'}</code>.</div></article>
-            <article class="sb-q-card"><div class="sb-q-top"><span class="sb-q-num">Q2</span><button type="button" class="sb-ans-btn" aria-expanded="false">Show Answer</button></div><p>Differentiate between <code>d[key]</code> and <code>d.get(key)</code> with an example.</p><div class="sb-answer" hidden><strong>Answer:</strong> For missing keys, <code>d['z']</code> raises <code>KeyError</code>, whereas <code>d.get('z')</code> safely returns <code>None</code> (or a custom default).</div></article>
-            <article class="sb-q-card"><div class="sb-q-top"><span class="sb-q-num">Q3</span><button type="button" class="sb-ans-btn" aria-expanded="false">Show Answer</button></div><p>Explain how <code>dname[key] = value</code> both adds and updates.</p><div class="sb-answer" hidden><strong>Answer:</strong> If <code>key</code> is absent, Python inserts a new pair; if <code>key</code> already exists, Python replaces its old value.</div></article>
-            <article class="sb-q-card"><div class="sb-q-top"><span class="sb-q-num">Q4</span><button type="button" class="sb-ans-btn" aria-expanded="false">Show Answer</button></div><p>What happens when a key is repeated while creating a dictionary? Give an example.</p><div class="sb-answer" hidden><strong>Answer:</strong> Only one entry is kept with the latest value. Example: <code>{'a': 1, 'a': 2}</code> becomes <code>{'a': 2}</code>.</div></article>
-            <article class="sb-q-card"><div class="sb-q-top"><span class="sb-q-num">Q5</span><button type="button" class="sb-ans-btn" aria-expanded="false">Show Answer</button></div><p>How is a dictionary different from a sequence in terms of accessing values?</p><div class="sb-answer" hidden><strong>Answer:</strong> Sequences (lists/tuples/strings) use integer positional indices (0, 1, 2...), while dictionaries use keys.</div></article>
-            <article class="sb-q-card"><div class="sb-q-top"><span class="sb-q-num">Q6</span><button type="button" class="sb-ans-btn" aria-expanded="false">Show Answer</button></div><p>Explain <code>update()</code> and what happens to common keys.</p><div class="sb-answer" hidden><strong>Answer:</strong> <code>d1.update(d2)</code> adds pairs from <code>d2</code> into <code>d1</code>. For common keys, values from <code>d2</code> overwrite those in <code>d1</code>.</div></article>
-            <article class="sb-q-card"><div class="sb-q-top"><span class="sb-q-num">Q7</span><button type="button" class="sb-ans-btn" aria-expanded="false">Show Answer</button></div><p>What is traversal of a dictionary? Write a <code>for</code> loop example.</p><div class="sb-answer" hidden><strong>Answer:</strong> Visiting each item one by one. Example: <code>for k in d: print(k, d[k])</code>.</div></article>
-            <article class="sb-q-card"><div class="sb-q-top"><span class="sb-q-num">Q8</span><button type="button" class="sb-ans-btn" aria-expanded="false">Show Answer</button></div><p>Explain how <code>eval()</code> with <code>input()</code> accepts a dictionary. Give valid input.</p><div class="sb-answer" hidden><strong>Answer:</strong> <code>input()</code> returns a string; <code>eval()</code> evaluates it into a dictionary. Valid input: <code>{'a': 10, 'b': 20}</code>.</div></article>
-            <article class="sb-q-card"><div class="sb-q-top"><span class="sb-q-num">Q9</span><button type="button" class="sb-ans-btn" aria-expanded="false">Show Answer</button></div><p>What happens to <code>d1</code> when <code>d2 = d1</code> is written and <code>d2</code> is modified?</p><div class="sb-answer" hidden><strong>Answer:</strong> <code>d1</code> also changes because both variables reference the same dictionary object in memory.</div></article>
-            <article class="sb-q-card"><div class="sb-q-top"><span class="sb-q-num">Q10</span><button type="button" class="sb-ans-btn" aria-expanded="false">Show Answer</button></div><p>Why does <code>25 in d</code> return <code>False</code> for <code>d = {'age': 25}</code>?</p><div class="sb-answer" hidden><strong>Answer:</strong> Because <code>in</code> checks only keys, and <code>25</code> is a value, not a key.</div></article>
-            <article class="sb-q-card"><div class="sb-q-top"><span class="sb-q-num">Q11</span><button type="button" class="sb-ans-btn" aria-expanded="false">Show Answer</button></div><p>Explain with an example how a dictionary can store a list as a value.</p><div class="sb-answer" hidden><strong>Answer:</strong> Values can be any data type, including lists: <code>marks = {'Aman': [85, 90, 88]}</code>.</div></article>
-            <article class="sb-q-card"><div class="sb-q-top"><span class="sb-q-num">Q12</span><button type="button" class="sb-ans-btn" aria-expanded="false">Show Answer</button></div><p>List any four key features of a dictionary.</p><div class="sb-answer" hidden><strong>Answer:</strong> (1) Stores key-value pairs in <code>{}</code>, (2) Mutable, (3) Unique &amp; immutable keys, (4) Key-based access.</div></article>
-          </div>
-
-          <h3 class="sb-subheading">Section 10: Long Answer Questions (LA)</h3>
-          <div class="sb-case-stack">
-            <article class="sb-q-card"><div class="sb-q-top"><span class="sb-q-num">Q1</span><button type="button" class="sb-ans-btn" aria-expanded="false">Show Answer</button></div><p>Define a dictionary and explain its symbol, storage, access method, mutability, duplicate keys, and other names with an example.</p><div class="sb-answer" hidden><strong>Answer:</strong> A dictionary is a mapping of unique keys to values enclosed in <code>{}</code> (e.g. <code>d = {'a': 1, 'b': 2}</code>). Values are accessed via keys (<code>d['a']</code>), it is mutable, duplicate keys overwrite older values, and it is also called a mapping, hash, or associative array.</div></article>
-            <article class="sb-q-card"><div class="sb-q-top"><span class="sb-q-num">Q2</span><button type="button" class="sb-ans-btn" aria-expanded="false">Show Answer</button></div><p>Explain key rules. Give examples with int, str, tuple keys, and one raising <code>TypeError</code>.</p><div class="sb-answer" hidden><strong>Answer:</strong> Keys must be unique and immutable. Int: <code>{1: 'A'}</code>; Str: <code>{'k': 10}</code>; Tuple: <code>{(1, 2): 'pt'}</code>; Error: <code>{[1, 2]: 'x'}</code> raises <code>TypeError</code> because lists are mutable/unhashable.</div></article>
-            <article class="sb-q-card"><div class="sb-q-top"><span class="sb-q-num">Q3</span><button type="button" class="sb-ans-btn" aria-expanded="false">Show Answer</button></div><p>Explain accessing values using <code>[]</code> vs <code>get()</code>, including <code>KeyError</code> and default values.</p><div class="sb-answer" hidden><strong>Answer:</strong> For <code>d = {'a': 1}</code>: <code>d['a']</code> returns <code>1</code>, while <code>d['b']</code> raises <code>KeyError</code>. <code>d.get('b')</code> returns <code>None</code>, and <code>d.get('b', 0)</code> returns <code>0</code> without crashing.</div></article>
-            <article class="sb-q-card"><div class="sb-q-top"><span class="sb-q-num">Q4</span><button type="button" class="sb-ans-btn" aria-expanded="false">Show Answer</button></div><p>Explain three ways of traversing a dictionary with code and output.</p><div class="sb-answer" hidden><strong>Answer:</strong> For <code>d = {'a': 1, 'b': 2}</code>: (1) By keys: <code>for k in d: print(k, d[k])</code> (2) Using <code>items()</code>: <code>for k, v in d.items(): print(k, v)</code> (3) Using <code>values()</code>: <code>for v in d.values(): print(v)</code>.</div></article>
-            <article class="sb-q-card"><div class="sb-q-top"><span class="sb-q-num">Q5</span><button type="button" class="sb-ans-btn" aria-expanded="false">Show Answer</button></div><p>Explain adding/updating values and how <code>d1.update(d2)</code> differs from <code>d2.update(d1)</code>.</p><div class="sb-answer" hidden><strong>Answer:</strong> <code>d[k] = v</code> adds if absent, updates if present. For <code>d1 = {'a': 1, 'b': 2}</code> and <code>d2 = {'b': 9, 'c': 3}</code>: <code>d1.update(d2)</code> gives <code>{'a': 1, 'b': 9, 'c': 3}</code>, while <code>d2.update(d1)</code> gives <code>{'b': 2, 'c': 3, 'a': 1}</code>.</div></article>
-            <article class="sb-q-card"><div class="sb-q-top"><span class="sb-q-num">Q6</span><button type="button" class="sb-ans-btn" aria-expanded="false">Show Answer</button></div><p>Program to accept <code>n</code> players and runs, display players with 50+ runs, and total runs.</p><div class="sb-answer" hidden><pre class="sb-code"><code>players = {}
-n = int(input('No. of players: '))
-for _ in range(n):
-    name = input('Name: ')
-    players[name] = int(input('Runs: '))
-total = 0
-for p, r in players.items():
-    if r &gt;= 50: print(p)
-    total += r
-print('Total:', total)</code></pre></div></article>
-            <article class="sb-q-card"><div class="sb-q-top"><span class="sb-q-num">Q7</span><button type="button" class="sb-ans-btn" aria-expanded="false">Show Answer</button></div><p>Program to accept <code>n</code> items &amp; quantities, summing duplicates, and display the dictionary &amp; max-quantity item.</p><div class="sb-answer" hidden><pre class="sb-code"><code>items = {}
-n = int(input('Count: '))
-for _ in range(n):
-    k = input('Item: '); q = int(input('Qty: '))
-    items[k] = items.get(k, 0) + q
-print(items)
-print('Max:', max(items, key=items.get))</code></pre></div></article>
-            <article class="sb-q-card">
-              <div class="sb-q-top"><span class="sb-q-num">Q8</span><button type="button" class="sb-ans-btn" aria-expanded="false">Show Answer</button></div>
-              <p>Trace step by step and explain <code>y = x</code>:</p>
-              <pre class="sb-code"><code>x = {'a': 1, 'b': 2}; y = x; z = {'b': 5, 'c': 6}
-y['d'] = 4; x.update(z); z['a'] = 9
-for k in y: print(k, '-', y[k])</code></pre>
-              <div class="sb-answer" hidden><strong>Answer:</strong> <code>y = x</code> makes both point to the same dict. After <code>y['d'] = 4</code> and <code>x.update(z)</code>, <code>x</code> and <code>y</code> are <code>{'a': 1, 'b': 5, 'd': 4, 'c': 6}</code>. Modifying <code>z['a']</code> does not affect <code>x/y</code>. Output:<br><code>a - 1</code><br><code>b - 5</code><br><code>d - 4</code><br><code>c - 6</code></div>
-            </article>
-          </div>
-        </section>
-
-        <!-- SECTION 11: ADDITIONAL QUESTION TYPES -->
-        <section class="sb-section" id="sec-additional" data-category="additional" aria-labelledby="heading-additional">
-          <div class="sb-section-header">
-            <span class="sb-section-badge">Section 11</span>
-            <h2 id="heading-additional">Additional Question Types</h2>
-          </div>
-
-          <h3 class="sb-subheading">11.1 Match the Following</h3>
-          <div class="sb-question-grid">
-            <article class="sb-q-card">
-              <div class="sb-q-top"><span class="sb-q-num">Q1</span><button type="button" class="sb-ans-btn" aria-expanded="false">Show Answer</button></div>
-              <table class="sb-table"><thead><tr><th>Column A</th><th>Column B</th></tr></thead><tbody><tr><td>1. Key</td><td>(a) Can be changed after creation</td></tr><tr><td>2. Item</td><td>(b) Raised when a key is not found</td></tr><tr><td>3. Mutable</td><td>(c) Identifier used to access a value</td></tr><tr><td>4. KeyError</td><td>(d) A key-value pair</td></tr></tbody></table>
-              <div class="sb-answer" hidden><strong>Answer:</strong> 1-(c), 2-(d), 3-(a), 4-(b)</div>
-            </article>
-            <article class="sb-q-card">
-              <div class="sb-q-top"><span class="sb-q-num">Q2</span><button type="button" class="sb-ans-btn" aria-expanded="false">Show Answer</button></div>
-              <table class="sb-table"><thead><tr><th>Column A (<code>d={'a':10,'b':20}</code>)</th><th>Column B</th></tr></thead><tbody><tr><td>1. <code>d['a']</code></td><td>(a) KeyError</td></tr><tr><td>2. <code>d.get('c')</code></td><td>(b) 0</td></tr><tr><td>3. <code>d.get('c', 0)</code></td><td>(c) 10</td></tr><tr><td>4. <code>d['c']</code></td><td>(d) None</td></tr></tbody></table>
-              <div class="sb-answer" hidden><strong>Answer:</strong> 1-(c), 2-(d), 3-(b), 4-(a)</div>
-            </article>
-            <article class="sb-q-card">
-              <div class="sb-q-top"><span class="sb-q-num">Q3</span><button type="button" class="sb-ans-btn" aria-expanded="false">Show Answer</button></div>
-              <table class="sb-table"><thead><tr><th>Column A</th><th>Column B</th></tr></thead><tbody><tr><td>1. <code>{(1, 2): 'a'}</code></td><td>(a) Empty dictionary</td></tr><tr><td>2. <code>{[1, 2]: 'a'}</code></td><td>(b) TypeError</td></tr><tr><td>3. <code>{1: 'a', 1: 'b'}</code></td><td>(c) Valid, key is a tuple</td></tr><tr><td>4. <code>{}</code></td><td>(d) Single item with value <code>'b'</code></td></tr></tbody></table>
-              <div class="sb-answer" hidden><strong>Answer:</strong> 1-(c), 2-(b), 3-(d), 4-(a)</div>
-            </article>
-            <article class="sb-q-card">
-              <div class="sb-q-top"><span class="sb-q-num">Q4</span><button type="button" class="sb-ans-btn" aria-expanded="false">Show Answer</button></div>
-              <table class="sb-table"><thead><tr><th>Column A</th><th>Column B</th></tr></thead><tbody><tr><td>1. <code>items()</code></td><td>(a) Merges pairs from another dictionary</td></tr><tr><td>2. <code>update()</code></td><td>(b) Converts typed text into a dictionary</td></tr><tr><td>3. <code>eval()</code></td><td>(c) Gives key and value together in a loop</td></tr><tr><td>4. <code>get()</code></td><td>(d) Looks up a key without raising an error</td></tr></tbody></table>
-              <div class="sb-answer" hidden><strong>Answer:</strong> 1-(c), 2-(a), 3-(b), 4-(d)</div>
-            </article>
-          </div>
-
-          <h3 class="sb-subheading">11.2 Identify the Output</h3>
-          <div class="sb-question-grid">
-            <article class="sb-q-card"><div class="sb-q-top"><span class="sb-q-num">Q1</span><button type="button" class="sb-ans-btn" aria-expanded="false">Show Answer</button></div><pre class="sb-code"><code>d = {'p': 3, 'q': 5}; d['r'] = d['p'] * d['q']; print(d)</code></pre><div class="sb-answer" hidden><strong>Answer:</strong> <code>{'p': 3, 'q': 5, 'r': 15}</code></div></article>
-            <article class="sb-q-card"><div class="sb-q-top"><span class="sb-q-num">Q2</span><button type="button" class="sb-ans-btn" aria-expanded="false">Show Answer</button></div><pre class="sb-code"><code>inv = {'A1': 10, 'B2': 20}
-print(inv.get('A1', 0), inv.get('C3', 0))</code></pre><div class="sb-answer" hidden><strong>Answer:</strong> <code>10 0</code></div></article>
-            <article class="sb-q-card"><div class="sb-q-top"><span class="sb-q-num">Q3</span><button type="button" class="sb-ans-btn" aria-expanded="false">Show Answer</button></div><pre class="sb-code"><code>x = {1: 'one', 2: 'two', 3: 'three'}
-for k, v in x.items(): print(k, '=', v)</code></pre><div class="sb-answer" hidden><strong>Answer:</strong> <code>1 = one</code> / <code>2 = two</code> / <code>3 = three</code></div></article>
-            <article class="sb-q-card"><div class="sb-q-top"><span class="sb-q-num">Q4</span><button type="button" class="sb-ans-btn" aria-expanded="false">Show Answer</button></div><pre class="sb-code"><code>s1 = {'a': 5}; s2 = s1
-s2['a'] = s2['a'] + 1; s2['b'] = 7; print(s1)</code></pre><div class="sb-answer" hidden><strong>Answer:</strong> <code>{'a': 6, 'b': 7}</code></div></article>
-            <article class="sb-q-card"><div class="sb-q-top"><span class="sb-q-num">Q5</span><button type="button" class="sb-ans-btn" aria-expanded="false">Show Answer</button></div><pre class="sb-code"><code>t = {10: 'x', 20: 'y', 10: 'z', 30: 'w', 20: 'v'}; print(t)</code></pre><div class="sb-answer" hidden><strong>Answer:</strong> <code>{10: 'z', 20: 'v', 30: 'w'}</code></div></article>
-            <article class="sb-q-card"><div class="sb-q-top"><span class="sb-q-num">Q6</span><button type="button" class="sb-ans-btn" aria-expanded="false">Show Answer</button></div><pre class="sb-code"><code>m = {'a': 2, 'b': 4}; n = {'b': 9, 'c': 6}
-m.update(n)
-for k in m: print(k, m[k])</code></pre><div class="sb-answer" hidden><strong>Answer:</strong> <code>a 2</code> / <code>b 9</code> / <code>c 6</code></div></article>
-            <article class="sb-q-card"><div class="sb-q-top"><span class="sb-q-num">Q7</span><button type="button" class="sb-ans-btn" aria-expanded="false">Show Answer</button></div><pre class="sb-code"><code>w = {'a': 1}; w['b'] = 2; print(w['c'])</code></pre><div class="sb-answer" hidden><strong>Answer:</strong> Raises <code>KeyError: 'c'</code></div></article>
-          </div>
-
-          <h3 class="sb-subheading">11.3 Identify the Error</h3>
-          <div class="sb-question-grid">
-            <article class="sb-q-card"><div class="sb-q-top"><span class="sb-q-num">Q1</span><button type="button" class="sb-ans-btn" aria-expanded="false">Show Answer</button></div><pre class="sb-code"><code>d = {'a': 1, 'b': 2}; print(d['c'])</code></pre><div class="sb-answer" hidden><strong>Answer:</strong> <code>KeyError</code> — key <code>'c'</code> does not exist in <code>d</code>.</div></article>
-            <article class="sb-q-card"><div class="sb-q-top"><span class="sb-q-num">Q2</span><button type="button" class="sb-ans-btn" aria-expanded="false">Show Answer</button></div><pre class="sb-code"><code>d = {[1, 2]: 'pair', 3: 'single'}; print(d)</code></pre><div class="sb-answer" hidden><strong>Answer:</strong> <code>TypeError</code> — unhashable type <code>list</code> used as a key.</div></article>
-            <article class="sb-q-card"><div class="sb-q-top"><span class="sb-q-num">Q3</span><button type="button" class="sb-ans-btn" aria-expanded="false">Show Answer</button></div><pre class="sb-code"><code>marks = {'Isha': 80, 'Sam': 75}; print(marks[0])</code></pre><div class="sb-answer" hidden><strong>Answer:</strong> <code>KeyError</code> — dictionaries cannot be indexed by position <code>0</code>.</div></article>
-            <article class="sb-q-card"><div class="sb-q-top"><span class="sb-q-num">Q4</span><button type="button" class="sb-ans-btn" aria-expanded="false">Show Answer</button></div><pre class="sb-code"><code>d = {'a': 1, 'b' 2}; print(d)</code></pre><div class="sb-answer" hidden><strong>Answer:</strong> <code>SyntaxError</code> — missing colon <code>:</code> between <code>'b'</code> and <code>2</code>.</div></article>
-          </div>
-
-          <h3 class="sb-subheading">11.4 Debug the Code</h3>
-          <div class="sb-question-grid">
-            <article class="sb-q-card"><div class="sb-q-top"><span class="sb-q-num">Q1</span><button type="button" class="sb-ans-btn" aria-expanded="false">Show Answer</button></div><p>Task: Display <code>key - value</code>.</p><pre class="sb-code"><code>d = {'a': 1, 'b': 2}
-for i in d.items(): print(i, '-', d[i])</code></pre><div class="sb-answer" hidden><strong>Fix:</strong> <code>for k, v in d.items(): print(k, '-', v)</code></div></article>
-            <article class="sb-q-card"><div class="sb-q-top"><span class="sb-q-num">Q2</span><button type="button" class="sb-ans-btn" aria-expanded="false">Show Answer</button></div><p>Task: Add <code>'z': 26</code>.</p><pre class="sb-code"><code>d = {'x': 24, 'y': 25}; d['z'] == 26; print(d)</code></pre><div class="sb-answer" hidden><strong>Fix:</strong> Change <code>==</code> to <code>=</code>: <code>d['z'] = 26</code>.</div></article>
-            <article class="sb-q-card"><div class="sb-q-top"><span class="sb-q-num">Q3</span><button type="button" class="sb-ans-btn" aria-expanded="false">Show Answer</button></div><p>Task: Count students scoring 33+.</p><pre class="sb-code"><code>result = {'Ira': 45, 'Jai': 28, 'Kia': 39}; count = 0
-for k in result:
-    if k &gt;= 33: count += 1
-print(count)</code></pre><div class="sb-answer" hidden><strong>Fix:</strong> Change <code>if k &gt;= 33:</code> to <code>if result[k] &gt;= 33:</code>.</div></article>
-            <article class="sb-q-card"><div class="sb-q-top"><span class="sb-q-num">Q4</span><button type="button" class="sb-ans-btn" aria-expanded="false">Show Answer</button></div><p>Task: Merge <code>b</code> into <code>a</code> keeping <code>b</code>'s value.</p><pre class="sb-code"><code>a = {1: 'p', 2: 'q'}; b = {2: 'r', 3: 's'}
-b.update(a); print(b)</code></pre><div class="sb-answer" hidden><strong>Fix:</strong> <code>a.update(b); print(a)</code></div></article>
-            <article class="sb-q-card"><div class="sb-q-top"><span class="sb-q-num">Q5</span><button type="button" class="sb-ans-btn" aria-expanded="false">Show Answer</button></div><p>Task: Accept dict from user and display values.</p><pre class="sb-code"><code>d = input('Enter dictionary: ')
-for k in d: print(d[k])</code></pre><div class="sb-answer" hidden><strong>Fix:</strong> Use <code>eval()</code>: <code>d = eval(input('Enter dictionary: '))</code>.</div></article>
-          </div>
-
-          <h3 class="sb-subheading">11.5 Arrange in Correct Sequence</h3>
-          <div class="sb-question-grid">
-            <article class="sb-q-card"><div class="sb-q-top"><span class="sb-q-num">Q1</span><button type="button" class="sb-ans-btn" aria-expanded="false">Show Answer</button></div><p>Store 3 items: (a) <code>print(stock)</code> (b) <code>stock = {}</code> (c) <code>stock[item] = qty</code> (d) <code>qty = int(input(...))</code> (e) <code>item = input(...)</code> (f) <code>for i in range(3):</code></p><div class="sb-answer" hidden><strong>Answer:</strong> (b) → (f) → (e) → (d) → (c) → (a)</div></article>
-            <article class="sb-q-card"><div class="sb-q-top"><span class="sb-q-num">Q2</span><button type="button" class="sb-ans-btn" aria-expanded="false">Show Answer</button></div><p>Merge two dicts: (a) <code>print(a)</code> (b) <code>b = {5:'e',6:'f'}</code> (c) <code>a.update(b)</code> (d) <code>a = {1:'a',2:'b'}</code></p><div class="sb-answer" hidden><strong>Answer:</strong> (d) → (b) → (c) → (a)</div></article>
-            <article class="sb-q-card"><div class="sb-q-top"><span class="sb-q-num">Q3</span><button type="button" class="sb-ans-btn" aria-expanded="false">Show Answer</button></div><p>Traverse using <code>items()</code>: (a) Display key &amp; value (b) Take next item (c) Check if item left (d) Start loop (e) Stop when none left</p><div class="sb-answer" hidden><strong>Answer:</strong> (d) → (c) → (b) → (a) → (e)</div></article>
-          </div>
-
-          <h3 class="sb-subheading">11.6 HOTS</h3>
-          <div class="sb-question-grid">
-            <article class="sb-q-card"><div class="sb-q-top"><span class="sb-q-num">Q1</span><button type="button" class="sb-ans-btn" aria-expanded="false">Show Answer</button></div><p>Output &amp; difference from <code>stock.update(new)</code>:</p><pre class="sb-code"><code>stock = {'nut': 50, 'bolt': 30}; new = {'bolt': 20, 'screw': 40}
-for k in new:
-    stock[k] = stock[k] + new[k] if k in stock else new[k]
-print(stock)</code></pre><div class="sb-answer" hidden><strong>Answer:</strong> Output: <code>{'nut': 50, 'bolt': 50, 'screw': 40}</code>. Unlike <code>update()</code> (which overwrites <code>'bolt'</code> to 20), this code adds quantities for common keys.</div></article>
-            <article class="sb-q-card"><div class="sb-q-top"><span class="sb-q-num">Q2</span><button type="button" class="sb-ans-btn" aria-expanded="false">Show Answer</button></div><p>Evaluate student name vs roll number as dictionary key for marks.</p><div class="sb-answer" hidden><strong>Answer:</strong> Roll number is better because it is unique for every student, whereas duplicate names would overwrite earlier records.</div></article>
-            <article class="sb-q-card"><div class="sb-q-top"><span class="sb-q-num">Q3</span><button type="button" class="sb-ans-btn" aria-expanded="false">Show Answer</button></div><p>Find the first error &amp; what <code>print(d)</code> displays:</p><pre class="sb-code"><code>d = {'a': 1}; d['b'] = d['a'] + 1
-d['c'] = d['b'] + d['d']; print(d)</code></pre><div class="sb-answer" hidden><strong>Answer:</strong> Line 2 (<code>d['d']</code>) raises <code>KeyError</code>. Nothing is printed because execution stops before <code>print(d)</code>.</div></article>
-            <article class="sb-q-card"><div class="sb-q-top"><span class="sb-q-num">Q4</span><button type="button" class="sb-ans-btn" aria-expanded="false">Show Answer</button></div><p>Check if any two different keys in <code>d</code> have the same numeric value.</p><div class="sb-answer" hidden><strong>Answer:</strong> <code>vals = list(d.values())</code><br><code>print('Duplicate values found' if len(vals) != len(set(vals)) else 'All values different')</code></div></article>
-          </div>
-
-          <h3 class="sb-subheading">11.7 Source / Code-Based &amp; 11.8 Flowchart-Based</h3>
-          <div class="sb-question-grid">
-            <article class="sb-q-card"><div class="sb-q-top"><span class="sb-q-num">11.7 Q1</span><button type="button" class="sb-ans-btn" aria-expanded="false">Show Answer</button></div><pre class="sb-code"><code>fees = {'Nursery': 1200, 'KG': 1500, 'Primary': 1800}
-fees['Middle'] = 2100; fees['KG'] = 1600
-for k in fees: print(k, '-', fees[k])</code></pre><div class="sb-answer" hidden><strong>Answer:</strong> (a) Nursery - 1200, KG - 1600, Primary - 1800, Middle - 2100. (b) Adds: <code>fees['Middle']=2100</code>; Updates: <code>fees['KG']=1600</code>. (c) 4 lines.</div></article>
-            <article class="sb-q-card"><div class="sb-q-top"><span class="sb-q-num">11.7 Q2</span><button type="button" class="sb-ans-btn" aria-expanded="false">Show Answer</button></div><pre class="sb-code"><code>hits = {'Mon': 120, 'Tue': 95, 'Wed': 110}; day = 'Thu'
-print(hits[day] if day in hits else 'No data')</code></pre><div class="sb-answer" hidden><strong>Answer:</strong> (a) <code>No data</code> (b) <code>print(hits[day])</code> raises <code>KeyError</code>. (c) <code>print(hits.get(day, 'No data'))</code></div></article>
-            <article class="sb-q-card"><div class="sb-q-top"><span class="sb-q-num">11.7 Q3</span><button type="button" class="sb-ans-btn" aria-expanded="false">Show Answer</button></div><pre class="sb-code"><code>trip = {'Agra': [300, 5], 'Shimla': [450, 7], 'Goa': [900, 4]}
-for place, info in trip.items():
-    if info[1] &gt;= 5: print(place, info[0])</code></pre><div class="sb-answer" hidden><strong>Answer:</strong> (a) <code>Agra 300</code> and <code>Shimla 450</code>. (b) First element of the list (e.g. distance/cost). (c) <code>if info[0] &gt; 400:</code></div></article>
-            <article class="sb-q-card"><div class="sb-q-top"><span class="sb-q-num">11.8 Q1</span><button type="button" class="sb-ans-btn" aria-expanded="false">Show Answer</button></div><p>Mapping: <code>'Fan'-&gt;1200, 'Bulb'-&gt;90, 'Wire'-&gt;250</code>. Create <code>hardware</code>, print <code>'Bulb'</code>, add <code>'Switch': 45</code>.</p><div class="sb-answer" hidden><strong>Answer:</strong> (a) <code>hardware = {'Fan': 1200, 'Bulb': 90, 'Wire': 250}</code> (b) <code>print(hardware['Bulb'])</code> (c) <code>hardware['Switch'] = 45</code></div></article>
-            <article class="sb-q-card"><div class="sb-q-top"><span class="sb-q-num">11.8 Q2</span><button type="button" class="sb-ans-btn" aria-expanded="false">Show Answer</button></div><p>Flowchart: <code>count = 0</code> → loop keys <code>k</code> in <code>d</code> → if <code>d[k] &gt; 50</code> increment <code>count</code> → print <code>count</code>.</p><div class="sb-answer" hidden><strong>Answer:</strong> (a) <code>count = 0; for k in d: if d[k] &gt; 50: count += 1; print(count)</code> (b) Counts items with value &gt; 50. (c) For <code>{'a':70,'b':30,'c':55}</code>: <code>2</code>.</div></article>
-            <article class="sb-q-card"><div class="sb-q-top"><span class="sb-q-num">11.8 Q3</span><button type="button" class="sb-ans-btn" aria-expanded="false">Show Answer</button></div><p>Flowchart: Input <code>k, v</code> → if <code>k in d</code>: <code>d[k]+=v</code> else <code>d[k]=v</code> → print <code>d</code>. Run on <code>d={'a':2}</code> with <code>('a',5)</code> then <code>('b',3)</code>.</p><div class="sb-answer" hidden><strong>Answer:</strong> (a) <code>if k in d: d[k] += v else: d[k] = v; print(d)</code> (b) Final <code>d</code>: <code>{'a': 7, 'b': 3}</code>.</div></article>
-          </div>
-
-          <h3 class="sb-subheading">11.9 Programming Practice</h3>
-          <div class="sb-question-grid">
-            <article class="sb-q-card"><div class="sb-q-top"><span class="sb-q-num">Q1</span><button type="button" class="sb-ans-btn" aria-expanded="false">Show Answer</button></div><p>Accept a numeric dictionary using <code>eval()</code> and display the sum of all values.</p><div class="sb-answer" hidden><strong>Answer:</strong> <code>d = eval(input('Dict: ')); print(sum(d.values()))</code></div></article>
-            <article class="sb-q-card"><div class="sb-q-top"><span class="sb-q-num">Q2</span><button type="button" class="sb-ans-btn" aria-expanded="false">Show Answer</button></div><p>Accept <code>n</code> festivals &amp; months, then search and display a festival's month safely.</p><div class="sb-answer" hidden><strong>Answer:</strong> <code>f = {input('Fest: '): input('Month: ') for _ in range(int(input('n: ')))}</code><br><code>print(f.get(input('Search: '), 'Not found'))</code></div></article>
-            <article class="sb-q-card"><div class="sb-q-top"><span class="sb-q-num">Q3</span><button type="button" class="sb-ans-btn" aria-expanded="false">Show Answer</button></div><p>Accept a numeric dictionary, increase every value by 10, and display it.</p><div class="sb-answer" hidden><strong>Answer:</strong> <code>d = eval(input('Dict: '))</code><br><code>for k in d: d[k] += 10</code><br><code>print(d)</code></div></article>
-            <article class="sb-q-card"><div class="sb-q-top"><span class="sb-q-num">Q4</span><button type="button" class="sb-ans-btn" aria-expanded="false">Show Answer</button></div><p>Accept two dictionaries using <code>eval()</code> and merge them into the first one.</p><div class="sb-answer" hidden><strong>Answer:</strong> <code>d1 = eval(input('D1: ')); d2 = eval(input('D2: ')); d1.update(d2); print(d1)</code></div></article>
-            <article class="sb-q-card"><div class="sb-q-top"><span class="sb-q-num">Q5</span><button type="button" class="sb-ans-btn" aria-expanded="false">Show Answer</button></div><p>Accept <code>n</code> students &amp; marks and display the student with the highest marks.</p><div class="sb-answer" hidden><strong>Answer:</strong> <code>m = {input('Name: '): int(input('Marks: ')) for _ in range(int(input('n: ')))}</code><br><code>print(max(m, key=m.get))</code></div></article>
-            <article class="sb-q-card"><div class="sb-q-top"><span class="sb-q-num">Q6</span><button type="button" class="sb-ans-btn" aria-expanded="false">Show Answer</button></div><p>Accept a dictionary and a value, and display all keys mapped to that value.</p><div class="sb-answer" hidden><strong>Answer:</strong> <code>d = eval(input('Dict: ')); val = eval(input('Value: '))</code><br><code>for k, v in d.items(): if v == val: print(k)</code></div></article>
-          </div>
-
-          <h3 class="sb-subheading">11.10 Viva / Oral Questions</h3>
-          <div class="sb-fib-list">
-            <article class="sb-q-card sb-q-compact"><div class="sb-q-top"><span class="sb-q-num">Q1</span><button type="button" class="sb-ans-btn" aria-expanded="false">Show Answer</button></div><p>Difference between a key and a value?</p><div class="sb-answer" hidden><strong>Answer:</strong> Key is a unique immutable identifier; value is the associated data (can repeat or be mutable).</div></article>
-            <article class="sb-q-card sb-q-compact"><div class="sb-q-top"><span class="sb-q-num">Q2</span><button type="button" class="sb-ans-btn" aria-expanded="false">Show Answer</button></div><p>Why is a dictionary called a mutable data type?</p><div class="sb-answer" hidden><strong>Answer:</strong> Its items can be added, updated, or deleted in place after creation.</div></article>
-            <article class="sb-q-card sb-q-compact"><div class="sb-q-top"><span class="sb-q-num">Q3</span><button type="button" class="sb-ans-btn" aria-expanded="false">Show Answer</button></div><p>Can a dictionary have two items with the same key?</p><div class="sb-answer" hidden><strong>Answer:</strong> No, duplicate keys overwrite the earlier value.</div></article>
-            <article class="sb-q-card sb-q-compact"><div class="sb-q-top"><span class="sb-q-num">Q4</span><button type="button" class="sb-ans-btn" aria-expanded="false">Show Answer</button></div><p>Why does <code>d[5]</code> fail even if <code>d</code> has five items?</p><div class="sb-answer" hidden><strong>Answer:</strong> Dictionaries use keys, not positional indexing; <code>5</code> must exist as a key.</div></article>
-            <article class="sb-q-card sb-q-compact"><div class="sb-q-top"><span class="sb-q-num">Q5</span><button type="button" class="sb-ans-btn" aria-expanded="false">Show Answer</button></div><p>What do you get when you apply a <code>for</code> loop directly on a dictionary?</p><div class="sb-answer" hidden><strong>Answer:</strong> Its keys, one by one.</div></article>
-            <article class="sb-q-card sb-q-compact"><div class="sb-q-top"><span class="sb-q-num">Q6</span><button type="button" class="sb-ans-btn" aria-expanded="false">Show Answer</button></div><p>Name two immutable types that can be used as keys.</p><div class="sb-answer" hidden><strong>Answer:</strong> <code>int</code> and <code>str</code> (or <code>tuple</code>).</div></article>
-            <article class="sb-q-card sb-q-compact"><div class="sb-q-top"><span class="sb-q-num">Q7</span><button type="button" class="sb-ans-btn" aria-expanded="false">Show Answer</button></div><p>Which is safer: <code>d[key]</code> or <code>d.get(key)</code>? Why?</p><div class="sb-answer" hidden><strong>Answer:</strong> <code>d.get(key)</code>, because it returns <code>None</code>/default instead of raising <code>KeyError</code>.</div></article>
-            <article class="sb-q-card sb-q-compact"><div class="sb-q-top"><span class="sb-q-num">Q8</span><button type="button" class="sb-ans-btn" aria-expanded="false">Show Answer</button></div><p>What does the <code>in</code> operator test in a dictionary?</p><div class="sb-answer" hidden><strong>Answer:</strong> Key membership.</div></article>
-            <article class="sb-q-card sb-q-compact"><div class="sb-q-top"><span class="sb-q-num">Q9</span><button type="button" class="sb-ans-btn" aria-expanded="false">Show Answer</button></div><p>Why does <code>d1.update(d2)</code> change <code>d1</code> but not <code>d2</code>?</p><div class="sb-answer" hidden><strong>Answer:</strong> <code>update()</code> modifies the calling dictionary (<code>d1</code>) in place using pairs read from <code>d2</code>.</div></article>
-            <article class="sb-q-card sb-q-compact"><div class="sb-q-top"><span class="sb-q-num">Q10</span><button type="button" class="sb-ans-btn" aria-expanded="false">Show Answer</button></div><p>What happens to <code>d1</code> when <code>d2 = d1</code> is written and <code>d2</code> is changed?</p><div class="sb-answer" hidden><strong>Answer:</strong> <code>d1</code> also changes because both refer to the same dictionary object.</div></article>
-          </div>
-
-          <h3 class="sb-subheading">11.11 Revision Challenge</h3>
-          <div class="sb-question-grid">
-            <article class="sb-q-card">
-              <div class="sb-q-top"><span class="sb-q-num">Q1 · Rapid-Fire Code</span><button type="button" class="sb-ans-btn" aria-expanded="false">Show Answer</button></div>
-              <p>Using <code>marks</code>: (a) Create <code>'Isha':78, 'Sam':64</code> (b) Print Sam (c) Add <code>'Tia':91</code> (d) Update Isha to 80 (e) Safe print <code>'Zed'</code> default 0 (f) Check if <code>'Zed'</code> in <code>marks</code>.</p>
-              <div class="sb-answer" hidden><strong>Answer:</strong> (a) <code>marks={'Isha':78,'Sam':64}</code> (b) <code>print(marks['Sam'])</code> (c) <code>marks['Tia']=91</code> (d) <code>marks['Isha']=80</code> (e) <code>print(marks.get('Zed',0))</code> (f) <code>'Zed' in marks</code></div>
-            </article>
-            <article class="sb-q-card">
-              <div class="sb-q-top"><span class="sb-q-num">Q2 · Spot 3 Mistakes</span><button type="button" class="sb-ans-btn" aria-expanded="false">Show Answer</button></div>
-              <pre class="sb-code"><code>pts = {'Ek': 5, 'Do': 8}; pts('Teen') = 12
-for k in pts.items(): print(k, pts[k])
-if 5 in pts: print('Found')</code></pre>
-              <div class="sb-answer" hidden><strong>Answer:</strong> (1) <code>pts['Teen'] = 12</code> (not <code>()</code>). (2) <code>for k, v in pts.items(): print(k, v)</code>. (3) <code>in</code> checks keys, not value <code>5</code> (use <code>5 in pts.values()</code>).</div>
-            </article>
-            <article class="sb-q-card">
-              <div class="sb-q-top"><span class="sb-q-num">Q3 · Complete the Code</span><button type="button" class="sb-ans-btn" aria-expanded="false">Show Answer</button></div>
-              <pre class="sb-code"><code>d = ______(input('Enter dictionary: '))
-t = 0
-for k in ______:
-    if d[k] &gt; 50: t = t + d[k]
-print(______)</code></pre>
-              <div class="sb-answer" hidden><strong>Answer:</strong> Blank 1: <code>eval</code> | Blank 2: <code>d</code> | Blank 3: <code>t</code></div>
-            </article>
-            <article class="sb-q-card">
-              <div class="sb-q-top"><span class="sb-q-num">Q4 · Trace the Dictionary</span><button type="button" class="sb-ans-btn" aria-expanded="false">Show Answer</button></div>
-              <pre class="sb-code"><code>x = {}; x['a'] = 1; x['b'] = x['a'] + 4
-x['a'] = x['b'] * 2; x['c'] = x['a'] - x['b']; print(x)</code></pre>
-              <div class="sb-answer" hidden><strong>Answer:</strong> <code>{'a': 1}</code> → <code>{'a': 1, 'b': 5}</code> → <code>{'a': 10, 'b': 5}</code> → Final Output: <code>{'a': 10, 'b': 5, 'c': 5}</code></div>
-            </article>
-          </div>
-        </section>
-
-      </div>
+      <div class="sb-sections-wrapper" id="worksheetContent"></div>
     </div>
   </main>
-
-  <!-- Floating Printer Button -->
-  <button type="button" class="sb-fab-print" id="floatingPrintBtn" aria-label="Print Worksheet" title="Print Worksheet">
-    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-      <polyline points="6 9 6 2 18 2 18 9"></polyline>
-      <path d="M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2"></path>
-      <rect x="6" y="14" width="12" height="8"></rect>
-    </svg>
-  </button>
-
-  <!-- Site Footer -->
+  <button type="button" class="sb-back-top" id="backToTopBtn" aria-label="Back to top" title="Back to top" hidden>↑</button>
+  <div class="sb-fab-print-wrap">
+    <div class="sb-print-menu" id="printMenuList" role="menu" hidden>
+      <button type="button" class="sb-print-option" role="menuitem" data-print-mode="worksheet">Print Worksheet (no answers)</button>
+      <button type="button" class="sb-print-option" role="menuitem" data-print-mode="key">Print Answer Key</button>
+    </div>
+    <button type="button" class="sb-fab-print" id="floatingPrintBtn" aria-label="Print Worksheet" title="Print Worksheet" aria-expanded="false" aria-haspopup="menu" aria-controls="printMenuList"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="6 9 6 2 18 2 18 9"></polyline><path d="M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2"></path><rect x="6" y="14" width="12" height="8"></rect></svg></button>
+  </div>
   <footer class="site-footer" role="contentinfo">
     <div class="footer-bottom-bar">
       <div class="copyright-text">© <span id="current-year">2026</span> SinghClasses.in | Designed with <span class="heart-icon" aria-label="love">❤️</span> by Rohit Singh</div>
-      <div class="footer-legal-links">
-        <a href="../../../legal/privacy.html">Privacy Policy</a>
-        <a href="../../../legal/terms-and-condition.html">Terms of Service</a>
-        <a href="../../../legal/disclaimer.html">Disclaimer</a>
-      </div>
+      <div class="footer-legal-links"><a href="../../../legal/privacy.html">Privacy Policy</a><a href="../../../legal/terms-and-condition.html">Terms of Service</a><a href="../../../legal/disclaimer.html">Disclaimer</a></div>
     </div>
   </footer>
+  <script>
+    (function renderWorksheet() {
+      const mount = document.getElementById('worksheetContent');
+      if (!mount) return;
+      const esc = (s) => String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;');
+      const code = (s) => `<pre class="sb-code"><code>${esc(s)}</code></pre>`;
+      const ans = (html) => `<div class="sb-answer" hidden><div class="sb-answer-inner">${html}</div></div>`;
+      const ansList = (items) => ans(`<strong>Answer:</strong><ol class="sb-ans-list">${items.map((x)=>`<li>${x}</li>`).join('')}</ol>`);
+      const splitCaseLabel = (label) => {
+        const parts = String(label).split('·');
+        return parts.length > 1 ? { title: parts[0].trim(), sub: parts.slice(1).join('·').trim() } : { title: label, sub: '' };
+      };
+      const qCard = ({qNum,badge,label,compact=false,isCase=false,body,answer}) => {
+        const btnHtml = `<button type="button" class="sb-ans-btn" aria-expanded="false">${isCase ? 'Show Solution' : 'Show Answer'}</button>`;
+        const topHtml = isCase
+          ? (() => { const { title, sub } = splitCaseLabel(label); return `<div class="sb-case-head"><span class="sb-q-num">${esc(title)}</span>${sub?`<span class="sb-case-title">${esc(sub)}</span>`:''}</div>`; })()
+          : `<div class="sb-q-top"><span class="sb-q-num">${esc(label)}</span>${btnHtml}</div>`;
+        return `<article class="sb-q-card${isCase?' sb-case-card':''}${compact?' sb-q-compact':''}" data-q-num="${qNum}"${badge?` data-badge-label="${esc(badge)}"`:''}>${topHtml}${body}${isCase?btnHtml:''}${answer}</article>`;
+      };
+      const qStack = (cards) => `<div class="sb-case-stack">${cards.join('')}</div>`;
+      const matchTable = (rows) => `<table class="sb-table"><thead><tr><th>Column A</th><th>Column B</th></tr></thead><tbody>${rows.map(([a,b])=>`<tr><td>${a}</td><td>${b}</td></tr>`).join('')}</tbody></table>`;
+      const secBlock = ({id,num,cat,badge,title,extra='',content}) => `<section class="sb-section" id="${id}" data-section-num="${num}" data-category="${cat}" aria-labelledby="heading-${cat}"><div class="sb-section-header"><span class="sb-section-badge">${esc(badge)}</span><h2 id="heading-${cat}">${esc(title)}</h2></div>${extra}${content}</section>`;
+      const subHead = (title,id='') => `<h3 class="sb-subheading"${id?` id="${id}"`:''}>${esc(title)}</h3>`;
+      const jumpNav = `<div class="sb-jump-links" role="navigation" aria-label="Jump to VSA, SA, or LA"><a href="#sub-vsa" class="sb-jump-link active" data-jump-target="sub-vsa">VSA</a><span aria-hidden="true">·</span><a href="#sub-sa" class="sb-jump-link" data-jump-target="sub-sa">SA</a><span aria-hidden="true">·</span><a href="#sub-la" class="sb-jump-link" data-jump-target="sub-la">LA</a></div>`;
 
-  <!-- Script -->
+      const cases = [
+        qCard({qNum:1,badge:'1.1',isCase:true,label:'Case 1 · School Library Codes',body:`<p>The library of a school in Nagpur labels every book with a code stored as a string:</p>${code('code = "LIB-2045-HIN"')}<ol class="sb-sublist"><li>State the data type of <code>code</code>.</li><li>Write the output of <code>print(len(code))</code>.</li><li>Write a statement to display only the digits part (<code>2045</code>) using slicing.</li><li>Write a statement that gives <code>True</code> if <code>code</code> starts with <code>"LIB"</code>.</li><li>Write the output of <code>print(code[-3:])</code>.</li></ol>`,answer:ansList(['<code>str</code> (string).','<code>12</code>','<code>print(code[4:8])</code>','<code>code.startswith("LIB")</code>','<code>HIN</code>'])}),
+        qCard({qNum:2,badge:'1.2',isCase:true,label:'Case 2 · Admission Desk Name Entry',body:`<p>A clerk in a Jaipur school types student names carelessly:</p>${code('raw = "  MEERA KUMARI  "')}<ol class="sb-sublist"><li>Write the output of <code>print(raw.strip())</code>.</li><li>Write the output of <code>print(raw.strip().title())</code>.</li><li>Why does the statement <code>raw.strip()</code> alone not change the value stored in <code>raw</code>?</li><li>Write a statement to store the cleaned, title-cased name in a variable <code>name</code>.</li><li>Write the output of <code>print(len(raw))</code>.</li></ol>`,answer:ansList(['<code>MEERA KUMARI</code>','<code>Meera Kumari</code>','Strings are immutable; <code>strip()</code> returns a new string without modifying <code>raw</code>.','<code>name = raw.strip().title()</code>','<code>16</code>'])}),
+        qCard({qNum:3,badge:'1.3',isCase:true,label:'Case 3 · Hostel Mess Tokens',body:`<p>A hostel mess in Pune issues tokens in the form shown below:</p>${code('token = "T-17-LUNCH"')}<ol class="sb-sublist"><li>Write the output of <code>print(token.split("-"))</code>.</li><li>Write the output of <code>print(token.partition("-"))</code>.</li><li>Write the output of <code>print(token.split("-", 1))</code>.</li><li>Write a statement to check whether <code>token</code> ends with <code>"LUNCH"</code>.</li><li>Write a statement to display <code>token</code> with every <code>"-"</code> replaced by <code>"/"</code>.</li></ol>`,answer:ansList(["<code>['T', '17', 'LUNCH']</code>","<code>('T', '-', '17-LUNCH')</code>","<code>['T', '17-LUNCH']</code>",'<code>token.endswith("LUNCH")</code>','<code>print(token.replace("-", "/"))</code>'])}),
+        qCard({qNum:4,badge:'1.4',isCase:true,label:'Case 4 · Roll Number Validation',body:`<p>A school in Chennai validates roll numbers entered by students:</p>${code('r1 = "23A15"\nr2 = "231508"\nr3 = "23-15"')}<ol class="sb-sublist"><li>Write the output of <code>print(r1.isalnum())</code>.</li><li>Write the output of <code>print(r2.isdigit())</code>.</li><li>Write the output of <code>print(r3.isalnum())</code>.</li><li>Which of <code>r1</code>, <code>r2</code> and <code>r3</code> would pass an <code>isalnum()</code> check?</li><li>Write a condition using <code>and</code> that is <code>True</code> only when a string <code>r</code> consists entirely of digits and has length 6.</li></ol>`,answer:ansList(['<code>True</code>','<code>True</code>','<code>False</code>','<code>r1</code> and <code>r2</code>.','<code>r.isdigit() and len(r) == 6</code>'])}),
+        qCard({qNum:5,badge:'1.5',isCase:true,label:'Case 5 · Fee Receipt Phone Masking',body:`<p>A fee office in Kolkata hides most digits of a phone number on receipts:</p>${code('phone = "9876543210"\nmasked = "XXXXXX" + phone[-4:]\nprint(masked)')}<ol class="sb-sublist"><li>Write the output of the code.</li><li>Write a statement to display the first two digits of <code>phone</code>.</li><li>Write the output of <code>print(phone[::5])</code>.</li><li>Write a condition that is <code>True</code> only when <code>phone</code> has 10 characters and all are digits.</li><li>Why can the statement <code>phone[0] = "8"</code> not be used to change the first digit?</li><li>Write one statement that displays the first two digits, six <code>X</code> characters and the last two digits.</li></ol>`,answer:ansList(['<code>XXXXXX3210</code>','<code>print(phone[:2])</code>','<code>94</code>','<code>len(phone) == 10 and phone.isdigit()</code>','Strings are immutable and do not support item assignment (raises <code>TypeError</code>).','<code>print(phone[:2] + "XXXXXX" + phone[-2:])</code>'])}),
+        qCard({qNum:6,badge:'1.6',isCase:true,label:'Case 6 · Notice Board Message',body:`<p>A school in Lucknow stores a notice as a string:</p>${code('msg = "Sports day on 14 Jan. Sports kit is mandatory."')}<ol class="sb-sublist"><li>Write the output of <code>print(msg.count("Sports"))</code>.</li><li>Write the output of <code>print(msg.find("Sports", 1))</code>.</li><li>What happens when <code>msg.index("Quiz")</code> is executed?</li><li>Write a statement to display <code>msg</code> with <code>"Sports"</code> replaced by <code>"Annual Sports"</code>.</li><li>Write the output of <code>print(msg.startswith("day", 7))</code>.</li></ol>`,answer:ansList(['<code>2</code>','<code>25</code>','Raises a <code>ValueError</code> because <code>"Quiz"</code> is not found.','<code>print(msg.replace("Sports", "Annual Sports"))</code>','<code>True</code>'])}),
+        qCard({qNum:7,badge:'1.7',isCase:true,label:'Case 7 · Coaching Centre Records',body:`<p>A coaching centre in Hyderabad stores each student record as one line:</p>${code('line = "Kavya; XI; Science; Delhi"')}<ol class="sb-sublist"><li>Write the output of <code>print(line.split(";"))</code>.</li><li>Write the output of <code>print(",".join(line.split(";")))</code>.</li><li>Write the output of <code>print(line.partition(";"))</code>.</li><li>Write the output of <code>print(line.split(";", 2))</code>.</li><li>Write a statement to find the starting index of <code>"Science"</code>.</li><li>Write a statement to check that <code>"Delhi"</code> is present in <code>line</code> without using any method.</li></ol>`,answer:ansList(["<code>['Kavya', ' XI', ' Science', ' Delhi']</code>",'<code>Kavya, XI, Science, Delhi</code>',"<code>('Kavya', ';', ' XI; Science; Delhi')</code>","<code>['Kavya', ' XI', ' Science; Delhi']</code>",'<code>print(line.find("Science"))</code>','<code>print("Delhi" in line)</code>'])}),
+        qCard({qNum:8,badge:'1.8',isCase:true,label:'Case 8 · Cipher Club',body:`<p>The computer club of a Bengaluru school experiments with character codes:</p>${code('ch = "d"\nn = ord(ch)\nprint(n)\nprint(chr(n + 3))\nprint(chr(n - 32))')}<ol class="sb-sublist"><li>Write the output of <code>print(n)</code>.</li><li>Write the output of <code>print(chr(n + 3))</code>.</li><li>Write the output of <code>print(chr(n - 32))</code>.</li><li>Explain why subtracting 32 from the code of a lowercase letter gives the matching uppercase letter.</li><li>Write a statement to display the character that comes just before <code>'m'</code> in the ASCII sequence.</li><li>Write the output of <code>print("Tiger" &lt; "lion")</code> and justify it.</li></ol>`,answer:ansList(['<code>100</code>','<code>g</code>','<code>D</code>','ASCII codes of <code>A–Z</code> (65–90) are 32 less than <code>a–z</code> (97–122).','<code>print(chr(ord("m") - 1))</code>','<code>True</code> — uppercase letters have lower ASCII codes than lowercase letters.'])}),
+        qCard({qNum:9,badge:'1.9',isCase:true,label:'Case 9 · Password Strength Checker',body:`<p>A school portal checks passwords with the following code:</p>${code('pwd = "Sita#2026"\nd = 0\nu = 0\nfor ch in pwd:\n    if ch.isdigit():\n        d += 1\n    if ch.isupper():\n        u += 1\nprint(d, u, len(pwd))')}<ol class="sb-sublist"><li>Write the output of the program.</li><li>State the final values of <code>d</code> and <code>u</code>.</li><li>Add the lines needed to count lowercase letters in a variable <code>lw</code>.</li><li>Write a condition that is <code>True</code> when the password has at least 8 characters, at least one digit and at least one uppercase letter.</li><li>What will be printed if <code>pwd = ""</code>?</li><li>Is the character <code>'#'</code> counted by either counter? Justify.</li></ol>`,answer:ansList(['<code>4 1 9</code>','<code>d = 4</code>, <code>u = 1</code>','<code>lw = 0</code> before the loop, and <code>if ch.islower(): lw += 1</code> inside it.','<code>len(pwd) &gt;= 8 and d &gt;= 1 and u &gt;= 1</code>','<code>0 0 0</code>','No — <code>"#"</code> is neither a digit nor an uppercase letter.'])}),
+        qCard({qNum:10,badge:'1.10',isCase:true,label:'Case 10 · Email Address Cleaning',body:`<p>A school in Bhopal cleans e-mail addresses typed by parents:</p>${code('mail = "  Aman.Verma@school.in  "\nm = mail.strip().lower()\nparts = m.split("@")')}<ol class="sb-sublist"><li>Write the value stored in <code>m</code>.</li><li>Write the value stored in <code>parts</code>.</li><li>Write an expression that checks whether the domain part (<code>parts[1]</code>) ends with <code>".in"</code>.</li><li>Write the output of <code>print(m.count("."))</code>.</li><li>Write a statement using <code>find()</code> to test whether <code>"@"</code> is present in <code>m</code>, and state the value obtained when it is absent.</li><li>Will <code>mail.lower().strip()</code> give the same result as <code>mail.strip().lower()</code>? Justify.</li></ol>`,answer:ansList(['<code>"aman.verma@school.in"</code>',"<code>['aman.verma', 'school.in']</code>",'<code>parts[1].endswith(".in")</code>','<code>2</code>','<code>m.find("@")</code> — returns <code>-1</code> when absent.','Yes — changing case does not add or remove leading/trailing whitespace.'])})
+      ];
+
+      const comps = [
+        [1,'A form accepts a 6-digit PIN code as a string <code>pin</code>. Write a single condition that is <code>True</code> only for a valid entry.','<code>pin.isdigit() and len(pin) == 6</code>'],
+        [2,'Names typed as <code>"sunita DEVI"</code> must be displayed as <code>"Sunita Devi"</code>. Name the method and write the statement.','<code>title()</code> — <code>print("sunita DEVI".title())</code>'],
+        [3,'A school ID is valid only if it ends with <code>".sch"</code>. Write an expression using a string method that gives <code>True</code> or <code>False</code> for a variable <code>sid</code>.','<code>sid.endswith(".sch")</code>'],
+        [4,'A gate-pass code is stored as <code>gp = "G7-B2-2026"</code>. Write statements to display (a) the first two characters and (b) the part after the last hyphen using slicing.',code('print(gp[:2])\nprint(gp[-4:])')],
+        [5,'Admission numbers such as <code>"ADM2026045"</code> must display all characters as <code>*</code> except the last three. Write a statement using replication, <code>len()</code> and slicing to do so.','<code>print("*" * (len(adm) - 3) + adm[-3:])</code>'],
+        [6,'Write a single expression that counts how many times the letter <code>"e"</code> appears in <code>"Excellence"</code>, ignoring case.','<code>"Excellence".lower().count("e")</code>'],
+        [7,'A string <code>colours = "red, green, blue"</code> must be displayed as <code>red | green | blue</code>. Write the statements.','<code>print(" | ".join(colours.split(", ")))</code>'],
+        [8,'Write an expression that checks whether the word <code>"exam"</code> appears in a sentence <code>s</code>, irrespective of capitalisation.','<code>"exam" in s.lower()</code>'],
+        [9,'A text <code>"Wow!!!"</code> must be cleaned to <code>"Wow"</code>. Name the method and write the statement.','<code>rstrip("!")</code> — <code>print("Wow!!!".rstrip("!"))</code>'],
+        [10,'Two usernames <code>u1</code> and <code>u2</code> must be treated as equal even if they differ only in letter case. Write the condition.','<code>u1.lower() == u2.lower()</code>']
+      ].map(([n,p,a])=>qCard({qNum:n,label:`Q${n}`,body:`<p>${p}</p>`,answer:ans(`<strong>Answer:</strong> ${a}`)}));
+
+      const scens = [
+        [1,'An online registration form receives e-mail IDs with extra spaces typed before and after them. Which method should be applied before storing the data? Justify your choice.','<code>strip()</code> — removes leading and trailing spaces so stored addresses are consistent.'],
+        [2,'A poster-checking program must find whether the word <code>"Rangoli"</code> occurs in the poster text, and it must not stop with an error if the word is absent. Choose between <code>find()</code> and <code>index()</code> and justify.','<code>find()</code> — returns <code>-1</code> when missing instead of raising <code>ValueError</code>.'],
+        [3,'A quiz stores answers as <code>"A"</code> or <code>"a"</code> depending on how the student typed them. How can the program compare the answer with the key <code>"A"</code> fairly?','Compare <code>ans.upper() == "A"</code> (or <code>ans.strip().upper() == "A"</code>).'],
+        [4,'A receipt number is printed as <code>"RC-2026-0457"</code>. The accounts team needs the three parts separately. Which method should be used and what type of value does it return?',`<code>split("-")</code> — returns a <code>list</code> (<code>['RC', '2026', '0457']</code>).`],
+        [5,'A banner program must show the text <code>"Welcome TO School"</code> with the case of each letter reversed. Which method should be used and what will the output be?','<code>swapcase()</code> — <code>wELCOME to sCHOOL</code>.'],
+        [6,'A teacher sorts two names by comparison and finds that <code>"Zoya"</code> is considered smaller than <code>"anil"</code>. Explain why this happens and suggest a fix using a string method.','ASCII values of uppercase letters are lower than lowercase letters. Fix: compare <code>name1.lower() &lt; name2.lower()</code>.'],
+        [7,'A username must contain only letters and digits, with no symbols or spaces. Which method is suitable? Give one valid and one invalid example.','<code>isalnum()</code> — Valid: <code>"User26"</code>; Invalid: <code>"User 26"</code> or <code>"User_26"</code>.'],
+        [8,'A program receives an age as text, for example <code>"17"</code>. Before using it, the program must make sure that the input has only digits. Which method will you use?','<code>isdigit()</code>'],
+        [9,'A decoration program needs a divider line of 30 equal-sign characters. Write the statement without typing all characters.','<code>print("=" * 30)</code>'],
+        [10,'A message <code>"Meet at 5 pm. Bring ID."</code> must be changed to <code>"Meet at 5 PM. Bring ID."</code> without altering the original variable. Describe the method call and explain what happens to the original string.','<code>msg.replace("pm", "PM")</code> — returns a new string; the original remains unchanged because strings are immutable.']
+      ].map(([n,p,a])=>qCard({qNum:n,label:`Q${n}`,body:`<p>${p}</p>`,answer:ans(`<strong>Answer:</strong> ${a}`)}));
+
+      const vsas = [
+        [1,'Define a string.','An immutable sequence of characters enclosed in single, double, or triple quotes.'],
+        [2,'Name the three types of quotes that can be used to create strings.',`Single quotes (<code>'...'</code>), double quotes (<code>"..."</code>), and triple quotes (<code>'''...'''</code> or <code>"""..."""</code>).`],
+        [3,'What is the difference between <code>"123"</code> and <code>123</code>?','<code>"123"</code> is a string (<code>str</code>); <code>123</code> is an integer (<code>int</code>).'],
+        [4,'What does <code>str()</code> return when called with no argument?','An empty string (<code>""</code>).'],
+        [5,"What is the purpose of the escape sequence <code>\\'</code>?",'Inserts a literal single quote inside a single-quoted string.'],
+        [6,'State the use of the <code>len()</code> function with strings.','Returns the number of characters in the string.'],
+        [7,'What is meant by traversing a string?','Accessing each character of the string one by one.'],
+        [8,'What is meant by concatenation?','Joining two strings end-to-end using the <code>+</code> operator.'],
+        [9,'What is replication of a string? Name the operator used.','Repeating a string a given number of times using the <code>*</code> operator.'],
+        [10,'Name the two membership operators for strings.','<code>in</code> and <code>not in</code>.'],
+        [11,'On what basis does Python compare two strings?','Lexicographically, using character-by-character Unicode/ASCII code points.'],
+        [12,'What is the index of the first character of a string?','<code>0</code>'],
+        [13,'What is the syntax of slicing?','<code>s[start:stop:step]</code>'],
+        [14,'What does <code>capitalize()</code> do?','Converts the first character to uppercase and the remaining characters to lowercase.'],
+        [15,'State one difference between <code>lstrip()</code> and <code>rstrip()</code>.','<code>lstrip()</code> trims from the left (start); <code>rstrip()</code> trims from the right (end).'],
+        [16,'What does <code>endswith()</code> return?','<code>True</code> if the string ends with the specified suffix, otherwise <code>False</code>.'],
+        [17,'What does <code>isdigit()</code> check?','Whether all characters in a non-empty string are digits.'],
+        [18,'Write the output of <code>print("peace".swapcase())</code>.','<code>PEACE</code>'],
+        [19,'Write the output of <code>print("rose".upper().lower())</code>.','<code>rose</code>'],
+        [20,'Write the output of <code>print(len("A B"))</code>.','<code>3</code>']
+      ].map(([n,p,a])=>qCard({qNum:n,badge:`4.1.${n}`,label:`Q${n}`,compact:true,body:`<p>${p}</p>`,answer:ans(`<strong>Answer:</strong> ${a}`)}));
+
+      const sas = [
+        [1,'Differentiate between <code>find()</code> and <code>index()</code> with one example each.','<code>find()</code> returns <code>-1</code> if not found; <code>index()</code> raises <code>ValueError</code>. E.g. <code>"abc".find("z")</code> → <code>-1</code>, <code>"abc".index("z")</code> → <code>ValueError</code>.'],
+        [2,`Explain why the statement <code>s[2] = 'x'</code> fails for a string <code>s</code>. How can a modified string be obtained?`,'Strings are immutable. Build a new string via slicing/concatenation or <code>replace()</code>, e.g. <code>s[:2] + "x" + s[3:]</code>.'],
+        [3,'Compare <code>strip()</code>, <code>lstrip()</code> and <code>rstrip()</code>.','<code>strip()</code> trims both ends; <code>lstrip()</code> trims leading characters; <code>rstrip()</code> trims trailing characters. All return new strings.'],
+        [4,'Explain how Python compares <code>"Apple"</code> and <code>"apple"</code>.','Compares first differing characters: <code>ord("A")</code> (65) &lt; <code>ord("a")</code> (97), so <code>"Apple" &lt; "apple"</code> is <code>True</code>.'],
+        [5,'State two differences between <code>split()</code> and <code>partition()</code>, with an example of each.','<code>split()</code> returns a <code>list</code> of all parts (e.g. <code>"a-b-c".split("-")</code>); <code>partition()</code> returns a 3-tuple <code>(before, sep, after)</code> at the first match (e.g. <code>"a-b-c".partition("-")</code>).'],
+        [6,'Explain concatenation and replication with one example each. Give one invalid use of each operator.','Concatenation: <code>"Hi"+"!"</code> → <code>"Hi!"</code> (invalid: <code>"Hi"+1</code>). Replication: <code>"ha"*2</code> → <code>"haha"</code> (invalid: <code>"ha"*"2"</code>).'],
+        [7,'Write the output of <code>print("Hi".join("123"))</code> and explain how it is obtained.','<code>1Hi2Hi3</code> — <code>"Hi"</code> is inserted between each character of the iterable <code>"123"</code>.'],
+        [8,'Explain negative indexing with a table for the word <code>"PLANET"</code>.','<table class="sb-table"><thead><tr><th>Index</th><th>-6</th><th>-5</th><th>-4</th><th>-3</th><th>-2</th><th>-1</th></tr></thead><tbody><tr><td><strong>Char</strong></td><td>P</td><td>L</td><td>A</td><td>N</td><td>E</td><td>T</td></tr></tbody></table>'],
+        [9,'Distinguish between <code>isalnum()</code>, <code>isalpha()</code> and <code>isdigit()</code>. Give one example of a string for which each returns <code>True</code>.','<code>isalnum()</code>: letters or digits (<code>"A1"</code>); <code>isalpha()</code>: only letters (<code>"abc"</code>); <code>isdigit()</code>: only digits (<code>"42"</code>).'],
+        [10,'Explain the use of the optional <code>start</code> and <code>end</code> arguments in <code>count()</code> with an example string of your own.','Restricts counting to slice <code>s[start:end]</code>. E.g. <code>"banana".count("a", 2, 5)</code> → <code>1</code>.'],
+        [11,'How are <code>ord()</code> and <code>chr()</code> related? Show with an example how a lowercase letter can be converted into its uppercase form using them.','They are inverses: <code>ord()</code> gives code point, <code>chr()</code> maps code point to character. E.g. <code>chr(ord("b") - 32)</code> → <code>"B"</code>.'],
+        [12,'Compare traversing a string with a <code>for</code> loop and with a <code>while</code> loop.','<code>for ch in s:</code> iterates directly over characters without index management; <code>while</code> uses an index variable <code>i</code> and <code>len(s)</code>.']
+      ].map(([n,p,a])=>qCard({qNum:20+n,badge:`4.2.${n}`,label:`Q${n}`,body:`<p>${p}</p>`,answer:ans(`<strong>Answer:</strong> ${a}`)}));
+
+      const las = [
+        qCard({qNum:33,badge:'4.3.1',label:'Q1',body:'<p>Explain the ways of creating strings in Python using single, double and triple quotes. Discuss how a string containing an apostrophe can be written correctly, and how an empty string can be created. Support your answer with examples.</p>',answer:ans(`<strong>Answer:</strong> Single (<code>'Hi'</code>) and double (<code>"Hi"</code>) quotes create single-line strings; triple quotes (<code>'''...'''</code> or <code>"""..."""</code>) allow multi-line strings. Apostrophe: <code>"It's ok"</code> or <code>'It\\'s ok'</code>. Empty string: <code>''</code>, <code>""</code>, or <code>str()</code>.`)}),
+        qCard({qNum:34,badge:'4.3.2',label:'Q2',body:`<p>Explain positive indexing, negative indexing and slicing with start, stop and step. For <code>w = "SUNRISE"</code>, write the output of each statement:</p>${code('print(w[2])\nprint(w[-2])\nprint(w[1:5])\nprint(w[:3])\nprint(w[3:])\nprint(w[::2])\nprint(w[::-1])\nprint(w[-4:-1])')}`,answer:ans('<strong>Answer:</strong> <code>N</code>, <code>S</code>, <code>UNRI</code>, <code>SUN</code>, <code>RISE</code>, <code>SNRE</code>, <code>ESIRNUS</code>, <code>RIS</code>.')}),
+        qCard({qNum:35,badge:'4.3.3',label:'Q3',body:'<p>Explain <code>lower()</code>, <code>upper()</code>, <code>capitalize()</code>, <code>title()</code> and <code>swapcase()</code>. For <code>t = "WELCOME to DELHI"</code>, write the output of each method.</p>',answer:ans('<strong>Answer:</strong> <code>welcome to delhi</code>, <code>WELCOME TO DELHI</code>, <code>Welcome to delhi</code>, <code>Welcome To Delhi</code>, <code>welcome TO delhi</code>.')}),
+        qCard({qNum:36,badge:'4.3.4',label:'Q4',body:`<p>Explain the searching methods <code>find()</code>, <code>index()</code> and <code>count()</code> including their optional arguments. For <code>s = "monsoon season"</code>, write the output of each statement or state the error:</p>${code('print(s.find("on"))\nprint(s.find("on", 3))\nprint(s.count("o"))\nprint(s.count("o", 0, 6))\nprint(s.index("s"))\nprint(s.index("z"))')}`,answer:ans('<strong>Answer:</strong> <code>1</code>, <code>11</code>, <code>3</code>, <code>2</code>, <code>4</code>, <code>ValueError</code>.')}),
+        qCard({qNum:37,badge:'4.3.5',label:'Q5',body:'<p>Explain <code>strip()</code>, <code>split()</code>, <code>partition()</code> and <code>join()</code>. For <code>rec = "  Ria | XII | Arts  "</code>, write statements to (a) clean the record, (b) split it into its fields, (c) join the fields with <code>"/"</code> and (d) divide it into three parts at the first <code>"|"</code>.</p>',answer:ans(code('clean = rec.strip()\nfields = [x.strip() for x in clean.split("|")]\njoined = "/".join(fields)\nparts = clean.partition("|")'))}),
+        qCard({qNum:38,badge:'4.3.6',label:'Q6',body:'<p>Explain the checking methods <code>isalnum()</code>, <code>isalpha()</code>, <code>isdigit()</code>, <code>islower()</code>, <code>isupper()</code>, <code>isspace()</code> and <code>istitle()</code>. For <code>"A1B2"</code>, <code>"2026"</code>, <code>"NEW DELHI"</code>, <code>"new delhi"</code>, <code>"   "</code>, write which of <code>isalnum()</code>, <code>isdigit()</code> and <code>isupper()</code> return <code>True</code>.</p>',answer:ans('<strong>Answer:</strong> <code>"A1B2"</code>: isalnum; <code>"2026"</code>: isalnum, isdigit; <code>"NEW DELHI"</code>: isupper; <code>"new delhi"</code>: none of the three; <code>"   "</code>: none of the three.')}),
+        qCard({qNum:39,badge:'4.3.7',label:'Q7',body:'<p>Write a program to input a sentence and (a) display each word converted to title case separated by <code>"|"</code>, and (b) count the words that begin with an uppercase letter. Use only <code>split()</code>, <code>join()</code>, a loop and string methods.</p>',answer:ans(code('s = input("Sentence: ")\nwords = s.split()\ncnt = 0\nfor w in words:\n    if w[0].isupper():\n        cnt += 1\nprint("|".join(w.title() for w in words))\nprint("Count:", cnt)'))}),
+        qCard({qNum:40,badge:'4.3.8',label:'Q8',body:'<p>Write a program to read a string and display separate counts of letters, digits, spaces and all other characters using a loop and suitable string methods.</p>',answer:ans(code('s = input("Text: ")\nletters = digits = spaces = other = 0\nfor ch in s:\n    if ch.isalpha(): letters += 1\n    elif ch.isdigit(): digits += 1\n    elif ch.isspace(): spaces += 1\n    else: other += 1\nprint(letters, digits, spaces, other)'))})
+      ];
+
+      const sec5 = [
+        subHead('5.1 Match the Following'),
+        qStack([
+          qCard({qNum:1,badge:'5.1.1',label:'Q1',body:matchTable([['A. <code>swapcase()</code>','p. Returns a tuple of three parts'],['B. <code>partition()</code>','q. Checks whether a string finishes with given text'],['C. <code>lstrip()</code>','r. Interchanges uppercase and lowercase letters'],['D. <code>endswith()</code>','s. Removes characters from the left end'],['E. <code>count()</code>','t. Returns how many times a substring appears']]),answer:ans('<strong>Answer:</strong> A-r, B-p, C-s, D-q, E-t')}),
+          qCard({qNum:2,badge:'5.1.2',label:'Q2',body:matchTable([['A. <code>"ab" * 3</code>','p. ababab'],['B. <code>"ab" + "3"</code>','q. ba'],['C. <code>"ab"[::-1]</code>','r. 2'],['D. <code>"b" in "ab"</code>','s. True'],['E. <code>len("ab")</code>','t. ab3']]),answer:ans('<strong>Answer:</strong> A-p, B-t, C-q, D-s, E-r')}),
+          qCard({qNum:3,badge:'5.1.3',label:'Q3',body:matchTable([['A. <code>"rain".capitalize()</code>','p. Rain Man'],['B. <code>"Rain".swapcase()</code>','q. False'],['C. <code>"rain man".title()</code>','r. rAiN'],['D. <code>"Rain".isupper()</code>','s. Rain'],['E. <code>"rain".upper()</code>','t. RAIN']]),answer:ans('<strong>Answer:</strong> A-s, B-r, C-p, D-q, E-t')})
+        ]),
+        subHead('5.2 Identify the Output'),
+        qStack([
+          [4,'5.2.1','Q1',code('s = "Computer Lab"\nprint(s[3:8])\nprint(s[-3:])\nprint(s[::3])\nprint(s.find("L"))'),'<code>puter</code> / <code>Lab</code> / <code>CpuL</code> / <code>9</code>'],
+          [5,'5.2.2','Q2',code('w = "banyan tree"\nprint(w.count("an"))\nprint(w.replace("an", "AN"))\nprint(w.upper().find("TREE"))'),'<code>2</code> / <code>bANyAN tree</code> / <code>7</code>'],
+          [6,'5.2.3','Q3',code('a = "Go"\nb = "Green"\nprint(a + " " + b)\nprint((a + "!") * 2)\nprint(b[1:3] + a[0])\nprint("ee" in b, "Gr" not in b)'),'<code>Go Green</code> / <code>Go!Go!</code> / <code>reG</code> / <code>True False</code>'],
+          [7,'5.2.4','Q4',code('t = "  ice-cream-cone  "\nprint(t.strip().split("-"))\nprint(t.lstrip().partition("-"))\nprint(len(t.rstrip()))'),"<code>['ice', 'cream', 'cone']</code> / <code>('ice', '-', 'cream-cone  ')</code> / <code>18</code>"],
+          [8,'5.2.5','Q5',code('print(ord("0"), ord("9"))\nprint(chr(ord("a") + 4))\nprint("Z" < "a", "9" < "A")'),'<code>48 57</code> / <code>e</code> / <code>True True</code>']
+        ].map(([n,b,l,c,a])=>qCard({qNum:n,badge:b,label:l,body:c,answer:ans(`<strong>Answer:</strong> ${a}`)}))),
+        subHead('5.3 Identify the Error'),
+        qStack([
+          [9,'5.3.1','Q1',code("msg = 'It's a sunny day'\nprint(msg)"),'<code>SyntaxError</code> — unescaped apostrophe inside single quotes.'],
+          [10,'5.3.2','Q2',code('name = "Arjun"\nage = 17\nprint(name + age)'),'<code>TypeError</code> — cannot concatenate <code>str</code> and <code>int</code>.'],
+          [11,'5.3.3','Q3',code('word = "planet"\nword[0] = "P"\nprint(word)'),'<code>TypeError</code> — strings are immutable.'],
+          [12,'5.3.4','Q4',code('t = "monsoon"\nprint(t.index("z"))'),'<code>ValueError</code> — substring <code>"z"</code> not found.'],
+          [13,'5.3.5','Q5',code('s = "ha"\nprint(s * "3")'),'<code>TypeError</code> — cannot multiply sequence by non-int.']
+        ].map(([n,b,l,c,a])=>qCard({qNum:n,badge:b,label:l,body:c,answer:ans(`<strong>Answer:</strong> ${a}`)}))),
+        subHead('5.4 Debug the Code'),
+        qStack([
+          [14,'5.4.1','Q1','Count vowels (two errors).',code('text = input("Enter text: ")\ncount = 0\nfor ch in text\n    if ch in "aeiouAEIOU":\n        count = count + 1\nPrint("Vowels:", count)'),'Missing colon after <code>for ch in text</code>; fix <code>Print</code> to <code>print</code>.'],
+          [15,'5.4.2','Q2','Print each character separated by space without infinite loop.',code('word = "school"\ni = 0\nwhile i < len(word):\n    print(word[i], end=" ")'),'Increment <code>i += 1</code> inside the <code>while</code> loop.'],
+          [16,'5.4.3','Q3','Print <code>Hello Divya!</code> cleanly.',code('name = "  Divya  "\nname.strip()\nprint("Hello", name + "!")'),'Assign <code>name = name.strip()</code>.'],
+          [17,'5.4.4','Q4','Print <code>Valid</code> for alphanumeric strings like <code>"ab12"</code>.',code('code = "ab12"\nif code.isalpha() and code.isdigit():\n    print("Valid")\nelse:\n    print("Invalid")'),'Use <code>code.isalnum()</code>.']
+        ].map(([n,b,l,p,c,a])=>qCard({qNum:n,badge:b,label:l,body:`<p>${p}</p>${c}`,answer:ans(`<strong>Fix:</strong> ${a}`)}))),
+        subHead('5.5 Arrange in Correct Sequence'),
+        qStack([
+          [18,'5.5.1','Q1','Count uppercase letters: (A) <code>print(count)</code> (B) <code>for ch in text:</code> (C) <code>count = 0</code> (D) <code>text = input(...)</code> (E) <code>if ch.isupper():</code> (F) <code>count = count + 1</code>','(D) → (C) → (B) → (E) → (F) → (A)'],
+          [19,'5.5.2','Q2','Words joined by hyphens: (P) <code>print(result)</code> (Q) <code>result = "-".join(words)</code> (R) <code>sentence = input(...)</code> (S) <code>words = sentence.split()</code>','(R) → (S) → (Q) → (P)'],
+          [20,'5.5.3','Q3','Ascending order: <code>"Mango"</code>, <code>"apple"</code>, <code>"Banana"</code>, <code>"123"</code>','<code>"123"</code> → <code>"Banana"</code> → <code>"Mango"</code> → <code>"apple"</code>'],
+          [21,'5.5.4','Q4','While traversal: (A) Print char at <code>i</code> (B) Set <code>i = 0</code> (C) <code>i += 1</code> (D) Check <code>i &lt; len(s)</code>','(B) → (D) → (A) → (C)']
+        ].map(([n,b,l,p,a])=>qCard({qNum:n,badge:b,label:l,body:`<p>${p}</p>`,answer:ans(`<strong>Answer:</strong> ${a}`)}))),
+        subHead('5.6 HOTS'),
+        qStack([
+          qCard({qNum:22,badge:'5.6.1',label:'Q1',body:code('s = "level"\nt = s[::-1]\nu = s + t\nprint(u.count("l"), len(u), u == u[::-1])'),answer:ans('<strong>Answer:</strong> <code>4 10 True</code> — <code>u</code> is <code>"levellevel"</code> (palindrome).')}),
+          qCard({qNum:23,badge:'5.6.2',label:'Q2',body:'<p>Evaluate: both <code>"abc" &lt; "abd"</code> and <code>"abc" &lt; "ab"</code> are <code>True</code>.</p>',answer:ans('<strong>Answer:</strong> <code>"abc" &lt; "abd"</code> is <code>True</code> (<code>c &lt; d</code>), but <code>"abc" &lt; "ab"</code> is <code>False</code> (shorter prefix is smaller).')}),
+          qCard({qNum:24,badge:'5.6.3',label:'Q3',body:'<p>Why is <code>len(p + q) == len(q + p)</code> always <code>True</code>, while <code>p + q == q + p</code> is not?</p>',answer:ans('<strong>Answer:</strong> Addition of lengths is commutative, whereas string concatenation is not (e.g. <code>"ab"+"cd" != "cd"+"ab"</code>).')}),
+          qCard({qNum:25,badge:'5.6.4',label:'Q4',body:code('print("Room 12".isalnum() or "Room 12".replace(" ", "").isalnum())'),answer:ans('<strong>Answer:</strong> <code>True</code> — space makes the left side <code>False</code>, removing the space makes the right side <code>True</code>.')})
+        ]),
+        subHead('5.7 Source / Code-Based & 5.8 Flowchart-Based'),
+        qStack([
+          qCard({qNum:26,badge:'5.7.1',label:'5.7 Q1',body:code('sentence = "Rain Rain go away"\nw = sentence.split()\nprint(w)\nprint(len(w))\nprint(sentence.count("Rain"))\nprint(" ".join(w).title())'),answer:ans(`<strong>Answer:</strong> <code>['Rain', 'Rain', 'go', 'away']</code>, <code>4</code>, <code>2</code>, <code>Rain Rain Go Away</code>. <code>w</code> is a <code>list</code>. Use <code>sentence.lower().count("rain")</code>.`)}),
+          qCard({qNum:27,badge:'5.7.2',label:'5.7 Q2',body:code('rec = "Neha:XI-B:89"\na = rec.partition(":")\nprint(a)\nprint(a[0], a[2])\nprint(rec.split(":"))\nprint(rec.find(":", 5))'),answer:ans(`<strong>Answer:</strong> <code>('Neha', ':', 'XI-B:89')</code>, <code>Neha XI-B:89</code>, <code>['Neha', 'XI-B', '89']</code>, <code>9</code>. <code>a</code> is a <code>tuple</code>; search starts at index 5.`)}),
+          qCard({qNum:28,badge:'5.7.3',label:'5.7 Q3',body:code('msg = "Aim High"\ni = 0\nr = ""\nwhile i < len(msg):\n    if msg[i].isupper():\n        r = r + msg[i].lower()\n    else:\n        r = r + msg[i].upper()\n    i = i + 1\nprint(r)'),answer:ans('<strong>Answer:</strong> <code>aIM hIGH</code>. <code>i</code> tracks the index. Replacement: <code>msg.swapcase()</code>.')}),
+          qCard({qNum:29,badge:'5.8.1',label:'5.8 Q1',body:'<p>Index diagram for <code>s = "NAMASTE"</code>.</p>',answer:ans('<strong>Answer:</strong> <code>M</code> and <code>T</code>; <code>AMAS</code>; <code>ETSAMAN</code>; <code>s[1:4]</code> (note: <code>"AAT"</code> is not a contiguous slice in <code>"NAMASTE"</code>).')}),
+          qCard({qNum:30,badge:'5.8.2',label:'5.8 Q2',body:'<p>Flowchart counting digits in <code>text</code>.</p>',answer:ans(code('text = input()\ncnt = 0\nfor ch in text:\n    if ch.isdigit(): cnt += 1\nprint(cnt)'))}),
+          qCard({qNum:31,badge:'5.8.3',label:'5.8 Q3',body:'<p>Flowchart stripping <code>name</code> and checking <code>isalpha()</code>.</p>',answer:ans('<strong>Answer:</strong> <code>Accepted</code>, <code>Rejected</code>, <code>Rejected</code>. Without <code>strip()</code>, <code>" Tara "</code> would be <code>Rejected</code>.')})
+        ]),
+        subHead('5.9 Programming Practice'),
+        qStack([
+          [32,'5.9.1','Q1','Swap first and last characters of a string of length &ge; 2.',code('s = input()\nprint(s[-1] + s[1:-1] + s[0])')],
+          [33,'5.9.2','Q2','Count words ending with <code>"ing"</code>.',code('words = input().split()\nprint(sum(1 for w in words if w.endswith("ing")))')],
+          [34,'5.9.3','Q3','Replace spaces with <code>"_"</code>, uppercase, and print length.',code('t = input().replace(" ", "_").upper()\nprint(t, len(t))')],
+          [35,'5.9.4','Q4','Count digits and spaces separately.',code('s = input()\nprint(sum(c.isdigit() for c in s), sum(c.isspace() for c in s))')],
+          [36,'5.9.5','Q5','Every 3rd char from index 1, then reverse.',code('s = input()\nprint(s[1::3])\nprint(s[::-1])')],
+          [37,'5.9.6','Q6','Format <code>"First Last"</code> as <code>"LAST, First"</code>.',code('first, last = input().split()\nprint(f"{last.upper()}, {first}")')]
+        ].map(([n,b,l,p,a])=>qCard({qNum:n,badge:b,label:l,body:`<p>${p}</p>`,answer:ans(`<strong>Answer:</strong> ${a}`)}))),
+        subHead('5.10 Viva / Oral Questions'),
+        qStack([
+          [38,'5.10.1','Q1','Why are strings called sequences?','Characters are ordered and indexed by position.'],
+          [39,'5.10.2','Q2','Can a string contain digits and still be <code>str</code>?','Yes, e.g. <code>"2026"</code>.'],
+          [40,'5.10.3','Q3','What happens internally with <code>replace()</code>?','Returns a new string copy; original is unchanged.'],
+          [41,'5.10.4','Q4',`Difference between <code>'Hello'</code> and <code>'''Hello'''</code>?`,'Same value here; triple quotes also support multi-line text.'],
+          [42,'5.10.5','Q5','Why is <code>"a" &lt; "B"</code> <code>False</code>?','<code>ord("a")</code> (97) &gt; <code>ord("B")</code> (66).'],
+          [43,'5.10.6','Q6','Faster way to reverse a string?','<code>s[::-1]</code>'],
+          [44,'5.10.7','Q7','Result of <code>split()</code> with no whitespace?','Single-element list containing the string.'],
+          [45,'5.10.8','Q8','Can <code>join()</code> be used on a string?','Yes; joins characters of the string with the separator.'],
+          [46,'5.10.9','Q9','<code>isalnum()</code> for <code>""</code>?','<code>False</code>'],
+          [47,'5.10.10','Q10','One use of <code>isspace()</code>?','Detecting blank or whitespace-only input.']
+        ].map(([n,b,l,p,a])=>qCard({qNum:n,badge:b,label:l,compact:true,body:`<p>${p}</p>`,answer:ans(`<strong>Answer:</strong> ${a}`)}))),
+        subHead('5.11 Revision Challenge'),
+        qStack([
+          qCard({qNum:48,badge:'5.11.1',label:'Q1 · Rapid Fire',body:code('print("mango"[1:4])\nprint("mango"[::-1])\nprint("mango" * 2)\nprint("mango".find("g"))\nprint("mango".upper().lower())\nprint(len("mango" + "es"))'),answer:ans('<strong>Answer:</strong> <code>ang</code>, <code>ognam</code>, <code>mangomango</code>, <code>3</code>, <code>mango</code>, <code>7</code>.')}),
+          qCard({qNum:49,badge:'5.11.2',label:'Q2 · Classify Methods',body:'<p>Classify: <code>title()</code>, <code>isalpha()</code>, <code>replace()</code>, <code>startswith()</code>, <code>strip()</code>, <code>isspace()</code>, <code>swapcase()</code>, <code>endswith()</code>.</p>',answer:ans('<strong>Answer:</strong> New string: <code>title()</code>, <code>replace()</code>, <code>strip()</code>, <code>swapcase()</code>. Boolean: <code>isalpha()</code>, <code>startswith()</code>, <code>isspace()</code>, <code>endswith()</code>.')}),
+          qCard({qNum:50,badge:'5.11.3',label:'Q3 · Group by Purpose',body:'<p>Group: <code>lower()</code>, <code>find()</code>, <code>rstrip()</code>, <code>partition()</code>, <code>istitle()</code>, <code>count()</code>, <code>join()</code>, <code>capitalize()</code>, <code>islower()</code>, <code>index()</code>, <code>strip()</code>, <code>split()</code>.</p>',answer:ans('<strong>Answer:</strong> Case: <code>lower()</code>, <code>capitalize()</code>. Search: <code>find()</code>, <code>count()</code>, <code>index()</code>. Trim: <code>rstrip()</code>, <code>strip()</code>. Split/Join: <code>partition()</code>, <code>join()</code>, <code>split()</code>. Check: <code>istitle()</code>, <code>islower()</code>.')}),
+          qCard({qNum:51,badge:'5.11.4',label:'Q4 · One-Liners on Open Source',body:'<p>Write one-liners for (a)–(g) on <code>s = "Open Source"</code>.</p>',answer:ans('<strong>Answer:</strong> (a) <code>s[-4:]</code> (b) <code>s.lower()</code> (c) <code>s.startswith("Op")</code> (d) <code>s.find("S")</code> (e) <code>s.replace("o", "0")</code> (f) <code>s * 3</code> (g) <code>s.istitle()</code>')})
+        ])
+      ].join('');
+
+      mount.innerHTML = [
+        secBlock({id:'sec-case',num:1,cat:'case',badge:'Section 1',title:'Case-Based Questions',content:qStack(cases)}),
+        secBlock({id:'sec-comp',num:2,cat:'comp',badge:'Section 2',title:'Competency-Based Questions',content:qStack(comps)}),
+        secBlock({id:'sec-scen',num:3,cat:'scen',badge:'Section 3',title:'Scenario-Based Questions',content:qStack(scens)}),
+        secBlock({id:'sec-vsa',num:4,cat:'vsa',badge:'Section 4',title:'Very Short, Short & Long Answer Questions',extra:jumpNav,content:`${subHead('4.1 Very Short Answer Questions (VSA)','sub-vsa')}${qStack(vsas)}${subHead('4.2 Short Answer Questions (SA)','sub-sa')}${qStack(sas)}${subHead('4.3 Long Answer Questions (LA)','sub-la')}${qStack(las)}`}),
+        secBlock({id:'sec-additional',num:5,cat:'additional',badge:'Section 5',title:'Additional Question Types',content:sec5})
+      ].join('');
+    })();
+  </script>
   <script src="../../../assets/js/dpp.js" defer></script>
+  <script src="../../../assets/js/script.js" defer></script>
 </body>
 </html>
