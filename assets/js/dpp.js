@@ -5,7 +5,6 @@
 document.addEventListener('DOMContentLoaded', () => {
   const prefersReducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
   let activeFilter = 'case';
-  let searchDebounceTimer = null;
 
   function initFooterYear() {
     const yearEl = document.getElementById('current-year');
@@ -48,6 +47,19 @@ document.addEventListener('DOMContentLoaded', () => {
     });
   }
 
+  function repositionCaseButtons() {
+    document.querySelectorAll('#sec-case .sb-case-card').forEach((card) => {
+      const btn = card.querySelector('.sb-case-head .sb-ans-btn');
+      if (!btn) return;
+      const answerBox = card.querySelector('.sb-answer');
+      if (answerBox) {
+        card.insertBefore(btn, answerBox);
+      } else {
+        card.appendChild(btn);
+      }
+    });
+  }
+
   function setAnswerBoxState(answerBox, btn, shouldShow) {
     if (!answerBox) return;
     if (shouldShow) {
@@ -58,19 +70,14 @@ document.addEventListener('DOMContentLoaded', () => {
       }
       if (btn) {
         btn.setAttribute('aria-expanded', 'true');
-        btn.textContent = 'Hide Answer';
-      }
-      const query = (document.getElementById('questionSearch')?.value || '').trim().toLowerCase();
-      if (query) {
-        clearHighlights(answerBox);
-        highlightTextInElement(answerBox, query);
+        btn.textContent = 'Hide Solution';
       }
     } else {
       answerBox.hidden = true;
       answerBox.classList.remove('is-opening');
       if (btn) {
         btn.setAttribute('aria-expanded', 'false');
-        btn.textContent = 'Show Answer';
+        btn.textContent = 'Show Solution';
       }
     }
   }
@@ -89,23 +96,17 @@ document.addEventListener('DOMContentLoaded', () => {
 
   function initAnswerToggles() {
     const answerButtons = Array.from(document.querySelectorAll('.sb-ans-btn'));
-    const toggleAllBtn = document.getElementById('toggleAllAnswersBtn');
     if (!answerButtons.length) return;
 
-    const syncToggleAllButton = () => {
-      syncGroupButtons();
-      if (!toggleAllBtn) return;
-      const allOpen = answerButtons.every((b) => b.getAttribute('aria-expanded') === 'true');
-      toggleAllBtn.setAttribute('aria-pressed', String(allOpen));
-      toggleAllBtn.textContent = allOpen ? 'Hide All Answers' : 'Show All Answers';
-    };
-
     answerButtons.forEach((btn) => {
+      if (btn.closest('#sec-case .sb-case-card')) {
+        btn.textContent = btn.getAttribute('aria-expanded') === 'true' ? 'Hide Solution' : 'Show Solution';
+      }
       btn.addEventListener('click', () => {
         const answerBox = btn.closest('.sb-q-card')?.querySelector('.sb-answer');
         const isExpanded = btn.getAttribute('aria-expanded') === 'true';
         setAnswerBoxState(answerBox, btn, !isExpanded);
-        syncToggleAllButton();
+        syncGroupButtons();
       });
     });
 
@@ -121,117 +122,28 @@ document.addEventListener('DOMContentLoaded', () => {
         stack.querySelectorAll('.sb-q-card:not(.is-hidden)').forEach((card) => {
           setAnswerBoxState(card.querySelector('.sb-answer'), card.querySelector('.sb-ans-btn'), nextState);
         });
-        syncToggleAllButton();
+        syncGroupButtons();
       });
       stack.appendChild(groupBtn);
-    });
-
-    toggleAllBtn?.addEventListener('click', () => {
-      const nextState = toggleAllBtn.getAttribute('aria-pressed') !== 'true';
-      answerButtons.forEach((btn) => {
-        const answerBox = btn.closest('.sb-q-card')?.querySelector('.sb-answer');
-        setAnswerBoxState(answerBox, btn, nextState);
-      });
-      syncToggleAllButton();
-    });
-  }
-
-  function clearHighlights(root) {
-    if (!root) return;
-    root.querySelectorAll('mark.sb-highlight').forEach((mark) => {
-      const parent = mark.parentNode;
-      if (!parent) return;
-      parent.replaceChild(document.createTextNode(mark.textContent || ''), mark);
-      parent.normalize();
-    });
-  }
-
-  function highlightTextInElement(el, term) {
-    if (!term || !el) return;
-    const lowerTerm = term.toLowerCase();
-    const walker = document.createTreeWalker(el, NodeFilter.SHOW_TEXT, {
-      acceptNode(node) {
-        if (!node.nodeValue || !node.nodeValue.trim()) return NodeFilter.FILTER_REJECT;
-        const parentEl = node.parentElement;
-        if (!parentEl || parentEl.closest('code, pre, button, mark')) return NodeFilter.FILTER_REJECT;
-        return NodeFilter.FILTER_ACCEPT;
-      }
-    });
-    const nodes = [];
-    while (walker.nextNode()) nodes.push(walker.currentNode);
-    nodes.forEach((textNode) => {
-      const text = textNode.nodeValue;
-      const lower = text.toLowerCase();
-      let idx = lower.indexOf(lowerTerm);
-      if (idx === -1) return;
-      const frag = document.createDocumentFragment();
-      let lastIdx = 0;
-      while (idx !== -1) {
-        if (idx > lastIdx) frag.appendChild(document.createTextNode(text.slice(lastIdx, idx)));
-        const mark = document.createElement('mark');
-        mark.className = 'sb-highlight';
-        mark.textContent = text.slice(idx, idx + term.length);
-        frag.appendChild(mark);
-        lastIdx = idx + term.length;
-        idx = lower.indexOf(lowerTerm, lastIdx);
-      }
-      if (lastIdx < text.length) frag.appendChild(document.createTextNode(text.slice(lastIdx)));
-      textNode.parentNode.replaceChild(frag, textNode);
     });
   }
 
   function applyFilters() {
-    const searchInput = document.getElementById('questionSearch');
-    const clearSearchBtn = document.getElementById('clearSearchBtn');
-    const emptyStateEl = document.getElementById('emptyState');
     const sections = Array.from(document.querySelectorAll('.sb-section'));
-    const allCards = Array.from(document.querySelectorAll('.sb-q-card'));
-    const query = (searchInput?.value || '').trim().toLowerCase();
-    if (clearSearchBtn) clearSearchBtn.hidden = !query;
-    allCards.forEach((card) => clearHighlights(card));
-    let visibleCards = 0;
     sections.forEach((section) => {
       const category = section.getAttribute('data-category');
       const sectionMatches = activeFilter === 'all' || category === activeFilter;
-      if (!sectionMatches) {
-        section.classList.add('is-hidden');
-        section.querySelectorAll('.sb-q-card').forEach((c) => c.classList.add('is-hidden'));
-        return;
-      }
-      const cards = Array.from(section.querySelectorAll('.sb-q-card'));
-      let sectionVisible = 0;
-      cards.forEach((card) => {
-        const searchableText = [
-          card.querySelector('.sb-q-top')?.textContent || '',
-          card.querySelector('p')?.textContent || '',
-          card.querySelector('.sb-sublist')?.textContent || '',
-          card.querySelector('.sb-answer')?.textContent || ''
-        ].join(' ').toLowerCase();
-        const show = !query || searchableText.includes(query);
-        card.classList.toggle('is-hidden', !show);
-        if (show) {
-          sectionVisible += 1;
-          visibleCards += 1;
-          if (query) {
-            highlightTextInElement(card.querySelector('p'), query);
-            highlightTextInElement(card.querySelector('.sb-sublist'), query);
-            const answerEl = card.querySelector('.sb-answer');
-            if (answerEl && !answerEl.hidden) highlightTextInElement(answerEl, query);
-          }
-        }
+      section.classList.toggle('is-hidden', !sectionMatches);
+      section.querySelectorAll('.sb-q-card').forEach((card) => {
+        card.classList.toggle('is-hidden', !sectionMatches);
       });
-      section.classList.toggle('is-hidden', sectionVisible === 0);
     });
     syncGroupButtons();
-    if (emptyStateEl) emptyStateEl.hidden = visibleCards > 0;
   }
 
-  function initFilterAndSearch() {
+  function initFilterBar() {
     const filterBar = document.querySelector('.sb-filter-bar');
     const filterChips = Array.from(document.querySelectorAll('.sb-filter-chip'));
-    const searchInput = document.getElementById('questionSearch');
-    const clearSearchBtn = document.getElementById('clearSearchBtn');
-    const clearFiltersBtn = document.getElementById('clearFiltersBtn');
 
     filterChips.forEach((chip) => {
       chip.addEventListener('click', () => {
@@ -250,39 +162,10 @@ document.addEventListener('DOMContentLoaded', () => {
       const idx = filterChips.indexOf(document.activeElement);
       if (idx === -1) return;
       e.preventDefault();
-      const nextIdx = e.key === 'ArrowRight' ? (idx + 1) % filterChips.length : (idx - 1 + filterChips.length) % filterChips.length;
+      const nextIdx = e.key === 'ArrowRight'
+        ? (idx + 1) % filterChips.length
+        : (idx - 1 + filterChips.length) % filterChips.length;
       filterChips[nextIdx].focus();
-    });
-
-    searchInput?.addEventListener('input', () => {
-      window.clearTimeout(searchDebounceTimer);
-      searchDebounceTimer = window.setTimeout(applyFilters, 150);
-    });
-
-    searchInput?.addEventListener('keydown', (e) => {
-      if (e.key === 'Escape') {
-        searchInput.value = '';
-        window.clearTimeout(searchDebounceTimer);
-        applyFilters();
-      }
-    });
-
-    clearSearchBtn?.addEventListener('click', () => {
-      if (!searchInput) return;
-      searchInput.value = '';
-      searchInput.focus();
-      applyFilters();
-    });
-
-    clearFiltersBtn?.addEventListener('click', () => {
-      activeFilter = 'all';
-      if (searchInput) searchInput.value = '';
-      filterChips.forEach((btn) => {
-        const isAll = btn.getAttribute('data-filter') === 'all';
-        btn.classList.toggle('active', isAll);
-        btn.setAttribute('aria-pressed', String(isAll));
-      });
-      applyFilters();
     });
   }
 
@@ -301,13 +184,17 @@ document.addEventListener('DOMContentLoaded', () => {
 
   function initJumpLinksObserver() {
     const links = Array.from(document.querySelectorAll('.sb-jump-link'));
-    const targets = links.map((link) => document.getElementById(link.getAttribute('data-jump-target') || '')).filter(Boolean);
+    const targets = links
+      .map((link) => document.getElementById(link.getAttribute('data-jump-target') || ''))
+      .filter(Boolean);
     if (!links.length || !targets.length || !('IntersectionObserver' in window)) return;
     const observer = new IntersectionObserver(
       (entries) => {
         entries.forEach((entry) => {
           if (!entry.isIntersecting) return;
-          links.forEach((l) => l.classList.toggle('active', l.getAttribute('data-jump-target') === entry.target.id));
+          links.forEach((l) => {
+            l.classList.toggle('active', l.getAttribute('data-jump-target') === entry.target.id);
+          });
         });
       },
       { rootMargin: '-25% 0px -60% 0px' }
@@ -351,8 +238,9 @@ document.addEventListener('DOMContentLoaded', () => {
   initMobileNav();
   initPrintMeta();
   initNumbering();
+  repositionCaseButtons();
   initAnswerToggles();
-  initFilterAndSearch();
+  initFilterBar();
   initBackToTop();
   initJumpLinksObserver();
   initPrintMenu();
