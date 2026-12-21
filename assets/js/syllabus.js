@@ -313,6 +313,12 @@ document.addEventListener('DOMContentLoaded', () => {
         closeModal();
       }
     });
+
+    document.addEventListener('keydown', (event) => {
+      if (event.key === 'Escape' && modal.classList.contains('show')) {
+        closeModal();
+      }
+    });
   }
 
   function initMobileNavigation() {
@@ -368,8 +374,8 @@ document.addEventListener('DOMContentLoaded', () => {
   function initCbtSections() {
     document.querySelectorAll('.sc-cbt-section').forEach((section) => {
       const href = section.getAttribute('data-cbt-href') || '#';
-      const highlight = section.getAttribute('data-cbt-highlight') || 'Attempt';
-      const subtext = section.getAttribute('data-cbt-text') || 'Objective Questions';
+      const highlight = 'Attempt';
+      const subtext = 'Objective Questions';
 
       if (!section.querySelector('.sc-cbt-btn')) {
         section.innerHTML = buildCbtButtonHtml(href, highlight, subtext);
