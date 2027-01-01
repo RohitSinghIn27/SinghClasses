@@ -1,37 +1,27 @@
 document.addEventListener("DOMContentLoaded", () => {
-  window.scrollTo(0, 0);
-  window.addEventListener("pageshow", () => window.scrollTo(0, 0));
-
-  // 1. IMAGE PROTECTION & SCREENSHOT DEFENSE
+  // 1. IMAGE PROTECTION (WITHOUT BLURRING ON WINDOW BLUR / TAB SWITCH)
   const toggleImgBlur = (blur) => {
     document.querySelectorAll("img").forEach((i) => i.classList.toggle("img-blur-protected", blur));
   };
 
-  // Prevent right-click context menu on images and UI (except contact details)
   document.addEventListener("contextmenu", (e) => {
     if (e.target.closest(".selectable-contact")) return;
     e.preventDefault();
   });
 
-  // Anti-Screenshot & Shortcut Protection
   document.addEventListener("keydown", (e) => {
-    // PrintScreen trigger
     if (e.key === "PrintScreen") {
       toggleImgBlur(true);
       navigator.clipboard?.writeText("");
       setTimeout(() => toggleImgBlur(false), 2500);
       return;
     }
-
-    // Common inspection, save, and print shortcuts (Ctrl/Cmd + P, S, U, I, J)
     if ((e.ctrlKey || e.metaKey) && ["p", "s", "u", "i", "j"].includes(e.key.toLowerCase())) {
       e.preventDefault();
       toggleImgBlur(true);
       setTimeout(() => toggleImgBlur(false), 2000);
       return;
     }
-
-    // Selective Copy: Allow only phone, email, or address
     if ((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === "c") {
       const sel = window.getSelection();
       const anchorNode = sel?.anchorNode;
@@ -44,7 +34,6 @@ document.addEventListener("DOMContentLoaded", () => {
     }
   });
 
-  // Windows PrintScreen keyup fallback (in case keydown is consumed by the OS)
   window.addEventListener("keyup", (e) => {
     if (e.key === "PrintScreen") {
       toggleImgBlur(true);
@@ -53,30 +42,10 @@ document.addEventListener("DOMContentLoaded", () => {
     }
   });
 
-  // Snipping Tool / OS Screen Capture Detection:
-  // Whenever Snipping Tool, Mac Grab, or an overlay steals focus, blur all images immediately
-  window.addEventListener("blur", () => {
-    toggleImgBlur(true);
-  });
-
-  // Restore image clarity immediately when user refocuses or returns to the window
-  window.addEventListener("focus", () => {
-    toggleImgBlur(false);
-  });
-  window.addEventListener("pageshow", () => {
-    toggleImgBlur(false);
-  });
-
-  // Tab hidden or window minimized
-  document.addEventListener("visibilitychange", () => {
-    toggleImgBlur(document.hidden);
-  });
-
-  // Disallow copying anything outside .selectable-contact
   document.addEventListener("copy", (e) => {
     const sel = window.getSelection();
     const anchorNode = sel?.anchorNode;
-    const parent = anchorNode?.nodeType === Node.TEXT_NODE ? anchorNode?.parentElement : anchorNode;
+    const parent = anchorNode?.nodeType === Node.TEXT_NODE ? anchorNode.parentElement : anchorNode;
     if (!parent?.closest(".selectable-contact")) {
       e.preventDefault();
       toggleImgBlur(true);
@@ -84,51 +53,40 @@ document.addEventListener("DOMContentLoaded", () => {
     }
   });
 
-  // 2. CURSOR SPARKLE TRAIL
-  (function initCursorSparkles() {
-    if (window.matchMedia("(pointer: coarse), (prefers-reduced-motion: reduce)").matches) return;
-    const canvas = document.createElement("canvas");
-    canvas.style.cssText = "position:fixed;top:0;left:0;width:100vw;height:100vh;pointer-events:none;z-index:99999;";
-    document.body.appendChild(canvas);
-    const ctx = canvas.getContext("2d");
-    let w = (canvas.width = window.innerWidth), h = (canvas.height = window.innerHeight), lastX = 0, lastY = 0, isRunning = false;
-    window.addEventListener("resize", () => { w = canvas.width = window.innerWidth; h = canvas.height = window.innerHeight; });
+  // 2. TOAST HELPER + COPY EMAIL ACTION
+  let toastTimer = null;
+  const showToast = (msg) => {
+    const toast = document.getElementById("scToast");
+    if (!toast) return;
+    toast.textContent = msg;
+    toast.classList.add("show");
+    clearTimeout(toastTimer);
+    toastTimer = setTimeout(() => toast.classList.remove("show"), 2400);
+  };
 
-    const particles = [], colors = ["#0F1E3D", "#1E3A8A", "#F59E0B", "#DC2626", "#FFFFFF"];
-    window.addEventListener("mousemove", (e) => {
-      if (Math.hypot(e.clientX - lastX, e.clientY - lastY) > 6) {
-        for (let i = 0; i < (Math.random() < 0.4 ? 2 : 1); i++) {
-          particles.push({
-            x: e.clientX + (Math.random() - 0.5) * 8, y: e.clientY + (Math.random() - 0.5) * 8,
-            vx: (Math.random() - 0.5) * 0.8, vy: (Math.random() - 0.5) * 0.8 - 0.3,
-            size: Math.random() * 2.2 + 1, color: colors[Math.floor(Math.random() * colors.length)],
-            alpha: 1, decay: Math.random() * 0.02 + 0.015, rotation: Math.random() * Math.PI, vRot: (Math.random() - 0.5) * 0.1
-          });
+  const copyBtn = document.getElementById("copyEmailBtn");
+  if (copyBtn) {
+    copyBtn.addEventListener("click", async () => {
+      const email = copyBtn.dataset.email || "beyondsyntaxcode@gmail.com";
+      try {
+        if (navigator.clipboard?.writeText) {
+          await navigator.clipboard.writeText(email);
+        } else {
+          const ta = document.createElement("textarea");
+          ta.value = email;
+          ta.style.position = "fixed";
+          ta.style.opacity = "0";
+          document.body.appendChild(ta);
+          ta.select();
+          document.execCommand("copy");
+          ta.remove();
         }
-        lastX = e.clientX; lastY = e.clientY;
-        if (!isRunning) { isRunning = true; requestAnimationFrame(animate); }
+        showToast(`Copied ${email}`);
+      } catch {
+        showToast("Unable to copy automatically");
       }
     });
-
-    function animate() {
-      if (!particles.length) { ctx.clearRect(0, 0, w, h); isRunning = false; return; }
-      ctx.clearRect(0, 0, w, h);
-      for (let i = particles.length - 1; i >= 0; i--) {
-        const p = particles[i];
-        p.x += p.vx; p.y += p.vy; p.alpha -= p.decay; p.rotation += p.vRot;
-        if (p.alpha <= 0) { particles.splice(i, 1); continue; }
-        ctx.save(); ctx.translate(p.x, p.y); ctx.rotate(p.rotation);
-        ctx.globalAlpha = p.alpha; ctx.fillStyle = ctx.shadowColor = p.color; ctx.shadowBlur = 6;
-        ctx.beginPath();
-        for (let j = 0; j < 4; j++) {
-          ctx.lineTo(Math.cos((j * Math.PI) / 2) * p.size, Math.sin((j * Math.PI) / 2) * p.size);
-          ctx.quadraticCurveTo(0, 0, Math.cos(((j + 1) * Math.PI) / 2) * p.size * 0.3, Math.sin(((j + 1) * Math.PI) / 2) * p.size * 0.3);
-        }
-        ctx.closePath(); ctx.fill(); ctx.restore();
-      }
-      requestAnimationFrame(animate);
-    }
-  })();
+  }
 
   // 3. NAVIGATION & HAMBURGER MENU
   const hamburger = document.getElementById("hamburgerToggle"), navMenu = document.getElementById("nav-menu");
@@ -147,7 +105,7 @@ document.addEventListener("DOMContentLoaded", () => {
   const yr = document.getElementById("current-year");
   if (yr) yr.textContent = new Date().getFullYear();
 
-  // 5. FABRIC CANVAS BACKGROUND
+  // 5. FABRIC CANVAS BACKGROUND (EXCLUDES TESTIMONIALS GRID TO AVOID DOUBLE-LAYER NOISE)
   const initDynamicFabric = (sel) => {
     if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
     const el = document.querySelector(sel);
@@ -175,7 +133,7 @@ document.addEventListener("DOMContentLoaded", () => {
         for (let j = i + 1; j < dots.length; j++) {
           if ((dots[i].x - dots[j].x) ** 2 + (dots[i].y - dots[j].y) ** 2 < 6400) {
             ctx.beginPath(); ctx.moveTo(dots[i].x, dots[i].y); ctx.lineTo(dots[j].x, dots[j].y);
-            ctx.strokeStyle = "rgba(15, 30, 61, 0.08)"; ctx.lineWidth = 0.8; ctx.stroke();
+            ctx.strokeStyle = "rgba(11, 27, 77, 0.08)"; ctx.lineWidth = 0.8; ctx.stroke();
           }
         }
       }
@@ -184,11 +142,11 @@ document.addEventListener("DOMContentLoaded", () => {
         if (p.x < 0 || p.x > w) p.vx *= -1;
         if (p.y < 0 || p.y > h) p.vy *= -1;
         const dist = (cur.x - p.x) ** 2 + (cur.y - p.y) ** 2;
-        let size = p.r, color = "rgba(30, 58, 138, 0.25)";
+        let size = p.r, color = "rgba(35, 54, 181, 0.25)";
         if (dist < 16900) {
-          size += (1 - Math.sqrt(dist) / 130) * 3; color = "rgba(220, 38, 38, 0.85)";
+          size += (1 - Math.sqrt(dist) / 130) * 3; color = "rgba(35, 54, 181, 0.8)";
           ctx.beginPath(); ctx.moveTo(p.x, p.y); ctx.lineTo(cur.x, cur.y);
-          ctx.strokeStyle = "rgba(245, 158, 11, 0.35)"; ctx.lineWidth = 1.1; ctx.stroke();
+          ctx.strokeStyle = "rgba(244, 194, 13, 0.4)"; ctx.lineWidth = 1.1; ctx.stroke();
         }
         ctx.beginPath(); ctx.arc(p.x, p.y, size, 0, Math.PI * 2); ctx.fillStyle = color; ctx.fill();
       });
@@ -201,7 +159,7 @@ document.addEventListener("DOMContentLoaded", () => {
       if (active) animId = requestAnimationFrame(loop);
     }, { threshold: 0.05 }).observe(el);
   };
-  [".mentorship-courses-section", ".playlists-section", ".results-section", ".testimonials-page-wrapper"].forEach(initDynamicFabric);
+  [".mentorship-courses-section", ".playlists-section", ".results-section"].forEach(initDynamicFabric);
 });
 
 // Multi-Key Prop Extractor
@@ -219,6 +177,17 @@ const extractProp = (obj, ...props) => {
     }
   }
   return "";
+};
+
+// Normalize Subject Abbreviations to Full Names
+const expandSubjectName = (subject) => {
+  const raw = String(subject || "").trim();
+  if (!raw) return "";
+  const key = raw.toLowerCase().replace(/[\s._-]/g, "");
+  if (key === "cs" || key === "compsci") return "Computer Science";
+  if (key === "ip" || key === "infoprac") return "Informatics Practices";
+  if (key === "ai" || key === "artificialintel") return "Artificial Intelligence";
+  return raw;
 };
 
 // LocalStorage Cache Manager
@@ -240,17 +209,256 @@ const GAS_CACHE = {
   }
 };
 
-// 6. CBSE RESULT WIDGET
+// 6. CBSE RESULT WIDGET (2-CARD SHOWCASE + COUNTER & PROGRESS BAR)
 (function initCBSEWidget() {
   const API_URL = "https://script.google.com/macros/s/AKfycbzuLWc_ECzT-aTvGZDYjH--_YEGgwxXYqb3Y02JTLXRBgqsrktFoqi8VeW7VpbXF_Gh9g/exec";
-  const CACHE_KEY = "sc_cbse_results_v6";
+  const CACHE_KEY = "sc_cbse_results_v13";
+  const TOTAL_SLOTS = 2;
 
-  let activeTimer = null;
+  let records = [], cursor = 0, hovered = [], timer = null, isTransitioning = false;
+
+  const modeOfflineSvg = `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 21h18M4 10h16M12 2l8 5H4l8-5zM6 10v11M10 10v11M14 10v11M18 10v11"/></svg>`;
+  const modeOnlineSvg = `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="12" rx="2"/><line x1="2" y1="20" x2="22" y2="20"/></svg>`;
+
+  function getCardFallDelay(record, slotIndex) {
+    const rawStamp = extractProp(record, "Timestamp", "Time", "Date", "RollNumber", "RollNo");
+    let hash = 0;
+    for (let i = 0; i < rawStamp.length; i++) {
+      hash = (hash * 31 + rawStamp.charCodeAt(i)) % 1000;
+    }
+    const jitter = rawStamp ? (hash % 3) * 35 : 0;
+    return slotIndex * 90 + jitter;
+  }
+
+  function animateScoreNumbers(container) {
+    const prefersReduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    container.querySelectorAll(".score-num[data-target]").forEach((el) => {
+      const target = Math.max(0, Math.min(100, parseInt(el.dataset.target, 10) || 0));
+      if (prefersReduced || target === 0) {
+        el.textContent = String(target);
+        return;
+      }
+      if (el._counterRaf) cancelAnimationFrame(el._counterRaf);
+      const duration = 600;
+      const startTime = performance.now();
+      el.textContent = "0";
+
+      const tick = (now) => {
+        const progress = Math.min((now - startTime) / duration, 1);
+        const eased = 1 - Math.pow(1 - progress, 3);
+        el.textContent = String(Math.round(eased * target));
+        if (progress < 1) {
+          el._counterRaf = requestAnimationFrame(tick);
+        } else {
+          el.textContent = String(target);
+          el._counterRaf = null;
+        }
+      };
+      el._counterRaf = requestAnimationFrame(tick);
+    });
+  }
+
+  function triggerCardFall(card, delayMs = 0, durationMs = 650) {
+    if (!card) return;
+    card.classList.remove("fall-animate");
+    void card.offsetWidth;
+    card.style.setProperty("--fall-delay", `${delayMs}ms`);
+    card.style.setProperty("--fall-duration", `${durationMs}ms`);
+    card.classList.add("fall-animate");
+    setTimeout(() => {
+      card.classList.remove("fall-animate");
+      card.style.removeProperty("--fall-delay");
+      card.style.removeProperty("--fall-duration");
+    }, durationMs + delayMs + 120);
+  }
+
+  function bindTestimonialExpand(card) {
+    const unit = card.querySelector(".testimonial-unit");
+    if (!unit) return;
+    const toggleExpand = (e) => {
+      e.stopPropagation();
+      const expanded = unit.classList.toggle("expanded");
+      unit.setAttribute("aria-expanded", String(expanded));
+    };
+    unit.addEventListener("click", toggleExpand);
+    unit.addEventListener("keydown", (e) => {
+      if (e.key === "Enter" || e.key === " ") {
+        e.preventDefault();
+        toggleExpand(e);
+      }
+    });
+  }
+
+  function buildStudentCardHtml(s) {
+    const name = extractProp(s, "Name", "StudentName", "CandidateName", "Student");
+    const marks = Math.max(0, Math.min(100, parseInt(extractProp(s, "Marks", "Score"), 10) || 0));
+    const isOnline = extractProp(s, "Mode").toLowerCase() === "online";
+    const rawPic = extractProp(s, "CandidatePicture", "Picture", "Image").replace(/['"“”\n\r]/g, "");
+    const tname = extractProp(s, "Tname") || name.split(" ").filter(Boolean).map((n) => n[0]).join("").slice(0, 2).toUpperCase() || "SC";
+    const svgFallback = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 120 120"><rect width="120" height="120" rx="60" fill="#0B1B4D"/><text x="50%" y="54%" dominant-baseline="middle" text-anchor="middle" fill="#ffffff" font-family="sans-serif" font-size="42" font-weight="700">${tname}</text></svg>`;
+    const fallbackPlaceholder = `data:image/svg+xml;base64,${btoa(unescape(encodeURIComponent(svgFallback)))}`;
+    const img = rawPic.includes("assets/") || rawPic.startsWith("http") ? rawPic : fallbackPlaceholder;
+    const test = extractProp(s, "Testimonial", "Review");
+    const roll = extractProp(s, "RollNumber", "RollNo");
+    const subject = expandSubjectName(extractProp(s, "Subject", "Course"));
+    const school = extractProp(s, "School");
+    const color = marks >= 90 ? "#2336B5" : marks >= 80 ? "#DC2626" : marks >= 70 ? "#D9AA08" : "#0B1B4D";
+    const grade = marks >= 90 ? "A+ Grade" : marks >= 80 ? "A Grade" : marks >= 70 ? "B+ Grade" : "B Grade";
+
+    return `
+      <div class="main-content">
+        <div class="profile-card">
+          <div class="avatar-wrap"><img src="${img}" alt="${name}" class="avatar-img" loading="lazy" decoding="async" referrerpolicy="no-referrer" onerror="this.onerror=null;this.src='${fallbackPlaceholder}';"></div>
+          <h3 class="profile-name" title="${name}">${name}</h3>
+        </div>
+        <div class="right-col">
+          <div class="score-card">
+            <div class="donut-chart" style="background:conic-gradient(${color} 0% ${marks}%, var(--border-color) ${marks}% 100%);">
+              <div class="donut-inner"><span class="score-num" data-target="${marks}" style="color:${color};">0</span></div>
+            </div>
+            <div class="score-details">
+              <div class="score-top-row">
+                <div class="score-title">Marks / 100</div>
+                <div class="mode-badge-top ${isOnline ? "is-online" : ""}">
+                  ${isOnline ? modeOnlineSvg : modeOfflineSvg}
+                  <span>${isOnline ? "Online" : "Offline"}</span>
+                </div>
+              </div>
+              <div class="score-grade">${grade}</div>
+              <div class="progress-track"><div class="progress-fill" style="width:${marks}%;background-color:${color};"></div></div>
+            </div>
+          </div>
+          <div class="stats-grid">
+            <div class="stat-box">
+              <div class="icon-box icon-navy"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="5" y="3" width="14" height="18" rx="3"></rect><circle cx="12" cy="10" r="2"></circle><line x1="9" y1="15" x2="15" y2="15"></line></svg></div>
+              <div class="stat-details"><div class="stat-title">Roll Number</div><div class="stat-val" title="${roll}">${roll}</div></div>
+            </div>
+            <div class="stat-box">
+              <div class="icon-box icon-red"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="4" width="20" height="13" rx="2"></rect><path d="M8 21h8M12 17v4"></path></svg></div>
+              <div class="stat-details"><div class="stat-title">Subject</div><div class="stat-val" title="${subject}">${subject}</div></div>
+            </div>
+            <div class="stat-box">
+              <div class="icon-box icon-yellow"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 21h18"></path><path d="M5 21V5a2 2 0 0 1 2-2h7a2 2 0 0 1 2 2v16"></path><path d="M16 10h3a2 2 0 0 1 2 2v9"></path><path d="M8 7h4"></path><path d="M8 11h4"></path><path d="M8 15h4"></path><path d="M8 19h4"></path></svg></div>
+              <div class="stat-details"><div class="stat-title">School</div><div class="stat-val" title="${school}">${school}</div></div>
+            </div>
+          </div>
+        </div>
+      </div>
+      ${test ? `<div class="testimonial-unit" role="button" tabindex="0" aria-expanded="false" title="Click to view full message"><div class="test-content"><div class="test-avatar">${tname}</div><div class="test-body-wrap"><div class="quote-mark">“</div><p class="test-text">${test}</p><div class="quote-mark">”</div></div></div></div>` : ""}`;
+  }
+
+  function updateProgressControls() {
+    const controlsBar = document.getElementById("cbseAlbumControls");
+    const counterEl = document.getElementById("cbseCounter");
+    const barEl = document.getElementById("cbseProgressBar");
+    const fillEl = document.getElementById("cbseProgressFill");
+    if (!controlsBar || !counterEl || !barEl || !fillEl) return;
+
+    const total = records.length;
+    if (total <= TOTAL_SLOTS) {
+      controlsBar.style.display = "none";
+      return;
+    }
+
+    controlsBar.style.display = "flex";
+    const startIdx = cursor + 1;
+    const secondIdx = ((cursor + 1) % total) + 1;
+    const label = total === TOTAL_SLOTS ? `${startIdx}–${secondIdx} of ${total}` : `${startIdx}–${secondIdx} of ${total}`;
+    counterEl.textContent = label;
+
+    const pct = Math.round(((cursor + 1) / total) * 100);
+    fillEl.style.width = `${pct}%`;
+    barEl.setAttribute("aria-valuenow", String(pct));
+  }
+
+  function renderResultGrid(animateFall = true) {
+    const track = document.getElementById("cbseSliderTrack");
+    if (!track) return;
+
+    if (!records.length) {
+      track.innerHTML = `<div class="loading-container"><div class="loading-text" style="color:var(--red-cta);">No result records found.</div></div>`;
+      updateProgressControls();
+      return;
+    }
+
+    const gridEl = document.createElement("div");
+    gridEl.className = "slide-pair-grid";
+    hovered = [];
+
+    const count = Math.min(TOTAL_SLOTS, records.length);
+    for (let i = 0; i < count; i++) {
+      const item = records[(cursor + i) % records.length];
+      hovered.push(false);
+      const card = document.createElement("article");
+      card.className = "report-card";
+      card.id = `result-slot-${i}`;
+      card.innerHTML = buildStudentCardHtml(item);
+      card.onmouseenter = () => (hovered[i] = true);
+      card.onmouseleave = () => (hovered[i] = false);
+      bindTestimonialExpand(card);
+      gridEl.appendChild(card);
+      if (animateFall) triggerCardFall(card, getCardFallDelay(item, i));
+    }
+
+    track.style.transform = "none";
+    track.innerHTML = "";
+    track.appendChild(gridEl);
+    animateScoreNumbers(gridEl);
+    updateProgressControls();
+  }
+
+  function slideAlbumTo(targetCursor, direction = "left") {
+    const track = document.getElementById("cbseSliderTrack");
+    if (!records.length || isTransitioning || !track) return;
+
+    isTransitioning = true;
+    const shiftClass = direction === "right" ? "album-shift-right" : "album-shift-left";
+    track.classList.add(shiftClass);
+
+    setTimeout(() => {
+      cursor = ((targetCursor % records.length) + records.length) % records.length;
+      renderResultGrid(true);
+      track.classList.remove("album-shift-left", "album-shift-right");
+      track.querySelectorAll(".report-card").forEach((card) => {
+        card.classList.remove("shimmer-active");
+        void card.offsetWidth;
+        card.classList.add("shimmer-active");
+        setTimeout(() => card.classList.remove("shimmer-active"), 900);
+      });
+      isTransitioning = false;
+    }, 340);
+  }
+
+  function shiftAlbumBy(delta) {
+    if (records.length <= TOTAL_SLOTS) return;
+    slideAlbumTo(cursor + delta, delta >= 0 ? "left" : "right");
+  }
+
+  function restartAutoTimer() {
+    clearInterval(timer);
+    if (records.length > TOTAL_SLOTS) {
+      timer = setInterval(() => {
+        if (!hovered.some(Boolean)) shiftAlbumBy(1);
+      }, 9000);
+    }
+  }
+
+  function setupResults(data) {
+    const filtered = data.filter((s) => extractProp(s, "Name", "StudentName", "CandidateName", "Student"));
+    if (!filtered.length) return;
+    records = filtered;
+    cursor = 0;
+    renderResultGrid(true);
+    restartAutoTimer();
+  }
+
+  const prevBtn = document.getElementById("cbsePrevBtn");
+  const nextBtn = document.getElementById("cbseNextBtn");
+  if (prevBtn) prevBtn.addEventListener("click", () => { shiftAlbumBy(-1); restartAutoTimer(); });
+  if (nextBtn) nextBtn.addEventListener("click", () => { shiftAlbumBy(1); restartAutoTimer(); });
 
   const cached = GAS_CACHE.get(CACHE_KEY);
-  if (cached && Array.isArray(cached) && cached.length) {
-    buildSlides(cached);
-  }
+  if (cached && Array.isArray(cached) && cached.length) setupResults(cached);
 
   async function fetchData() {
     const track = document.getElementById("cbseSliderTrack");
@@ -259,18 +467,14 @@ const GAS_CACHE = {
       const fetchUrl = `${API_URL}${API_URL.includes("?") ? "&" : "?"}_nocache=${Date.now()}`;
       const res = await fetch(fetchUrl, { redirect: "follow" });
       const json = await res.json();
-      
       let list = [];
-      if (Array.isArray(json)) {
-        list = json;
-      } else if (json && typeof json === "object") {
-        list = json.data || json.records || json.results || json.result || Object.values(json);
-      }
+      if (Array.isArray(json)) list = json;
+      else if (json && typeof json === "object") list = json.data || json.records || json.results || json.result || Object.values(json);
 
       if (Array.isArray(list) && list.length) {
         if (!cached || JSON.stringify(list) !== JSON.stringify(cached)) {
           GAS_CACHE.set(CACHE_KEY, list);
-          buildSlides(list);
+          setupResults(list);
         }
       } else if (!cached) {
         track.innerHTML = `<div class="loading-container"><div class="loading-text" style="color:var(--red-cta);">No result records found.</div></div>`;
@@ -282,153 +486,10 @@ const GAS_CACHE = {
     }
   }
 
-  function buildSlides(data) {
-    const track = document.getElementById("cbseSliderTrack");
-    if (!track) return;
-
-    const records = data.filter((s) => extractProp(s, "Name", "StudentName", "CandidateName", "Student"));
-    if (!records.length) return;
-
-    const offlineSvg = `<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 21h18M4 10h16M12 2l8 5H4l8-5zM6 10v11M10 10v11M14 10v11M18 10v11"/></svg>`;
-    const onlineSvg = `<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="12" rx="2"/><line x1="2" y1="20" x2="22" y2="20"/></svg>`;
-    const miniOfflineSvg = `<svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 21h18M4 10h16M12 2l8 5H4l8-5zM6 10v11M10 10v11M14 10v11M18 10v11"/></svg>`;
-    const miniOnlineSvg = `<svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="12" rx="2"/><line x1="2" y1="20" x2="22" y2="20"/></svg>`;
-
-    track.style.transform = "translateX(0%)";
-    track.innerHTML = records.map((s, idx) => {
-      const name = extractProp(s, "Name", "StudentName", "CandidateName", "Student");
-      const marks = parseInt(extractProp(s, "Marks", "Score"), 10) || 0;
-      const isOnline = extractProp(s, "Mode").toLowerCase() === "online";
-      const rawPic = extractProp(s, "CandidatePicture", "Picture", "Image").replace(/['"“”\n\r]/g, "");
-      const tname = extractProp(s, "Tname") || name.split(" ").filter(Boolean).map(n => n[0]).join("").slice(0, 2).toUpperCase() || "SC";
-      
-      const svgFallback = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 120 120"><rect width="120" height="120" rx="60" fill="#0F1E3D"/><text x="50%" y="54%" dominant-baseline="middle" text-anchor="middle" fill="#ffffff" font-family="sans-serif" font-size="42" font-weight="700">${tname}</text></svg>`;
-      const fallbackPlaceholder = `data:image/svg+xml;base64,${btoa(unescape(encodeURIComponent(svgFallback)))}`;
-      const img = rawPic.includes("assets/") || rawPic.startsWith("http") ? rawPic : fallbackPlaceholder;
-      const test = extractProp(s, "Testimonial", "Review");
-      const batch = extractProp(s, "Batch", "Session");
-
-      return `
-        <div class="slide-wrapper ${idx === 0 ? "active" : ""}">
-          <div class="report-card">
-            <div class="main-content">
-              <div class="profile-card">
-                <div class="avatar-wrap"><img src="${img}" alt="${name}" class="avatar-img" referrerpolicy="no-referrer" onerror="this.onerror=null;this.src='${fallbackPlaceholder}';"></div>
-                <h3 class="profile-name">${name}</h3>
-                ${batch ? `<div class="profile-pill">${batch}</div>` : ""}
-              </div>
-              <div class="right-col">
-                <div class="stats-grid">
-                  <div class="stat-box">
-                    <div class="icon-box icon-navy">
-                      <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="5" y="3" width="14" height="18" rx="3"></rect><circle cx="12" cy="10" r="2"></circle><line x1="9" y1="15" x2="15" y2="15"></line></svg>
-                    </div>
-                    <div class="stat-details"><div class="stat-title">Roll Number</div><div class="stat-val">${extractProp(s, "RollNumber", "RollNo")}</div></div>
-                  </div>
-                  <div class="stat-box">
-                    <div class="icon-box icon-red">
-                      <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="4" width="20" height="13" rx="2"></rect><path d="M8 21h8M12 17v4"></path></svg>
-                    </div>
-                    <div class="stat-details"><div class="stat-title">Subject</div><div class="stat-val">${extractProp(s, "Subject", "Course")}</div></div>
-                  </div>
-
-                  <div class="stat-box">
-                    <div class="icon-box icon-yellow">
-                      <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-                        <path d="M3 21h18"></path>
-                        <path d="M5 21V5a2 2 0 0 1 2-2h7a2 2 0 0 1 2 2v16"></path>
-                        <path d="M16 10h3a2 2 0 0 1 2 2v9"></path>
-                        <path d="M8 7h4"></path>
-                        <path d="M8 11h4"></path>
-                        <path d="M8 15h4"></path>
-                        <path d="M8 19h4"></path>
-                      </svg>
-                    </div>
-                    <div class="stat-details"><div class="stat-title">School</div><div class="stat-val" title="${extractProp(s, "School")}">${extractProp(s, "School")}</div></div>
-                  </div>
-
-                  <div class="stat-box">
-                    <div class="icon-box icon-navy">
-                      ${isOnline ? onlineSvg : offlineSvg}
-                    </div>
-                    <div class="stat-details">
-                      <div class="stat-title">Mode</div>
-                      <div class="mode-toggles">
-                        <span class="${isOnline ? "mode-inactive" : "mode-active"}">${miniOfflineSvg} Offline</span>
-                        <span class="${isOnline ? "mode-active" : "mode-inactive"}">${miniOnlineSvg} Online</span>
-                      </div>
-                    </div>
-                  </div>
-                </div>
-                <div class="score-card">
-                  <div class="donut-chart" data-score="${marks}"><div class="donut-inner"><span class="score-num">${marks}</span></div></div>
-                  <div class="score-details"><div class="score-title">Marks Obtained out of 100</div><div class="score-grade"></div><div class="progress-track"><div class="progress-fill"></div></div></div>
-                </div>
-              </div>
-            </div>
-            ${test ? `<div class="testimonial-unit"><div class="test-content"><div class="test-avatar">${tname}</div><div class="test-body-wrap"><div class="quote-mark">"</div><p class="test-text">${test}</p><div class="quote-mark">"</div></div></div></div>` : ""}
-          </div>
-        </div>`;
-    }).join("");
-
-    setTimeout(() => {
-      document.querySelectorAll("#cbse-results-widget .slide-wrapper").forEach((wrap) => {
-        const donut = wrap.querySelector(".donut-chart");
-        if (!donut) return;
-        const marks = Math.max(0, Math.min(100, parseInt(donut.dataset.score, 10) || 0));
-        const color = marks >= 90 ? "#1E3A8A" : marks >= 80 ? "#DC2626" : marks >= 70 ? "#F59E0B" : "#0F1E3D";
-        donut.style.background = `conic-gradient(${color} 0% ${marks}%, var(--border-color) ${marks}% 100%)`;
-        wrap.querySelector(".score-num").style.color = color;
-        wrap.querySelector(".score-grade").innerText = marks >= 90 ? "A+ Grade" : marks >= 80 ? "A Grade" : marks >= 70 ? "B+ Grade" : "B Grade";
-        const fill = wrap.querySelector(".progress-fill");
-        fill.style.width = `${marks}%`; fill.style.backgroundColor = color;
-      });
-
-      const slides = document.querySelectorAll("#cbse-results-widget .slide-wrapper");
-      const ctrl = document.getElementById("cbseDotsContainer");
-      if (!ctrl) return;
-      
-      clearInterval(activeTimer);
-      if (slides.length <= 1) {
-        ctrl.innerHTML = "";
-        return;
-      }
-
-      ctrl.innerHTML = `
-        <button class="slider-arrow prev-arrow" aria-label="Previous"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="15 18 9 12 15 6"></polyline></svg></button>
-        <div class="slider-dots-line-wrapper">
-          <div class="slider-dots-line"></div>
-          <div class="slider-dots-inner">${Array.from(slides).map((_, i) => `<div class="slider-dot ${i === 0 ? "active" : ""}"></div>`).join("")}</div>
-        </div>
-        <button class="slider-arrow next-arrow" aria-label="Next"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="9 18 15 12 9 6"></polyline></svg></button>`;
-
-      let curr = 0;
-      const dots = ctrl.querySelectorAll(".slider-dot");
-      const goTo = (idx) => {
-        curr = (idx + slides.length) % slides.length;
-        track.style.transform = `translateX(-${curr * 100}%)`;
-        slides.forEach((s, i) => s.classList.toggle("active", i === curr));
-        dots.forEach((d, i) => d.classList.toggle("active", i === curr));
-      };
-      const restart = () => { 
-        clearInterval(activeTimer); 
-        activeTimer = setInterval(() => goTo(curr + 1), 6000); 
-      };
-
-      ctrl.querySelector(".prev-arrow").onclick = () => { goTo(curr - 1); restart(); };
-      ctrl.querySelector(".next-arrow").onclick = () => { goTo(curr + 1); restart(); };
-      dots.forEach((d, i) => (d.onclick = () => { goTo(i); restart(); }));
-      restart();
-    }, 60);
-  }
-
   const resultsEl = document.querySelector(".results-section");
   if (resultsEl && "IntersectionObserver" in window) {
     const obs = new IntersectionObserver(([entry]) => {
-      if (entry.isIntersecting) {
-        fetchData();
-        obs.disconnect();
-      }
+      if (entry.isIntersecting) { fetchData(); obs.disconnect(); }
     }, { rootMargin: "300px 0px" });
     obs.observe(resultsEl);
   } else {
@@ -439,9 +500,9 @@ const GAS_CACHE = {
 // 7. TESTIMONIALS MODULE
 (function initTestimonialsModule() {
   const API_URL = "https://script.google.com/macros/s/AKfycbzReACnRQ6liOLCFUCKESRhjTBgTalEWI2TKc_Xm6DIKMLoKGgfVNTH9tEoQz9eIjG7Kg/exec";
-  const CACHE_KEY = "sc_testimonials_cache_v2";
+  const CACHE_KEY = "sc_testimonials_cache_v3";
   const TOTAL_SLOTS = 6;
-  const COLORS = ["#0F1E3D", "#DC2626", "#F59E0B", "#1E3A8A", "#B91C1C", "#D97706", "#2563EB", "#991B1B"];
+  const COLORS = ["#0B1B4D", "#2336B5", "#B88B04", "#DC2626", "#132666", "#2F46D8", "#D9AA08", "#B91C1C"];
 
   let grid, pool = [], rawData = [], activeSlots = [], hovered = [], timer = null, hist = [];
 
@@ -493,8 +554,11 @@ const GAS_CACHE = {
       const item = pool[i], color = COLORS[i % COLORS.length];
       activeSlots.push(item);
       const card = document.createElement("article");
-      card.className = "t-card"; card.id = `review-slot-${i}`; card.setAttribute("tabindex", "0"); card.innerHTML = cardHtml(item, color);
-      const toggle = () => card.classList.toggle("expanded");
+      card.className = "t-card"; card.id = `review-slot-${i}`; card.setAttribute("role", "button"); card.setAttribute("tabindex", "0"); card.setAttribute("aria-expanded", "false"); card.innerHTML = cardHtml(item, color);
+      const toggle = () => {
+        const expanded = card.classList.toggle("expanded");
+        card.setAttribute("aria-expanded", String(expanded));
+      };
       card.onclick = toggle;
       card.onkeydown = (e) => ["Enter", " "].includes(e.key) && (e.preventDefault(), toggle());
       card.onmouseenter = () => (hovered[i] = true);
@@ -507,7 +571,7 @@ const GAS_CACHE = {
     if (pool.length <= activeSlots.length) return;
     const candidates = activeSlots.map((_, i) => i).filter((i) => {
       const el = document.getElementById(`review-slot-${i}`);
-      return el && !hovered[i] && !el.classList.contains("expanded") && !hist.includes(i);
+      return el && !hovered[i] && el !== document.activeElement && !el.contains(document.activeElement) && !el.classList.contains("expanded") && !hist.includes(i);
     });
     const idx = (candidates.length ? candidates : activeSlots.map((_, i) => i))[Math.floor(Math.random() * (candidates.length || activeSlots.length))];
     hist.push(idx); if (hist.length > 3) hist.shift();
@@ -517,9 +581,10 @@ const GAS_CACHE = {
     const next = available[Math.floor(Math.random() * available.length)], card = document.getElementById(`review-slot-${idx}`);
     if (!card) return;
 
-    card.style.opacity = "0"; card.style.transform = "scale(0.97) translateY(2px)";
+    card.style.opacity = "0.4"; card.style.transform = "scale(0.99) translateY(1px)";
     setTimeout(() => {
       activeSlots[idx] = next; card.innerHTML = cardHtml(next, COLORS[idx % COLORS.length]);
+      card.setAttribute("aria-expanded", "false");
       card.style.opacity = "1"; card.style.transform = "scale(1) translateY(0)";
       card.classList.remove("shimmer-active"); void card.offsetWidth; card.classList.add("shimmer-active");
       setTimeout(() => card.classList.remove("shimmer-active"), 900);
@@ -530,7 +595,7 @@ const GAS_CACHE = {
     pool = (cat === "all" ? [...rawData] : rawData.filter((r) => r.category === cat)).sort(() => Math.random() - 0.5);
     hist = []; renderGrid();
     clearInterval(timer);
-    if (pool.length > TOTAL_SLOTS) timer = setInterval(rotateSingle, 4500);
+    if (pool.length > TOTAL_SLOTS) timer = setInterval(rotateSingle, 8500);
   }
 
   function parseReviews(list) {
@@ -546,18 +611,19 @@ const GAS_CACHE = {
 
   window.handleSheetReviews = (json) => {
     const list = Array.isArray(json) ? json : json?.data || [];
-    if (list.length) {
-      GAS_CACHE.set(CACHE_KEY, list);
-      rawData = parseReviews(list);
-      setFilter("all");
-    }
+    if (list.length) { GAS_CACHE.set(CACHE_KEY, list); rawData = parseReviews(list); setFilter("all"); }
   };
 
   grid = document.getElementById("reviewsGrid");
   document.querySelectorAll(".testimonials-tab").forEach((tab) => {
     tab.onclick = () => {
-      document.querySelectorAll(".testimonials-tab").forEach((t) => t.classList.remove("active"));
-      tab.classList.add("active"); setFilter(tab.dataset.filter);
+      document.querySelectorAll(".testimonials-tab").forEach((t) => {
+        t.classList.remove("active");
+        t.setAttribute("aria-selected", "false");
+      });
+      tab.classList.add("active");
+      tab.setAttribute("aria-selected", "true");
+      setFilter(tab.dataset.filter);
     };
   });
 
@@ -579,10 +645,7 @@ const GAS_CACHE = {
   const testSec = document.querySelector(".testimonials-page-wrapper");
   if (testSec && "IntersectionObserver" in window) {
     const obs = new IntersectionObserver(([entry]) => {
-      if (entry.isIntersecting) {
-        fetchLiveReviews();
-        obs.disconnect();
-      }
+      if (entry.isIntersecting) { fetchLiveReviews(); obs.disconnect(); }
     }, { rootMargin: "300px 0px" });
     obs.observe(testSec);
   } else {
