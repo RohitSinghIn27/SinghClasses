@@ -94,6 +94,16 @@ button { border: none; background: none; font-family: inherit; cursor: pointer; 
 .sc-sub-btn { background: var(--ruby-leaf); color: #ffffff; padding: 7px 16px; border-radius: 8px; font-weight: 700; font-size: 0.74rem; display: inline-flex; align-items: center; gap: 7px; transition: var(--transition-smooth); box-shadow: 0 3px 10px rgba(181, 46, 71, 0.35); white-space: nowrap; }
 .sc-sub-btn:hover { background: var(--ruby-leaf-hover); transform: translateY(-1px); box-shadow: 0 5px 14px rgba(181, 46, 71, 0.45); }
 .site-footer { margin-top: 0 !important; }
+
+/* Keep header on a single line across 921px–1180px (including 110% zoom) */
+@media (max-width: 1180px) and (min-width: 921px) {
+  .site-header .header-container { flex-wrap: nowrap; gap: 10px; padding: 10px 14px; }
+  .site-header .header-brand-group { padding: 4px 9px; }
+  .site-header .logo-title-row { font-size: 1.12rem; }
+  .site-header .nav-links-list { gap: 5px; }
+  .site-header .nav-link { font-size: 0.76rem; padding: 6px 9px; }
+}
+
 @media (max-width: 1100px) { .sc-features-row-4 { grid-template-columns: repeat(2, 1fr); } .sc-feature-item:nth-child(2) { border-right: none; } .sc-feature-item { border-bottom: 1px solid var(--border-color); padding: 8px 10px; } .sc-feature-item:nth-child(3), .sc-feature-item:nth-child(4) { border-bottom: none; } }
 @media (max-width: 992px) { .sc-grid { grid-template-columns: 1fr !important; gap: 12px; } .sc-grid > .sc-card { grid-column: auto !important; } .sc-card--featured { transform: none !important; } .sc-features-row-4 { grid-template-columns: 1fr; } .sc-feature-item { border-right: none; border-bottom: 1px solid var(--border-color); padding: 8px 10px; } .sc-feature-item:last-child { border-bottom: none; } .sc-subscribe-card { flex-direction: column; text-align: center; justify-content: center; padding: 12px; } .sc-sub-content { flex-direction: column; } .sc-sub-text h4, .sc-sub-text p { text-align: center; } .sc-feature-text h5, .sc-feature-text p { white-space: normal; } }
 @media (max-width: 650px) { .main-content { margin-top: 8px; gap: 8px; } .sc-hero-content--centered { padding: 12px 10px; } .sc-hero-content h1.hero-main-title { font-size: 1.30rem; } }
